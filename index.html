@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffeur website concepts</title>
+  <link rel="icon" type="image/png" href="assets/img/logo-mark.png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <style>
+    :root { --g9: #0C261C; --oat: #EFE6D2; --brass: #D4BC85; --seville: #EE6A1F; --tangerine: #FF7B1C; --ink: #3F1D0E; --milk: #FFF4E2; --leaf: #19A35B; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { display: flex; overflow: hidden; background: var(--g9); font-family: 'Instrument Sans', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    .half {
+      position: relative; flex: 1 1 0; min-width: 0;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 5vw 9vh; overflow: hidden; color: inherit; text-decoration: none;
+      transition: flex-grow .9s cubic-bezier(.19, 1, .22, 1);
+    }
+    .half:hover, .half:focus-visible { flex-grow: 1.45; }
+    .half:focus-visible { outline: 3px solid var(--brass); outline-offset: -10px; }
+    .half img {
+      position: absolute; right: 6%; bottom: 14vh; height: 44vh; width: auto;
+      filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .35));
+      transition: transform 1s cubic-bezier(.34, 1.56, .64, 1), opacity .6s;
+    }
+    .half > *:not(img) { transition: opacity .6s; }
+    body:has(.b:hover) .a img, body:has(.a:hover) .b img { opacity: .18; transform: scale(.88); }
+    body:has(.b:hover) .a > *:not(img), body:has(.a:hover) .b > *:not(img) { opacity: .55; }
+    .half:hover img { transform: translateY(-16px) rotate(-4deg) scale(1.05); }
+    .tag { font: 600 14px/1 'Instrument Sans', sans-serif; margin-bottom: 18px; }
+    .name { margin: 0; line-height: .9; }
+    .desc { max-width: 27ch; margin: 22px 0 30px; font-size: 17px; line-height: 1.55; }
+    .go { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; font: 600 15px/1 'Instrument Sans', sans-serif; align-self: flex-start; }
+
+    .a {
+      color: var(--oat);
+      background-color: #0F2F24;
+      background-image:
+        linear-gradient(90deg, rgba(3, 14, 9, .42) 0 1px, transparent 1px),
+        linear-gradient(180deg, rgba(3, 14, 9, .42) 0 1px, transparent 1px),
+        radial-gradient(70% 60% at 20% 10%, rgba(255, 214, 150, .14), transparent 70%);
+      background-size: 64px 100%, 100% 192px, 100% 100%;
+    }
+    .a::after { /* fluted oak counter */
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 12vh;
+      background: repeating-linear-gradient(90deg, #946437 0, #B27C47 4px, #C99660 9px, #D6A56E 12.5px, #C8935C 16px, #AD7841 21px, #946437 25px);
+      box-shadow: inset 0 14px 0 #EFE6D2, inset 0 18px 18px rgba(0, 0, 0, .3);
+    }
+    .a img { bottom: 12vh; z-index: 1; }
+    .b img { bottom: 16vh; }
+    .a .tag { color: var(--brass); }
+    .a .name { font: 500 clamp(64px, 6.6vw, 124px)/.9 'Bodoni Moda', Georgia, serif; letter-spacing: -.03em; }
+    .a .desc { color: rgba(239, 230, 210, .8); }
+    .a .go { background: var(--seville); color: var(--g9); border-radius: 3px; }
+    .a > *:not(img) { position: relative; z-index: 2; margin-bottom: 0; }
+    .a .desc { margin-bottom: 30px; }
+    .a .go { margin-bottom: 14vh; }
+
+    .b { color: var(--ink); background: var(--tangerine); }
+    .b::before {
+      content: ''; position: absolute; right: -2vw; bottom: 10vh; width: 30vw; aspect-ratio: 1;
+      background: #FF9A4D; border-radius: 46% 54% 58% 42% / 44% 46% 54% 56%;
+      animation: morph 8s ease-in-out infinite;
+    }
+    @keyframes morph { 50% { border-radius: 58% 42% 44% 56% / 55% 58% 42% 45%; } }
+    .b .tag { font-family: 'Fredoka', sans-serif; color: var(--milk); }
+    .b .name { font: 400 clamp(60px, 6vw, 112px)/1 'Shrikhand', Georgia, serif; color: var(--milk); text-shadow: 0 6px 0 rgba(63, 29, 14, .18); }
+    .b .desc { font-family: 'Fredoka', sans-serif; font-weight: 500; }
+    .b .go { background: var(--ink); color: var(--milk); border-radius: 999px; font-family: 'Fredoka', sans-serif; font-size: 16px; box-shadow: 0 6px 0 rgba(0, 0, 0, .18); }
+    .b > * { position: relative; }
+
+    .brand {
+      position: fixed; left: 50%; top: 34px; z-index: 5; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 12px; padding: 10px 20px 10px 10px;
+      background: rgba(255, 244, 226, .92); border-radius: 999px; color: var(--g9);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .2);
+      font: 600 14px/1.2 'Instrument Sans', sans-serif;
+    }
+    .brand svg { width: 38px; height: 38px; color: var(--milk); background: var(--g9); border-radius: 50%; padding: 6px; }
+    .brand small { display: block; font-weight: 500; opacity: .65; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <script src="assets/js/icons.js"></script>
+  <div class="brand"><svg aria-hidden="true"><use href="#i-mark"></use></svg><span>Coffeur website concepts<small>Two directions, one brand</small></span></div>
+
+  <a class="half a" href="site-a/index.html">
+    <img src="assets/img/iced-caramel-macchiato.webp" alt="">
+    <p class="tag">Concept A</p>
+    <h1 class="name">Reserve</h1>
+    <p class="desc">Professional, corporate and sharp. A serif voice, deep green tile, fluted oak and brass, with restrained, precise motion.</p>
+    <span class="go">Open concept A</span>
+  </a>
+
+  <a class="half b" href="site-b/index.html">
+    <img src="assets/img/frappe-hazelnut-mocha.webp" alt="">
+    <p class="tag">Concept B</p>
+    <h1 class="name">Splash</h1>
+    <p class="desc">Vibrant, colourful and fun. Curvy type, liquid floods, foam bubbles and things you can shake, drag and pour.</p>
+    <span class="go">Open concept B</span>
+  </a>
+</body>
+</html>

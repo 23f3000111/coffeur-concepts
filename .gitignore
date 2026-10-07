@@ -1,0 +1,5 @@
+# Originals and working notes stay local; the published site only needs assets/
+UI Images/
+docs/
+.playwright-mcp/
+*.log

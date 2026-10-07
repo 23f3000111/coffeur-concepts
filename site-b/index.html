@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffeur | Pick your pour</title>
+  <meta name="description" content="Iced coffee, frappes, bottled brews and croffles from Coffeur. Pick a flavour, build a cup, and come say hi in Kuala Lipis or Mutiara Damansara.">
+  <link rel="icon" type="image/png" href="../assets/img/logo-mark.png">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/vendor/lenis.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+  <script src="../assets/js/icons.js"></script>
+  <script src="js/art.js"></script>
+  <script>document.body.insertAdjacentHTML('afterbegin', ART.defs());</script>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas class="splash" aria-hidden="true"></canvas>
+
+  <header class="nav" data-nav>
+    <a class="nav__brand" href="#top" aria-label="Coffeur, back to top">
+      <span class="nav__blob"><svg aria-hidden="true"><use href="#i-mark"></use></svg></span>
+      <span class="nav__word">Coffeur</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#lab">Cup lab</a>
+      <a href="#menu">Menu</a>
+      <a href="#croffle">Croffles</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="pill pill--tangerine nav__cta" href="https://www.foodpanda.my/restaurant/zhwa/coffeur-makmur" target="_blank" rel="noopener" data-jelly>Order now</a>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO: flavour switcher -->
+    <section class="hero" id="top" data-hero aria-labelledby="hero-h1">
+      <h1 class="sr-only" id="hero-h1">Coffeur. Till last sip.</h1>
+      <div class="hero__flood" aria-hidden="true"><svg class="hero__crest" viewBox="0 0 1440 120" preserveAspectRatio="none"><path/></svg><div class="hero__floodfill"></div></div>
+      <div class="hero__blobs" aria-hidden="true"></div>
+      <div class="hero__bubbles" aria-hidden="true"></div>
+      <div class="hero__floaters" aria-hidden="true"></div>
+
+      <p class="hero__word" aria-hidden="true" data-word></p>
+
+      <div class="hero__cup">
+        <img data-cup src="../assets/img/iced-mocha.webp" alt="">
+        <span class="hero__shadow" aria-hidden="true"></span>
+      </div>
+      <p class="sticker hero__sticker" data-hi aria-hidden="true">Hai, saya Mocha!</p>
+
+      <div class="hero__card" aria-live="polite">
+        <p class="hero__kicker">Till last sip</p>
+        <h2 class="hero__name" data-hero-name>Mocha</h2>
+        <p class="hero__desc" data-hero-desc></p>
+        <ul class="hero__chips" data-hero-chips></ul>
+        <div class="hero__actions">
+          <a class="pill pill--ink" href="https://www.foodpanda.my/restaurant/zhwa/coffeur-makmur" target="_blank" rel="noopener" data-jelly>Order on Foodpanda</a>
+          <a class="pill pill--ghost" href="#menu" data-jelly>See the menu</a>
+        </div>
+      </div>
+
+      <div class="hero__picker" role="radiogroup" aria-label="Pick a flavour" data-picker></div>
+
+      <div class="wave wave--hero" data-wave="milk" aria-hidden="true"></div>
+    </section>
+
+    <!-- TAPE -->
+    <section class="tape" aria-label="Coffeur favourites">
+      <div class="tape__band tape__band--a" data-tape="1"><div class="tape__track"></div></div>
+      <div class="tape__band tape__band--b" data-tape="-1"><div class="tape__track"></div></div>
+    </section>
+
+    <!-- CUP LAB -->
+    <section class="lab" id="lab" aria-labelledby="lab-title">
+      <div class="lab__intro">
+        <h2 class="title" id="lab-title" data-bounce>What&rsquo;s in your cup?</h2>
+        <p class="lab__lede">Tap a drink to see how it&rsquo;s built, layer by layer.</p>
+        <div class="lab__drinks" role="radiogroup" aria-label="Choose a drink" data-drinks></div>
+      </div>
+      <div class="lab__glass" data-glass aria-hidden="true"></div>
+      <div class="lab__info">
+        <h3 class="lab__name" data-lab-name>Latte</h3>
+        <ul class="lab__legend" data-legend></ul>
+        <p class="lab__note" data-lab-note></p>
+        <button class="pill pill--ink" data-lab-open data-jelly>See it on the menu</button>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <div class="wave wave--top" data-wave="leaf" aria-hidden="true"></div>
+      <div class="menu__bubbles" aria-hidden="true"></div>
+      <div class="menu__head">
+        <h2 class="title title--milk" id="menu-title" data-bounce>Pick your sip</h2>
+        <p class="menu__lede">Iced, blended, bottled or baked. Tap any card for the details.</p>
+      </div>
+      <div class="chips" role="tablist" aria-label="Filter the menu" data-chips></div>
+      <div class="grid" data-grid></div>
+      <p class="menu__foot">Prices in RM. Prices and descriptions are placeholders for this mockup.</p>
+    </section>
+
+    <!-- CROFFLE -->
+    <section class="croffle" id="croffle" aria-labelledby="croffle-title">
+      <svg class="drips" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" data-drips></svg>
+      <div class="croffle__intro">
+        <h2 class="title" id="croffle-title" data-bounce>Croffle time!</h2>
+        <p class="croffle__lede">A croissant pressed in a waffle iron until it&rsquo;s crisp outside and buttery inside. Pick your sauce.</p>
+        <div class="sauces" role="radiogroup" aria-label="Pick a sauce" data-sauces></div>
+        <p class="croffle__price" data-sauce-price></p>
+      </div>
+      <div class="croffle__stage">
+        <div class="croffle__plate" aria-hidden="true"></div>
+        <div class="croffle__art" data-croffle aria-hidden="true"></div>
+        <div class="croffle__toppings" data-toppings aria-hidden="true"></div>
+        <figure class="polaroid croffle__real">
+          <img src="../assets/img/croffle-nutella.webp" alt="Coffeur's real Croffle Nutella">
+          <figcaption>The real Croffle Nutella</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- BOTTLES -->
+    <section class="bottles" id="bottles" aria-labelledby="bottles-title">
+      <div class="wave wave--top" data-wave="cocoa" aria-hidden="true"></div>
+      <div class="bottles__head">
+        <h2 class="title title--milk" id="bottles-title" data-bounce>Shake well before drinking.</h2>
+        <p class="bottles__lede">That&rsquo;s what our bottle labels say, so go on: click a bottle and give it a shake. Then take it anywhere.</p>
+      </div>
+      <div class="bottles__stage">
+        <button class="bottle" data-shake data-cursor="Shake!" aria-label="Shake the Chocolate Signature bottle">
+          <img src="../assets/img/bottle-chocolate-signature.webp" alt="">
+          <span class="bottle__name">Chocolate Signature</span>
+        </button>
+        <button class="bottle" data-shake data-cursor="Shake!" aria-label="Shake the Butterscotch bottle">
+          <img src="../assets/img/bottle-butterscotch.webp" alt="">
+          <span class="bottle__name">Butterscotch</span>
+        </button>
+        <p class="sticker bottles__sticker" aria-hidden="true">Shake shake!</p>
+      </div>
+      <div class="bottles__list">
+        <p>All five bottles:</p>
+        <ul data-bottle-list></ul>
+      </div>
+    </section>
+
+    <!-- CREW -->
+    <section class="crew" id="crew" aria-labelledby="crew-title">
+      <div class="crew__head">
+        <h2 class="title" id="crew-title" data-bounce>Meet the crew</h2>
+        <p class="crew__lede">The people pulling your shots. Drag the photos around, they don&rsquo;t mind.</p>
+      </div>
+      <div class="crew__board" data-board></div>
+    </section>
+
+    <!-- LOVE -->
+    <section class="love" id="love" aria-labelledby="love-title">
+      <div class="wave wave--top" data-wave="berry" aria-hidden="true"></div>
+      <h2 class="title title--milk" id="love-title" data-bounce>Loved till the last sip</h2>
+      <div class="love__stage">
+        <div class="burst" aria-label="100 percent of 16 Facebook reviewers recommend Coffeur" role="img">
+          <svg class="burst__shape" viewBox="0 0 200 200" aria-hidden="true"><path/></svg>
+          <span class="burst__big">100%</span>
+          <span class="burst__small">recommend us on Facebook<br>(16 reviews)</span>
+        </div>
+        <div class="bubbles" data-reviews></div>
+      </div>
+      <p class="love__note">Sample reviews for this mockup.</p>
+    </section>
+
+    <!-- VISIT -->
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="wave wave--top" data-wave="tangerine" aria-hidden="true"></div>
+      <div class="visit__head">
+        <h2 class="title" id="visit-title" data-bounce>Jom singgah!</h2>
+        <p class="visit__lede">Come say hi at either counter. Dine in, book online, take away, or get it delivered.</p>
+      </div>
+      <ul class="stickers" data-services></ul>
+      <div class="tickets" data-tickets></div>
+      <div class="visit__contact">
+        <a class="pill pill--milk" href="tel:+601140000764" data-jelly><svg class="i" aria-hidden="true"><use href="#i-phone"></use></svg>+60 11-4000 0764</a>
+        <a class="pill pill--milk" href="mailto:info@coffeur.com" data-jelly><svg class="i" aria-hidden="true"><use href="#i-mail"></use></svg>info@coffeur.com</a>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section class="gram" id="gram" aria-labelledby="gram-title">
+      <div class="wave wave--top" data-wave="milk" aria-hidden="true"></div>
+      <div class="gram__head">
+        <h2 class="title" id="gram-title" data-bounce>297K sippers on Instagram</h2>
+        <a class="pill pill--tangerine" href="https://www.instagram.com/coffeurofficial" target="_blank" rel="noopener" data-jelly><svg class="i" aria-hidden="true"><use href="#i-instagram"></use></svg>Follow @coffeurofficial</a>
+      </div>
+      <div class="gram__grid" data-posts></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wave wave--top" data-wave="jungle" aria-hidden="true"></div>
+    <p class="foot__done" data-done aria-live="polite">You made it till the last sip!</p>
+    <p class="foot__word" aria-hidden="true" data-footword>Coffeur</p>
+    <div class="foot__cols">
+      <div>
+        <h3>Counters</h3>
+        <p>2, Pusat Perniagaan Makmur, 27200 Kuala Lipis, Pahang</p>
+        <p>Lotus&rsquo;s Mutiara Damansara, 47800 Petaling Jaya, Selangor</p>
+      </div>
+      <div>
+        <h3>Say hello</h3>
+        <p><a href="tel:+601140000764">+60 11-4000 0764</a><br><a href="mailto:info@coffeur.com">info@coffeur.com</a><br><a href="https://coffeur.com" target="_blank" rel="noopener">coffeur.com</a></p>
+      </div>
+      <div>
+        <h3>Follow the fun</h3>
+        <ul class="foot__social">
+          <li><a href="https://www.instagram.com/coffeurofficial" target="_blank" rel="noopener" aria-label="Instagram" data-jelly><svg class="i" aria-hidden="true"><use href="#i-instagram"></use></svg></a></li>
+          <li><a href="https://www.tiktok.com/@coffeurofficial" target="_blank" rel="noopener" aria-label="TikTok" data-jelly><svg class="i" aria-hidden="true"><use href="#i-tiktok"></use></svg></a></li>
+          <li><a href="https://www.youtube.com/@coffeur" target="_blank" rel="noopener" aria-label="YouTube" data-jelly><svg class="i" aria-hidden="true"><use href="#i-youtube"></use></svg></a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=100083275360442" target="_blank" rel="noopener" aria-label="Facebook" data-jelly><svg class="i" aria-hidden="true"><use href="#i-facebook"></use></svg></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__base">
+      <span>&copy; 2026 Coffeur. Till last sip.</span>
+      <span>Website concept B, &ldquo;Splash&rdquo;</span>
+    </div>
+  </footer>
+
+  <!-- Sip-o-meter: the cup empties as you scroll -->
+  <button class="sip" data-sip aria-label="Back to top">
+    <svg viewBox="0 0 80 96" aria-hidden="true">
+      <defs><clipPath id="sip-clip"><path d="M14 30 H66 L60 88 Q59 92 55 92 H25 Q21 92 20 88 Z"/></clipPath></defs>
+      <g transform="rotate(14 50 14)"><rect x="44" y="0" width="7" height="40" rx="3.5" fill="#FF7B1C"/></g>
+      <g clip-path="url(#sip-clip)"><path class="sip__liquid" fill="#7A4127"/></g>
+      <path d="M14 30 H66 L60 88 Q59 92 55 92 H25 Q21 92 20 88 Z" fill="none" stroke="#3F1D0E" stroke-width="3.5" stroke-linejoin="round"/>
+      <rect x="9" y="22" width="62" height="10" rx="5" fill="#3F1D0E"/>
+      <circle cx="40" cy="62" r="9" fill="#246654"/>
+    </svg>
+    <span class="sip__tip">Sip-o-meter</span>
+  </button>
+
+  <!-- Quick view -->
+  <div class="qv" role="dialog" aria-modal="true" aria-labelledby="qv-title" aria-hidden="true" hidden data-qv>
+    <div class="qv__scrim" data-close></div>
+    <div class="qv__card">
+      <button class="qv__close" data-close aria-label="Close details"><svg class="i" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      <div class="qv__art" data-qv-art></div>
+      <div class="qv__body">
+        <p class="qv__cat" data-qv-cat></p>
+        <h3 class="qv__title" id="qv-title" data-qv-title></h3>
+        <p class="qv__desc" data-qv-desc></p>
+        <ul class="qv__chips" data-qv-chips></ul>
+        <a class="pill pill--tangerine" href="https://www.foodpanda.my/restaurant/zhwa/coffeur-makmur" target="_blank" rel="noopener" data-autofocus data-jelly>Order on Foodpanda</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post viewer -->
+  <div class="lb" role="dialog" aria-modal="true" aria-label="Instagram post" aria-hidden="true" hidden data-lb>
+    <div class="lb__scrim" data-close></div>
+    <figure class="lb__fig">
+      <img data-lb-img alt="">
+      <figcaption><span data-lb-cap></span> <a href="https://www.instagram.com/coffeurofficial" target="_blank" rel="noopener">See it on Instagram</a></figcaption>
+    </figure>
+    <button class="qv__close lb__close" data-close aria-label="Close post"><svg class="i" aria-hidden="true"><use href="#i-x"></use></svg></button>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span></span></div>
+
+  <script src="../assets/vendor/gsap.min.js"></script>
+  <script src="../assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="../assets/vendor/SplitText.min.js"></script>
+  <script src="../assets/vendor/Draggable.min.js"></script>
+  <script src="../assets/vendor/InertiaPlugin.min.js"></script>
+  <script src="../assets/vendor/Flip.min.js"></script>
+  <script src="../assets/vendor/lenis.min.js"></script>
+  <script src="../assets/js/menu-data.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
