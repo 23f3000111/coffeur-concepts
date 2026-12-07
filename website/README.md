@@ -18,7 +18,7 @@ Needs Node.js 20.19 or newer.
 ```bash
 npm install
 npm run dev        # http://localhost:5173 (live reload)
-npm test           # 63 checks: content, forms, layout, map, chat, quality tiers
+npm test           # 70 checks: content, forms, layout, map, chat, base path, quality tiers
 npm run build      # production files in dist/
 npm run preview    # serve dist/ at http://localhost:4173
 ```
