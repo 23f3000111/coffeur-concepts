@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Render: soft-serve cone (menu image)</title>
+<style>
+  html, body { margin: 0; background: #222; }
+  canvas { display: block; width: 1080px; height: 1080px; }
+</style>
+</head>
+<body>
+<!-- Developer tool, not part of the site build. Renders the cone ice cream photo for the menu (brief 05). -->
+<canvas id="c" width="1080" height="1080"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(1080, 1080, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+// Warm beige backdrop, like Coffeur's menu photography
+const bg = document.createElement('canvas');
+bg.width = 16; bg.height = 512;
+const bctx = bg.getContext('2d');
+const grad = bctx.createLinearGradient(0, 0, 0, 512);
+grad.addColorStop(0, '#efdfc8'); grad.addColorStop(0.62, '#e3cbab'); grad.addColorStop(1, '#d3b590');
+bctx.fillStyle = grad; bctx.fillRect(0, 0, 16, 512);
+const bgTex = new THREE.CanvasTexture(bg); bgTex.colorSpace = THREE.SRGBColorSpace;
+scene.background = bgTex;
+
+const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 50);
+camera.position.set(0, 1.75, 6.4);
+camera.lookAt(0, 1.2, 0);
+
+const key = new THREE.DirectionalLight(0xfff0dc, 2.6);
+key.position.set(-3, 5, 3.5);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.radius = 6;
+key.shadow.camera.left = -2; key.shadow.camera.right = 2; key.shadow.camera.top = 3; key.shadow.camera.bottom = -2;
+scene.add(key, new THREE.HemisphereLight(0xfff6e8, 0xc9a77f, 0.9));
+const rimL = new THREE.DirectionalLight(0xffffff, 0.8); rimL.position.set(3, 3, -3); scene.add(rimL);
+
+// Floor (beige table) that only shows the shadow
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: 0.22 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+// Terrazzo cone holder
+const tz = document.createElement('canvas'); tz.width = tz.height = 512;
+const tctx = tz.getContext('2d');
+tctx.fillStyle = '#f2ece2'; tctx.fillRect(0, 0, 512, 512);
+for (let i = 0; i < 900; i++) {
+  tctx.fillStyle = ['#2b2b2b', '#8c7a66', '#b9a48a', '#5a5048'][i % 4];
+  const s = 1 + Math.random() * 4;
+  tctx.beginPath(); tctx.ellipse(Math.random() * 512, Math.random() * 512, s, s * (0.5 + Math.random()), Math.random() * 3, 0, 7); tctx.fill();
+}
+const tzTex = new THREE.CanvasTexture(tz); tzTex.colorSpace = THREE.SRGBColorSpace; tzTex.wrapS = THREE.RepeatWrapping; tzTex.repeat.set(4, 1);
+const holder = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.5, 0.3, 64), new THREE.MeshStandardMaterial({ map: tzTex, roughness: 0.55 }));
+holder.position.y = 0.15; holder.castShadow = true; holder.receiveShadow = true; scene.add(holder);
+
+// Waffle cone
+const wf = document.createElement('canvas'); wf.width = 512; wf.height = 512;
+const wctx = wf.getContext('2d');
+const wg = wctx.createLinearGradient(0, 0, 0, 512); wg.addColorStop(0, '#d79c55'); wg.addColorStop(1, '#b97a36');
+wctx.fillStyle = wg; wctx.fillRect(0, 0, 512, 512);
+wctx.strokeStyle = 'rgba(120,70,25,0.75)'; wctx.lineWidth = 7;
+for (let k = -512; k < 1024; k += 46) {
+  wctx.beginPath(); wctx.moveTo(k, 0); wctx.lineTo(k + 512, 512); wctx.stroke();
+  wctx.beginPath(); wctx.moveTo(k + 512, 0); wctx.lineTo(k, 512); wctx.stroke();
+}
+const wfTex = new THREE.CanvasTexture(wf); wfTex.colorSpace = THREE.SRGBColorSpace; wfTex.wrapS = wfTex.wrapT = THREE.RepeatWrapping; wfTex.repeat.set(3, 2);
+const coneH = 1.25;
+const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.43, 0.03, coneH, 64, 1, true), new THREE.MeshStandardMaterial({ map: wfTex, roughness: 0.75, side: THREE.DoubleSide }));
+cone.position.y = 0.12 + coneH / 2; cone.castShadow = true; scene.add(cone);
+const lip = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.035, 16, 72), new THREE.MeshStandardMaterial({ map: wfTex, roughness: 0.7 }));
+lip.rotation.x = Math.PI / 2; lip.position.y = 0.12 + coneH; scene.add(lip);
+
+// Soft-serve: one surface of revolution with a helical groove (stacked coils) and nozzle ridges.
+// r(theta, y) never crosses the axis, so the shape cannot intersect itself.
+const H = 1.02, turns = 3.4, pitch = H / turns, baseY = 0.12 + coneH - 0.06;
+const envelope = (y) => {
+  const u = y / H;
+  const swell = 0.47 + 0.05 * Math.sin(Math.min(1, u / 0.12) * Math.PI / 2);
+  return swell * Math.pow(Math.max(0, 1 - u), 0.82) + 0.006;
+};
+const NU = 160, NV = 260;
+const verts = [], index = [];
+for (let j = 0; j <= NV; j++) {
+  const y = (j / NV) * H;
+  for (let i = 0; i <= NU; i++) {
+    const th = (i / NU) * Math.PI * 2;
+    let sct = y / pitch - th / (Math.PI * 2);
+    sct -= Math.floor(sct);
+    const coil = Math.pow(Math.sin(Math.PI * sct), 0.65);
+    const ridge = 0.022 * Math.cos(14 * th - y * 9);
+    const r = envelope(y) * (0.8 + 0.2 * coil + ridge);
+    verts.push(Math.cos(th) * r, baseY + y + 0.035 * coil * (1 - y / H), Math.sin(th) * r);
+  }
+}
+for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) {
+  const a = j * (NU + 1) + i, b = a + NU + 1;
+  index.push(a, b, a + 1, b, b + 1, a + 1);
+}
+const swirlGeo = new THREE.BufferGeometry();
+swirlGeo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+swirlGeo.setIndex(index);
+swirlGeo.computeVertexNormals();
+const cream = new THREE.MeshPhysicalMaterial({ color: 0xf6eddc, roughness: 0.46, sheen: 0.7, sheenColor: new THREE.Color(0xffffff), sheenRoughness: 0.55, clearcoat: 0.12, side: THREE.DoubleSide });
+const swirl = new THREE.Mesh(swirlGeo, cream); swirl.castShadow = true; scene.add(swirl);
+const tip = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.075, 24), cream);
+tip.position.set(0.012, baseY + H + 0.01, 0); tip.rotation.z = -0.5; scene.add(tip);
+const bed = new THREE.Mesh(new THREE.SphereGeometry(0.5, 64, 20), cream); bed.scale.y = 0.2; bed.position.y = 0.12 + coneH; scene.add(bed);
+
+const group = new THREE.Group();
+[holder, cone, lip, swirl, tip, bed].forEach((m) => group.add(m));
+group.rotation.y = 0.6;
+scene.add(group);
+
+renderer.render(scene, camera);
+window.__ready = true;
+</script>
+</body>
+</html>

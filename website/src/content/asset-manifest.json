@@ -1,0 +1,770 @@
+{
+ "about/first-counter": {
+  "w": 800,
+  "h": 450,
+  "src": "/img/about/first-counter-800.webp",
+  "srcset": "/img/about/first-counter-480.webp 480w, /img/about/first-counter-800.webp 800w",
+  "color": "#080808",
+  "alpha": false
+ },
+ "about/first-machine": {
+  "w": 720,
+  "h": 1280,
+  "src": "/img/about/first-machine-800.webp",
+  "srcset": "/img/about/first-machine-480.webp 480w, /img/about/first-machine-800.webp 720w",
+  "color": "#c8c8c8",
+  "alpha": false
+ },
+ "about/home-station": {
+  "w": 800,
+  "h": 450,
+  "src": "/img/about/home-station-800.webp",
+  "srcset": "/img/about/home-station-480.webp 480w, /img/about/home-station-800.webp 800w",
+  "color": "#d8c8b8",
+  "alpha": false
+ },
+ "about/team-aeon": {
+  "w": 1600,
+  "h": 1067,
+  "src": "/img/about/team-aeon-1024.webp",
+  "srcset": "/img/about/team-aeon-640.webp 640w, /img/about/team-aeon-1024.webp 1024w, /img/about/team-aeon-1600.webp 1600w",
+  "color": "#c8b8a8",
+  "alpha": false
+ },
+ "film/cafe-montage-tall": {
+  "src": "/video/film/cafe-montage-tall.mp4",
+  "poster": "/video/film/cafe-montage-tall-poster.webp",
+  "w": 540,
+  "h": 960,
+  "duration": 14,
+  "bytes": 1069338
+ },
+ "film/cafe-montage-wide": {
+  "src": "/video/film/cafe-montage-wide.mp4",
+  "poster": "/video/film/cafe-montage-wide-poster.webp",
+  "w": 1280,
+  "h": 720,
+  "duration": 14,
+  "bytes": 1991150
+ },
+ "media/customer-drink": {
+  "w": 1600,
+  "h": 1067,
+  "src": "/img/media/customer-drink-1024.webp",
+  "srcset": "/img/media/customer-drink-640.webp 640w, /img/media/customer-drink-1024.webp 1024w, /img/media/customer-drink-1600.webp 1600w",
+  "color": "#181818",
+  "alpha": false
+ },
+ "media/customers-order": {
+  "w": 1600,
+  "h": 1067,
+  "src": "/img/media/customers-order-1024.webp",
+  "srcset": "/img/media/customers-order-640.webp 640w, /img/media/customers-order-1024.webp 1024w, /img/media/customers-order-1600.webp 1600w",
+  "color": "#a88868",
+  "alpha": false
+ },
+ "media/customers-smile": {
+  "w": 1600,
+  "h": 1067,
+  "src": "/img/media/customers-smile-1024.webp",
+  "srcset": "/img/media/customers-smile-640.webp 640w, /img/media/customers-smile-1024.webp 1024w, /img/media/customers-smile-1600.webp 1600w",
+  "color": "#181818",
+  "alpha": false
+ },
+ "media/customers-trio": {
+  "w": 1600,
+  "h": 1067,
+  "src": "/img/media/customers-trio-1024.webp",
+  "srcset": "/img/media/customers-trio-640.webp 640w, /img/media/customers-trio-1024.webp 1024w, /img/media/customers-trio-1600.webp 1600w",
+  "color": "#a8a8a8",
+  "alpha": false
+ },
+ "media/drinks-trio": {
+  "w": 1536,
+  "h": 1024,
+  "src": "/img/media/drinks-trio-1024.webp",
+  "srcset": "/img/media/drinks-trio-640.webp 640w, /img/media/drinks-trio-1024.webp 1024w, /img/media/drinks-trio-1600.webp 1536w",
+  "color": "#486848",
+  "alpha": false
+ },
+ "media/grinders": {
+  "w": 1600,
+  "h": 1067,
+  "src": "/img/media/grinders-1024.webp",
+  "srcset": "/img/media/grinders-640.webp 640w, /img/media/grinders-1024.webp 1024w, /img/media/grinders-1600.webp 1600w",
+  "color": "#d8d8d8",
+  "alpha": false
+ },
+ "media/launch-wide": {
+  "w": 1600,
+  "h": 1067,
+  "src": "/img/media/launch-wide-1024.webp",
+  "srcset": "/img/media/launch-wide-640.webp 640w, /img/media/launch-wide-1024.webp 1024w, /img/media/launch-wide-1600.webp 1600w",
+  "color": "#a89888",
+  "alpha": false
+ },
+ "menu/americano": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/americano-720.webp",
+  "srcset": "/img/menu/americano-360.webp 360w, /img/menu/americano-720.webp 720w, /img/menu/americano-1080.webp 1080w",
+  "color": "#d8b898",
+  "alpha": false
+ },
+ "menu/avocado-frappe": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/avocado-frappe-720.webp",
+  "srcset": "/img/menu/avocado-frappe-360.webp 360w, /img/menu/avocado-frappe-720.webp 720w, /img/menu/avocado-frappe-1080.webp 1080w",
+  "color": "#f8e8d8",
+  "alpha": false
+ },
+ "menu/avocado-latte": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/avocado-latte-720.webp",
+  "srcset": "/img/menu/avocado-latte-360.webp 360w, /img/menu/avocado-latte-720.webp 720w, /img/menu/avocado-latte-1080.webp 1080w",
+  "color": "#d8b898",
+  "alpha": false
+ },
+ "menu/brown-sugar-tea": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/brown-sugar-tea-720.webp",
+  "srcset": "/img/menu/brown-sugar-tea-360.webp 360w, /img/menu/brown-sugar-tea-720.webp 720w, /img/menu/brown-sugar-tea-1080.webp 1080w",
+  "color": "#d8b898",
+  "alpha": false
+ },
+ "menu/buttercream-latte": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/buttercream-latte-720.webp",
+  "srcset": "/img/menu/buttercream-latte-360.webp 360w, /img/menu/buttercream-latte-720.webp 720w, /img/menu/buttercream-latte-1080.webp 1080w",
+  "color": "#d8b898",
+  "alpha": false
+ },
+ "menu/cappuccino": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/cappuccino-720.webp",
+  "srcset": "/img/menu/cappuccino-360.webp 360w, /img/menu/cappuccino-720.webp 720w, /img/menu/cappuccino-1080.webp 1080w",
+  "color": "#d8b898",
+  "alpha": false
+ },
+ "menu/caramel-cookie-crumble-frappe": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/caramel-cookie-crumble-frappe-720.webp",
+  "srcset": "/img/menu/caramel-cookie-crumble-frappe-360.webp 360w, /img/menu/caramel-cookie-crumble-frappe-720.webp 720w, /img/menu/caramel-cookie-crumble-frappe-1080.webp 1080w",
+  "color": "#d8c8b8",
+  "alpha": false
+ },
+ "menu/caramel-macchiato": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/caramel-macchiato-720.webp",
+  "srcset": "/img/menu/caramel-macchiato-360.webp 360w, /img/menu/caramel-macchiato-720.webp 720w, /img/menu/caramel-macchiato-1080.webp 1080w",
+  "color": "#c8a888",
+  "alpha": false
+ },
+ "menu/chocolate": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/chocolate-720.webp",
+  "srcset": "/img/menu/chocolate-360.webp 360w, /img/menu/chocolate-720.webp 720w, /img/menu/chocolate-1080.webp 1080w",
+  "color": "#d8c8b8",
+  "alpha": false
+ },
+ "menu/chocolate-chip-frappe": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/chocolate-chip-frappe-720.webp",
+  "srcset": "/img/menu/chocolate-chip-frappe-360.webp 360w, /img/menu/chocolate-chip-frappe-720.webp 720w, /img/menu/chocolate-chip-frappe-1080.webp 1080w",
+  "color": "#d8c8b8",
+  "alpha": false
+ },
+ "menu/coconut-milk-latte": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/coconut-milk-latte-720.webp",
+  "srcset": "/img/menu/coconut-milk-latte-360.webp 360w, /img/menu/coconut-milk-latte-720.webp 720w, /img/menu/coconut-milk-latte-1080.webp 1080w",
+  "color": "#c8a888",
+  "alpha": false
+ },
+ "menu/coconut-spanish-latte": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/coconut-spanish-latte-720.webp",
+  "srcset": "/img/menu/coconut-spanish-latte-360.webp 360w, /img/menu/coconut-spanish-latte-720.webp 720w, /img/menu/coconut-spanish-latte-1080.webp 1080w",
+  "color": "#d8a888",
+  "alpha": false
+ },
+ "menu/coffeur-latte": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/coffeur-latte-720.webp",
+  "srcset": "/img/menu/coffeur-latte-360.webp 360w, /img/menu/coffeur-latte-720.webp 720w, /img/menu/coffeur-latte-1080.webp 1080w",
+  "color": "#d8a878",
+  "alpha": false
+ },
+ "menu/cookies-chocolate": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/cookies-chocolate-720.webp",
+  "srcset": "/img/menu/cookies-chocolate-360.webp 360w, /img/menu/cookies-chocolate-720.webp 720w, /img/menu/cookies-chocolate-1080.webp 1080w",
+  "color": "#d8b898",
+  "alpha": false
+ },
+ "menu/croffle-biscoff": {
+  "w": 800,
+  "h": 800,
+  "src": "/img/menu/croffle-biscoff-720.webp",
+  "srcset": "/img/menu/croffle-biscoff-360.webp 360w, /img/menu/croffle-biscoff-720.webp 720w, /img/menu/croffle-biscoff-1080.webp 800w",
+  "color": "#f8e8e8",
+  "alpha": false
+ },
+ "menu/croffle-caramel-cookies": {
+  "w": 800,
+  "h": 800,
+  "src": "/img/menu/croffle-caramel-cookies-720.webp",
+  "srcset": "/img/menu/croffle-caramel-cookies-360.webp 360w, /img/menu/croffle-caramel-cookies-720.webp 720w, /img/menu/croffle-caramel-cookies-1080.webp 800w",
+  "color": "#f8e8e8",
+  "alpha": false
+ },
+ "menu/croffle-dark-mocha": {
+  "w": 800,
+  "h": 800,
+  "src": "/img/menu/croffle-dark-mocha-720.webp",
+  "srcset": "/img/menu/croffle-dark-mocha-360.webp 360w, /img/menu/croffle-dark-mocha-720.webp 720w, /img/menu/croffle-dark-mocha-1080.webp 800w",
+  "color": "#f8e8e8",
+  "alpha": false
+ },
+ "menu/croffle-hazelnut": {
+  "w": 800,
+  "h": 800,
+  "src": "/img/menu/croffle-hazelnut-720.webp",
+  "srcset": "/img/menu/croffle-hazelnut-360.webp 360w, /img/menu/croffle-hazelnut-720.webp 720w, /img/menu/croffle-hazelnut-1080.webp 800w",
+  "color": "#e8c8b8",
+  "alpha": false
+ },
+ "menu/croffle-pistachio": {
+  "w": 800,
+  "h": 800,
+  "src": "/img/menu/croffle-pistachio-720.webp",
+  "srcset": "/img/menu/croffle-pistachio-360.webp 360w, /img/menu/croffle-pistachio-720.webp 720w, /img/menu/croffle-pistachio-1080.webp 800w",
+  "color": "#f8d8c8",
+  "alpha": false
+ },
+ "menu/croffle-plain": {
+  "w": 800,
+  "h": 800,
+  "src": "/img/menu/croffle-plain-720.webp",
+  "srcset": "/img/menu/croffle-plain-360.webp 360w, /img/menu/croffle-plain-720.webp 720w, /img/menu/croffle-plain-1080.webp 800w",
+  "color": "#e8c8b8",
+  "alpha": false
+ },
+ "menu/double-chocolate": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/double-chocolate-720.webp",
+  "srcset": "/img/menu/double-chocolate-360.webp 360w, /img/menu/double-chocolate-720.webp 720w, /img/menu/double-chocolate-1080.webp 1080w",
+  "color": "#d8c8b8",
+  "alpha": false
+ },
+ "menu/french-vanilla-chocolate": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/french-vanilla-chocolate-720.webp",
+  "srcset": "/img/menu/french-vanilla-chocolate-360.webp 360w, /img/menu/french-vanilla-chocolate-720.webp 720w, /img/menu/french-vanilla-chocolate-1080.webp 1080w",
+  "color": "#d8b8a8",
+  "alpha": false
+ },
+ "menu/grass-jelly-brown-sugar": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/grass-jelly-brown-sugar-720.webp",
+  "srcset": "/img/menu/grass-jelly-brown-sugar-360.webp 360w, /img/menu/grass-jelly-brown-sugar-720.webp 720w, /img/menu/grass-jelly-brown-sugar-1080.webp 1080w",
+  "color": "#e8d8c8",
+  "alpha": false
+ },
+ "menu/hazelnut-latte": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/hazelnut-latte-720.webp",
+  "srcset": "/img/menu/hazelnut-latte-360.webp 360w, /img/menu/hazelnut-latte-720.webp 720w, /img/menu/hazelnut-latte-1080.webp 1080w",
+  "color": "#c8a888",
+  "alpha": false
+ },
+ "menu/iced-lemonade": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/iced-lemonade-720.webp",
+  "srcset": "/img/menu/iced-lemonade-360.webp 360w, /img/menu/iced-lemonade-720.webp 720w, /img/menu/iced-lemonade-1080.webp 1080w",
+  "color": "#d8b898",
+  "alpha": false
+ },
+ "menu/iced-mocha-strawberry": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/iced-mocha-strawberry-720.webp",
+  "srcset": "/img/menu/iced-mocha-strawberry-360.webp 360w, /img/menu/iced-mocha-strawberry-720.webp 720w, /img/menu/iced-mocha-strawberry-1080.webp 1080w",
+  "color": "#d8a878",
+  "alpha": false
+ },
+ "menu/latte": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/latte-720.webp",
+  "srcset": "/img/menu/latte-360.webp 360w, /img/menu/latte-720.webp 720w, /img/menu/latte-1080.webp 1080w",
+  "color": "#c8a888",
+  "alpha": false
+ },
+ "menu/lotus-biscoff-frappe": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/lotus-biscoff-frappe-720.webp",
+  "srcset": "/img/menu/lotus-biscoff-frappe-360.webp 360w, /img/menu/lotus-biscoff-frappe-720.webp 720w, /img/menu/lotus-biscoff-frappe-1080.webp 1080w",
+  "color": "#d8c8c8",
+  "alpha": false
+ },
+ "menu/matcha": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/matcha-720.webp",
+  "srcset": "/img/menu/matcha-360.webp 360w, /img/menu/matcha-720.webp 720w, /img/menu/matcha-1080.webp 1080w",
+  "color": "#d8b8a8",
+  "alpha": false
+ },
+ "menu/matcha-brown-sugar": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/matcha-brown-sugar-720.webp",
+  "srcset": "/img/menu/matcha-brown-sugar-360.webp 360w, /img/menu/matcha-brown-sugar-720.webp 720w, /img/menu/matcha-brown-sugar-1080.webp 1080w",
+  "color": "#d8b898",
+  "alpha": false
+ },
+ "menu/matcha-strawberry": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/matcha-strawberry-720.webp",
+  "srcset": "/img/menu/matcha-strawberry-360.webp 360w, /img/menu/matcha-strawberry-720.webp 720w, /img/menu/matcha-strawberry-1080.webp 1080w",
+  "color": "#c8a898",
+  "alpha": false
+ },
+ "menu/mocha-chip-frappe": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/mocha-chip-frappe-720.webp",
+  "srcset": "/img/menu/mocha-chip-frappe-360.webp 360w, /img/menu/mocha-chip-frappe-720.webp 720w, /img/menu/mocha-chip-frappe-1080.webp 1080w",
+  "color": "#d8c8b8",
+  "alpha": false
+ },
+ "menu/mocha-latte": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/mocha-latte-720.webp",
+  "srcset": "/img/menu/mocha-latte-360.webp 360w, /img/menu/mocha-latte-720.webp 720w, /img/menu/mocha-latte-1080.webp 1080w",
+  "color": "#d8a888",
+  "alpha": false
+ },
+ "menu/mojito-ocean-blue": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/mojito-ocean-blue-720.webp",
+  "srcset": "/img/menu/mojito-ocean-blue-360.webp 360w, /img/menu/mojito-ocean-blue-720.webp 720w, /img/menu/mojito-ocean-blue-1080.webp 1080w",
+  "color": "#e8c8b8",
+  "alpha": false
+ },
+ "menu/nutella-chocolate": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/nutella-chocolate-720.webp",
+  "srcset": "/img/menu/nutella-chocolate-360.webp 360w, /img/menu/nutella-chocolate-720.webp 720w, /img/menu/nutella-chocolate-1080.webp 1080w",
+  "color": "#c8a898",
+  "alpha": false
+ },
+ "menu/oatmilk-latte": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/oatmilk-latte-720.webp",
+  "srcset": "/img/menu/oatmilk-latte-360.webp 360w, /img/menu/oatmilk-latte-720.webp 720w, /img/menu/oatmilk-latte-1080.webp 1080w",
+  "color": "#e8b888",
+  "alpha": false
+ },
+ "menu/oatmilk-spanish-latte": {
+  "w": 1024,
+  "h": 1024,
+  "src": "/img/menu/oatmilk-spanish-latte-720.webp",
+  "srcset": "/img/menu/oatmilk-spanish-latte-360.webp 360w, /img/menu/oatmilk-spanish-latte-720.webp 720w, /img/menu/oatmilk-spanish-latte-1080.webp 1024w",
+  "color": "#d8a888",
+  "alpha": false
+ },
+ "menu/passion-fruit-sparkling": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/passion-fruit-sparkling-720.webp",
+  "srcset": "/img/menu/passion-fruit-sparkling-360.webp 360w, /img/menu/passion-fruit-sparkling-720.webp 720w, /img/menu/passion-fruit-sparkling-1080.webp 1080w",
+  "color": "#d8b898",
+  "alpha": false
+ },
+ "menu/pistachio-chocolate-latte": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/pistachio-chocolate-latte-720.webp",
+  "srcset": "/img/menu/pistachio-chocolate-latte-360.webp 360w, /img/menu/pistachio-chocolate-latte-720.webp 720w, /img/menu/pistachio-chocolate-latte-1080.webp 1080w",
+  "color": "#d8a878",
+  "alpha": false
+ },
+ "menu/pistachio-frappe": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/pistachio-frappe-720.webp",
+  "srcset": "/img/menu/pistachio-frappe-360.webp 360w, /img/menu/pistachio-frappe-720.webp 720w, /img/menu/pistachio-frappe-1080.webp 1080w",
+  "color": "#e8d8c8",
+  "alpha": false
+ },
+ "menu/pomegranate": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/pomegranate-720.webp",
+  "srcset": "/img/menu/pomegranate-360.webp 360w, /img/menu/pomegranate-720.webp 720w, /img/menu/pomegranate-1080.webp 1080w",
+  "color": "#d8b8a8",
+  "alpha": false
+ },
+ "menu/roselle-tea": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/roselle-tea-720.webp",
+  "srcset": "/img/menu/roselle-tea-360.webp 360w, /img/menu/roselle-tea-720.webp 720w, /img/menu/roselle-tea-1080.webp 1080w",
+  "color": "#c8a888",
+  "alpha": false
+ },
+ "menu/soft-serve-cone": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/soft-serve-cone-720.webp",
+  "srcset": "/img/menu/soft-serve-cone-360.webp 360w, /img/menu/soft-serve-cone-720.webp 720w, /img/menu/soft-serve-cone-1080.webp 1080w",
+  "color": "#e8d8b8",
+  "alpha": false
+ },
+ "menu/spanish-latte": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/spanish-latte-720.webp",
+  "srcset": "/img/menu/spanish-latte-360.webp 360w, /img/menu/spanish-latte-720.webp 720w, /img/menu/spanish-latte-1080.webp 1080w",
+  "color": "#c8a878",
+  "alpha": false
+ },
+ "menu/strawberry": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/strawberry-720.webp",
+  "srcset": "/img/menu/strawberry-360.webp 360w, /img/menu/strawberry-720.webp 720w, /img/menu/strawberry-1080.webp 1080w",
+  "color": "#c8b898",
+  "alpha": false
+ },
+ "menu/strawberry-cheesecake-frappe": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/strawberry-cheesecake-frappe-720.webp",
+  "srcset": "/img/menu/strawberry-cheesecake-frappe-360.webp 360w, /img/menu/strawberry-cheesecake-frappe-720.webp 720w, /img/menu/strawberry-cheesecake-frappe-1080.webp 1080w",
+  "color": "#e8d8c8",
+  "alpha": false
+ },
+ "menu/strawberry-chocolate": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/strawberry-chocolate-720.webp",
+  "srcset": "/img/menu/strawberry-chocolate-360.webp 360w, /img/menu/strawberry-chocolate-720.webp 720w, /img/menu/strawberry-chocolate-1080.webp 1080w",
+  "color": "#c8a888",
+  "alpha": false
+ },
+ "menu/strawberry-lemonade-sparkling": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/strawberry-lemonade-sparkling-720.webp",
+  "srcset": "/img/menu/strawberry-lemonade-sparkling-360.webp 360w, /img/menu/strawberry-lemonade-sparkling-720.webp 720w, /img/menu/strawberry-lemonade-sparkling-1080.webp 1080w",
+  "color": "#d8b898",
+  "alpha": false
+ },
+ "outlets/aeon-arch": {
+  "w": 1600,
+  "h": 1067,
+  "src": "/img/outlets/aeon-arch-1024.webp",
+  "srcset": "/img/outlets/aeon-arch-640.webp 640w, /img/outlets/aeon-arch-1024.webp 1024w, /img/outlets/aeon-arch-1600.webp 1600w",
+  "color": "#b8c8c8",
+  "alpha": false
+ },
+ "outlets/aeon-kiosk": {
+  "w": 1600,
+  "h": 1067,
+  "src": "/img/outlets/aeon-kiosk-1024.webp",
+  "srcset": "/img/outlets/aeon-kiosk-640.webp 640w, /img/outlets/aeon-kiosk-1024.webp 1024w, /img/outlets/aeon-kiosk-1600.webp 1600w",
+  "color": "#a89878",
+  "alpha": false
+ },
+ "outlets/aeon-motion": {
+  "w": 1600,
+  "h": 1067,
+  "src": "/img/outlets/aeon-motion-1024.webp",
+  "srcset": "/img/outlets/aeon-motion-640.webp 640w, /img/outlets/aeon-motion-1024.webp 1024w, /img/outlets/aeon-motion-1600.webp 1600w",
+  "color": "#b8a888",
+  "alpha": false
+ },
+ "outlets/aeon-sign": {
+  "w": 1600,
+  "h": 1067,
+  "src": "/img/outlets/aeon-sign-1024.webp",
+  "srcset": "/img/outlets/aeon-sign-640.webp 640w, /img/outlets/aeon-sign-1024.webp 1024w, /img/outlets/aeon-sign-1600.webp 1600w",
+  "color": "#b8b8b8",
+  "alpha": false
+ },
+ "outlets/kuala-lipis": {
+  "w": 800,
+  "h": 1067,
+  "src": "/img/outlets/kuala-lipis-800.webp",
+  "srcset": "/img/outlets/kuala-lipis-480.webp 480w, /img/outlets/kuala-lipis-800.webp 800w",
+  "color": "#f8f8f8",
+  "alpha": false
+ },
+ "outlets/lunas-counter": {
+  "w": 480,
+  "h": 639,
+  "src": "/img/outlets/lunas-counter-480.webp",
+  "srcset": "/img/outlets/lunas-counter-480.webp 480w",
+  "color": "#c89868",
+  "alpha": false
+ },
+ "outlets/mutiara-damansara": {
+  "w": 1536,
+  "h": 2048,
+  "src": "/img/outlets/mutiara-damansara-1024.webp",
+  "srcset": "/img/outlets/mutiara-damansara-640.webp 640w, /img/outlets/mutiara-damansara-1024.webp 1024w, /img/outlets/mutiara-damansara-1600.webp 1536w",
+  "color": "#080808",
+  "alpha": false
+ },
+ "people/barista-serve": {
+  "w": 1600,
+  "h": 1067,
+  "src": "/img/people/barista-serve-1024.webp",
+  "srcset": "/img/people/barista-serve-640.webp 640w, /img/people/barista-serve-1024.webp 1024w, /img/people/barista-serve-1600.webp 1600w",
+  "color": "#181818",
+  "alpha": false
+ },
+ "people/baristas-grinders": {
+  "w": 1600,
+  "h": 1067,
+  "src": "/img/people/baristas-grinders-1024.webp",
+  "srcset": "/img/people/baristas-grinders-640.webp 640w, /img/people/baristas-grinders-1024.webp 1024w, /img/people/baristas-grinders-1600.webp 1600w",
+  "color": "#a8b8b8",
+  "alpha": false
+ },
+ "people/crew-1": {
+  "w": 400,
+  "h": 533,
+  "src": "/img/people/crew-1-400.webp",
+  "srcset": "/img/people/crew-1-400.webp 400w",
+  "color": "#181818",
+  "alpha": false
+ },
+ "people/crew-2": {
+  "w": 400,
+  "h": 533,
+  "src": "/img/people/crew-2-400.webp",
+  "srcset": "/img/people/crew-2-400.webp 400w",
+  "color": "#c8b898",
+  "alpha": false
+ },
+ "people/crew-3": {
+  "w": 400,
+  "h": 533,
+  "src": "/img/people/crew-3-400.webp",
+  "srcset": "/img/people/crew-3-400.webp 400w",
+  "color": "#383828",
+  "alpha": false
+ },
+ "people/crew-4": {
+  "w": 400,
+  "h": 533,
+  "src": "/img/people/crew-4-400.webp",
+  "srcset": "/img/people/crew-4-400.webp 400w",
+  "color": "#383828",
+  "alpha": false
+ },
+ "people/crew-5": {
+  "w": 400,
+  "h": 533,
+  "src": "/img/people/crew-5-400.webp",
+  "srcset": "/img/people/crew-5-400.webp 400w",
+  "color": "#c8c8b8",
+  "alpha": false
+ },
+ "premix/box-sachet": {
+  "w": 1200,
+  "h": 1076,
+  "src": "/img/premix/box-sachet-1200.webp",
+  "srcset": "/img/premix/box-sachet-640.webp 640w, /img/premix/box-sachet-1200.webp 1200w",
+  "color": "#385858",
+  "alpha": true
+ },
+ "premix/lifestyle-hand": {
+  "w": 1024,
+  "h": 1024,
+  "src": "/img/premix/lifestyle-hand-1024.webp",
+  "srcset": "/img/premix/lifestyle-hand-640.webp 640w, /img/premix/lifestyle-hand-1024.webp 1024w",
+  "color": "#283838",
+  "alpha": false
+ },
+ "premix/lifestyle-open": {
+  "w": 1024,
+  "h": 1024,
+  "src": "/img/premix/lifestyle-open-1024.webp",
+  "srcset": "/img/premix/lifestyle-open-640.webp 640w, /img/premix/lifestyle-open-1024.webp 1024w",
+  "color": "#684838",
+  "alpha": false
+ },
+ "premix/lifestyle-wide": {
+  "w": 1536,
+  "h": 1024,
+  "src": "/img/premix/lifestyle-wide-1536.webp",
+  "srcset": "/img/premix/lifestyle-wide-768.webp 768w, /img/premix/lifestyle-wide-1536.webp 1536w",
+  "color": "#283838",
+  "alpha": false
+ },
+ "premix/sachet": {
+  "w": 900,
+  "h": 810,
+  "src": "/img/premix/sachet-900.webp",
+  "srcset": "/img/premix/sachet-480.webp 480w, /img/premix/sachet-900.webp 900w",
+  "color": "#f8f8f8",
+  "alpha": true
+ },
+ "reels/capik": {
+  "src": "/video/reels/capik.mp4",
+  "poster": "/video/reels/capik-poster.webp",
+  "w": 540,
+  "h": 960,
+  "duration": 73,
+  "bytes": 6010144
+ },
+ "reels/coffee-music": {
+  "src": "/video/reels/coffee-music.mp4",
+  "poster": "/video/reels/coffee-music-poster.webp",
+  "w": 540,
+  "h": 968,
+  "duration": 15,
+  "bytes": 1175671
+ },
+ "reels/community": {
+  "src": "/video/reels/community.mp4",
+  "poster": "/video/reels/community-poster.webp",
+  "w": 540,
+  "h": 960,
+  "duration": 22,
+  "bytes": 1650094
+ },
+ "reels/damansara": {
+  "src": "/video/reels/damansara.mp4",
+  "poster": "/video/reels/damansara-poster.webp",
+  "w": 540,
+  "h": 960,
+  "duration": 19,
+  "bytes": 1730049
+ },
+ "reels/damansara-1": {
+  "src": "/video/reels/damansara-1.mp4",
+  "poster": "/video/reels/damansara-1-poster.webp",
+  "w": 540,
+  "h": 960,
+  "duration": 21,
+  "bytes": 2917906
+ },
+ "reels/diari-melaka": {
+  "src": "/video/reels/diari-melaka.mp4",
+  "poster": "/video/reels/diari-melaka-poster.webp",
+  "w": 540,
+  "h": 960,
+  "duration": 46,
+  "bytes": 4337216
+ },
+ "reels/khaidir-adam": {
+  "src": "/video/reels/khaidir-adam.mp4",
+  "poster": "/video/reels/khaidir-adam-poster.webp",
+  "w": 540,
+  "h": 960,
+  "duration": 61,
+  "bytes": 2934168
+ },
+ "reels/koi-anak-maran": {
+  "src": "/video/reels/koi-anak-maran.mp4",
+  "poster": "/video/reels/koi-anak-maran-poster.webp",
+  "w": 540,
+  "h": 960,
+  "duration": 75,
+  "bytes": 5816066
+ },
+ "reels/lunas": {
+  "src": "/video/reels/lunas.mp4",
+  "poster": "/video/reels/lunas-poster.webp",
+  "w": 540,
+  "h": 960,
+  "duration": 16,
+  "bytes": 1735904
+ },
+ "reels/lunas-perak": {
+  "src": "/video/reels/lunas-perak.mp4",
+  "poster": "/video/reels/lunas-perak-poster.webp",
+  "w": 540,
+  "h": 960,
+  "duration": 27,
+  "bytes": 2783729
+ },
+ "reels/my-food-delivery": {
+  "src": "/video/reels/my-food-delivery.mp4",
+  "poster": "/video/reels/my-food-delivery-poster.webp",
+  "w": 540,
+  "h": 960,
+  "duration": 53,
+  "bytes": 4718540
+ },
+ "reels/port-makan-malaya": {
+  "src": "/video/reels/port-makan-malaya.mp4",
+  "poster": "/video/reels/port-makan-malaya-poster.webp",
+  "w": 540,
+  "h": 960,
+  "duration": 56,
+  "bytes": 5178020
+ },
+ "reels/simple-trick": {
+  "src": "/video/reels/simple-trick.mp4",
+  "poster": "/video/reels/simple-trick-poster.webp",
+  "w": 540,
+  "h": 960,
+  "duration": 9,
+  "bytes": 657179
+ },
+ "reels/syok-wei": {
+  "src": "/video/reels/syok-wei.mp4",
+  "poster": "/video/reels/syok-wei-poster.webp",
+  "w": 540,
+  "h": 960,
+  "duration": 75,
+  "bytes": 6648906
+ },
+ "reels/zulaeikha": {
+  "src": "/video/reels/zulaeikha.mp4",
+  "poster": "/video/reels/zulaeikha-poster.webp",
+  "w": 540,
+  "h": 960,
+  "duration": 71,
+  "bytes": 6631528
+ },
+ "story/hero-still": {
+  "w": 600,
+  "h": 480,
+  "src": "/img/story/hero-still-600.webp",
+  "srcset": "/img/story/hero-still-600.webp 600w",
+  "color": "#081808",
+  "alpha": false
+ }
+}

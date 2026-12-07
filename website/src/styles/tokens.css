@@ -1,0 +1,58 @@
+/* Coffeur design tokens: kiosk night, emerald panels, crema gold, steamed milk. */
+:root {
+  /* Colour */
+  --night: #04120d;
+  --night-2: #071d16;
+  --panel: #0e3b2c;
+  --panel-2: #134a37;
+  --emerald: #1f8a63;
+  --gold: #d9a85b;
+  --gold-hi: #f0c983;
+  --gold-deep: #a97a32;
+  --milk: #f3ecdf;
+  --milk-2: #e9dfcc;
+  --roast: #2b1a10;
+  --ink: #0f241c;
+  --danger: #ff8a73;
+  --ok: #7fd1a8;
+
+  --text-on-dark: var(--milk);
+  --muted-on-dark: rgb(243 236 223 / 0.7);
+  --faint-on-dark: rgb(243 236 223 / 0.5);
+  --line-on-dark: rgb(243 236 223 / 0.14);
+  --text-on-light: var(--ink);
+  --muted-on-light: rgb(15 36 28 / 0.72);
+  --line-on-light: rgb(15 36 28 / 0.14);
+
+  /* Type */
+  --font-display: 'Antonio Variable', 'Antonio', 'Arial Narrow', sans-serif;
+  --font-body: 'Lexend Variable', 'Lexend', 'Segoe UI', system-ui, sans-serif;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: 1.5rem;
+  --step-3: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --step-4: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  --step-5: clamp(3rem, 1.9rem + 4.4vw, 5.75rem);
+  --step-6: clamp(3.6rem, 2rem + 7vw, 8.5rem);
+
+  /* Space and layout */
+  --gutter: clamp(20px, 4vw, 56px);
+  --container: 1320px;
+  --section: clamp(56px, 6.4vw, 104px);
+  --radius-lg: 22px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --header-h: 76px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --glow-gold: 0 0 0 1px rgb(240 201 131 / 0.35), 0 10px 34px -6px rgb(217 168 91 / 0.55);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --header-h: 64px;
+  }
+}

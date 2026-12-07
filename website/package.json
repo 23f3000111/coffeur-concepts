@@ -1,0 +1,30 @@
+{
+  "name": "coffeur-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Coffeur Sdn Bhd company website: Till The Last Sip",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "test": "node --test test/",
+    "assets": "node scripts/prepare-assets.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/antonio": "^5.3.1",
+    "@fontsource-variable/lexend": "^5.3.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.88.0",
+    "sharp": "^0.35.6",
+    "simple-icons": "^16.40.0",
+    "vite": "^8.4.1"
+  }
+}

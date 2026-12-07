@@ -3,3 +3,12 @@ UI Images/
 docs/
 .playwright-mcp/
 *.log
+
+# Client Drive originals (large, private) and site build output
+Client Drive/
+website/node_modules/
+website/dist/
+.superpowers/
+# Client brief and reference video (client originals, kept local)
+Coffeur_Website_Development_Brief_English.pdf
+client_choice.mp4

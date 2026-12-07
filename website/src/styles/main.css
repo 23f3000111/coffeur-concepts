@@ -1,0 +1,8 @@
+/* Coffeur site styles. Fonts are self-hosted from @fontsource (OFL). */
+@import '@fontsource-variable/antonio/wght.css';
+@import '@fontsource-variable/lexend/wght.css';
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import './sections.css';
+@import './pages.css';
