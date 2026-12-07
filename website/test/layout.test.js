@@ -51,3 +51,13 @@ test('structured data on every page is valid JSON', () => {
     assert.doesNotThrow(() => JSON.parse(json), p.id);
   }
 });
+
+test('a staging build (SITE_NOINDEX) keeps every page out of search results', () => {
+  process.env.SITE_NOINDEX = '1';
+  try {
+    for (const p of pages) assert.match(render('head', p.id), /<meta name="robots" content="noindex, nofollow">/, p.id);
+  } finally {
+    delete process.env.SITE_NOINDEX;
+  }
+  assert.doesNotMatch(render('head', 'home'), /noindex/);
+});

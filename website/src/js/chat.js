@@ -141,7 +141,8 @@ export function initChat() {
       wrap.style.gap = '4px';
       for (const [label, href] of links) {
         const a = document.createElement('a');
-        a.href = href;
+        // Site links are written root-relative; follow the deploy's base path (e.g. GitHub Pages).
+        a.href = href.startsWith('/') && !href.startsWith('//') ? import.meta.env.BASE_URL + href.slice(1) : href;
         a.textContent = label;
         if (/^https?:/.test(href)) {
           a.target = '_blank';

@@ -17,7 +17,8 @@ export function head(ctx) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
-${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
+${process.env.SITE_NOINDEX ? '<meta name="robots" content="noindex, nofollow">' : ''}
+${page.noindex ? (process.env.SITE_NOINDEX ? '' : '<meta name="robots" content="noindex">') : `<link rel="canonical" href="${url}">`}
 <meta name="theme-color" content="#04120d">
 <meta name="color-scheme" content="dark light">
 <meta property="og:type" content="website">

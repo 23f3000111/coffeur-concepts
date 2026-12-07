@@ -25,6 +25,16 @@ npm run preview    # serve dist/ at http://localhost:4173
 
 Upload the contents of `dist/` to the web host. That folder is the whole website.
 
+### GitHub Pages (staging preview)
+
+Every push to `main` runs `.github/workflows/deploy-pages.yml`: it installs, runs the tests, builds with
+`SITE_BASE=/<repo>/` (Pages serves the site under the repository name) and `SITE_NOINDEX=1` (adds
+`noindex, nofollow` so search engines wait for the real domain), then publishes `dist/`.
+
+- Live preview: https://23f3000111.github.io/coffeur-concepts/
+- To build the same way locally (PowerShell): `$env:SITE_BASE='/coffeur-concepts/'; npm run build; npm run preview`
+- For launch on www.coffeur.com, build without these variables, so pages are indexable with root-relative links.
+
 ## Editing content
 
 All words, facts and links live in `src/content/`. Edit, then `npm run build` and re-upload.

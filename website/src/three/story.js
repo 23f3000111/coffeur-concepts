@@ -92,7 +92,7 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
   const loader = new THREE.TextureLoader();
   const productsReady = new Promise((resolve) => {
     loader.load(
-      '/3d/box-front.webp',
+      `${import.meta.env.BASE_URL}3d/box-front.webp`,
       (tex) => {
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
