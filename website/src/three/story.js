@@ -1,11 +1,12 @@
 /**
  * The home story: one WebGL scene driven by scroll progress (0..1) through four scenes:
- *   0 hero mug with a coffee ribbon · 1 the pour · 2 Healthy Mix · 3 beans form the Malaysia map.
+ *   0 roasted beans drifting over the café film · 1 the journey · 2 Healthy Mix · 3 beans form the Malaysia map.
+ * The hero's coffee visual itself is a video layer in the page (see home.js), not part of this scene.
  * createStory(canvas, { tier }) → { setProgress, setPointer, start, stop, dispose, ready }
  */
 import * as THREE from 'three';
 import { TIERS, sceneWeights, smoothstep, blend, clamp, lerp } from './quality.js';
-import { makeMaterials, liquify, makeMug, makeRibbon, makePour, makeBeans, makeProducts, makePins, makeDust } from './objects.js';
+import { makeMaterials, makeBeans, makeProducts, makePins, makeDust } from './objects.js';
 
 const FOV = 30;
 const CAM_Z = 7.4;
@@ -57,25 +58,6 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
   scene.add(key, rim, fill, glint);
 
   const mats = makeMaterials(tier);
-  const ribbonWobble = liquify(mats.ribbon, { amp: 0.006, freq: 38, speed: 2.4 });
-  const coffeeWobble = liquify(mats.coffee, { amp: 0.006, freq: 16, speed: 9 });
-
-  /* Hero: mug + ribbon + pour */
-  const hero = new THREE.Group();
-  const heroTilt = new THREE.Group();
-  const heroCentre = new THREE.Group();
-  heroCentre.position.y = -0.6;
-  hero.add(heroTilt);
-  heroTilt.add(heroCentre);
-  const mug = makeMug(renderer, mats);
-  heroCentre.add(mug.group);
-  const ribbonPivot = new THREE.Group();
-  const ribbon = makeRibbon(tier.ribbon, mats.ribbon);
-  ribbonPivot.add(ribbon.mesh);
-  heroCentre.add(ribbonPivot);
-  const pour = makePour(mats.coffee, tier.droplets);
-  heroCentre.add(pour.group);
-  scene.add(hero);
 
   /* Beans, dust, map */
   const beans = makeBeans(tier, mats.bean);
@@ -119,11 +101,11 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
     const portrait = camera.aspect < 0.95;
     if (portrait) {
       const s = clamp(visW / 3.3, 0.45, 0.9);
-      L = { portrait, s, hx: 0, hy: visH * 0.2, px: 0, py: visH * 0.19, mx: 0.05, my: visH * 0.3, ms: clamp(visW / 3.9, 0.42, 0.9), visW, visH };
+      L = { portrait, s, px: 0, py: visH * 0.19, mx: 0.05, my: visH * 0.3, ms: clamp(visW / 3.9, 0.42, 0.9), visW, visH };
     } else {
       const s = clamp(visW / 7.2, 0.66, 0.98);
       const hx = clamp(visW * 0.19, 0.95, 1.75);
-      L = { portrait, s, hx, hy: 0.05, px: hx + 0.05, py: 0.05, mx: hx + 0.15, my: 0.02, ms: 1, visW, visH };
+      L = { portrait, s, px: hx + 0.05, py: 0.05, mx: hx + 0.15, my: 0.02, ms: 1, visW, visH };
     }
   }
   layout();
@@ -161,48 +143,6 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
     /* Camera */
     camera.position.set(pointer.x * 0.25, 0.35 + pointer.y * 0.12, blend([CAM_Z, CAM_Z - 0.5, CAM_Z - 0.2, CAM_Z + 0.2], w));
     camera.lookAt(0, 0, 0);
-
-    /* Hero mug */
-    const s = L.s;
-    const heroPos = L.portrait
-      ? blend([[L.hx, L.hy, 0], [L.hx, L.hy - 0.1, 1.0], [L.hx + 0.9, L.hy + 1.2, -5.5], [L.hx + 1.6, L.hy + 6, -9]], w)
-      : blend([[L.hx, L.hy, 0], [L.hx - 0.35, L.hy - 0.2, 0.9], [L.hx + 1.7, L.hy + 1.4, -5.5], [L.hx + 3, L.hy + 6, -9]], w);
-    hero.position.set(heroPos[0], heroPos[1] - (1 - intro) * 0.5, heroPos[2]);
-    hero.scale.setScalar(s * blend([1, 1.04, 0.85, 0.7], w) * (0.88 + 0.12 * intro));
-    heroTilt.rotation.x = blend([0.36, 0.7, 0.3, 0.2], w) + pointer.y * 0.06 + Math.sin(elapsed * 0.6) * 0.02;
-    heroTilt.rotation.y = pointer.x * 0.28 + Math.sin(elapsed * 0.35) * 0.12;
-    heroTilt.rotation.z = Math.sin(elapsed * 0.5) * 0.025;
-
-    /* Ribbon: draws in on load, spins, shrinks away after the pour */
-    ribbonPivot.rotation.y = elapsed * 0.32;
-    const ribbonScale = blend([1, 0.92, 0.55, 0.0001], w);
-    ribbonPivot.scale.setScalar(Math.max(0.0001, ribbonScale));
-    ribbon.mesh.geometry.setDrawRange(0, Math.floor((ribbon.indexCount / 6) * intro) * 6);
-    ribbonWobble.uTime.value = elapsed;
-    coffeeWobble.uTime.value = elapsed;
-
-    /* Pour: stream grows down into the cup during scene 1, splash while it lands */
-    const pourIn = smoothstep(0.255, 0.33, p);
-    const pourOut = smoothstep(0.44, 0.5, p);
-    const top = 4.2;
-    const len = (top - mug.surfaceY) * pourIn;
-    const thin = 1 - pourOut;
-    pour.stream.visible = pourIn > 0.001 && thin > 0.01;
-    pour.stream.position.set(0, top - len * pourOut, 0); // the tail falls in after the pour stops
-    pour.stream.scale.set(thin, Math.max(0.0001, len * (1 - pourOut)), thin);
-    const splashing = pourIn > 0.97 && pourOut < 0.6;
-    pour.drops.visible = splashing;
-    if (splashing) {
-      pour.seeds.forEach((d, i) => {
-        const tau = (elapsed * 1.6 + d.phase) % 1;
-        const r = 0.08 + d.speed * tau;
-        v.set(Math.cos(d.a) * r, mug.surfaceY + d.up * tau - 1.9 * tau * tau, Math.sin(d.a) * r);
-        const size = d.size * (1 - tau) * (1 - pourOut);
-        m4.compose(v, q.identity(), scl.setScalar(Math.max(0.0001, size)));
-        pour.drops.setMatrixAt(i, m4);
-      });
-      pour.drops.instanceMatrix.needsUpdate = true;
-    }
 
     /* Products */
     if (products) {
@@ -260,7 +200,7 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
         q.copy(qFree).slerp(qMap, mi);
       } else q.copy(qFree);
       let size;
-      if (b.free) size = lerp(b.size, 0.072 * L.ms, mi);
+      if (b.free) size = lerp(b.size * (0.2 + 0.8 * intro), 0.072 * L.ms, mi); // beans grow in on load
       else size = 0.072 * L.ms * mi;
       // free beans thin out while the products are on stage, so the pack stays clear
       if (b.free && b.home.z > -1) size *= 1 - 0.6 * w[2] * (1 - mi);
@@ -306,7 +246,7 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
       ro.disconnect();
       renderer.dispose();
     },
-    debug: { scene, camera, hero, heroTilt, ribbon, ribbonPivot, beans, renderer },
+    debug: { scene, camera, beans, renderer },
     ready: Promise.all([productsReady]).then(() => {
       update(0.016);
       renderer.render(scene, camera);

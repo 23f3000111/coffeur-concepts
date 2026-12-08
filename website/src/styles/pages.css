@@ -16,7 +16,7 @@
 .story__film {
   position: absolute;
   inset: 0;
-  z-index: -3;
+  z-index: -4;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -32,29 +32,42 @@
   height: 100%;
   display: none;
 }
-/* Shown instead of the live 3D scene (reduced motion, no WebGL) */
-.story__still {
+/*
+ * Hero visual: an AI-generated coffee loop shot on pure black. Screen blending drops the black so only the
+ * lit coffee shows over the café film, and the elliptical mask fades the clip's edges into the page.
+ */
+.story__visual {
   position: absolute;
-  z-index: -1;
-  right: var(--gutter);
-  top: calc(var(--header-h) + 40px);
-  width: min(42vw, 600px);
-  height: auto;
-  mix-blend-mode: lighten;
+  z-index: -2;
+  left: 70%;
+  top: 50%;
+  /* Sized by width and height, so short laptop screens get a smaller swirl that clears the text */
+  width: min(60vw, 108vh, 1080px);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -48%);
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
   pointer-events: none;
+  will-change: transform, opacity;
 }
-html.story-live .story__still {
-  display: none;
+.story__visual video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 @media (max-width: 900px) {
-  .story__still {
-    display: none;
+  .story__visual {
+    left: 50%;
+    top: calc(var(--header-h) - 4vh);
+    width: 130vw;
+    transform: translateX(-50%);
   }
 }
 .story__shade {
   position: absolute;
   inset: 0;
-  z-index: -2;
+  z-index: -3;
   background:
     radial-gradient(90% 70% at 72% 45%, rgb(14 59 44 / 0.25), transparent 70%),
     linear-gradient(90deg, rgb(4 18 13 / 0.92) 0%, rgb(4 18 13 / 0.55) 46%, rgb(4 18 13 / 0.2) 100%),
@@ -71,10 +84,11 @@ html.story-live .story__still {
   display: grid;
   gap: 24px;
   justify-items: start;
-  max-width: 660px;
+  max-width: 740px;
 }
 .story__title {
   font-size: clamp(2.9rem, 1.3rem + 4.4vw, 6.4rem);
+  line-height: 1.08;
   max-width: 9.6em;
 }
 .story__title span {
@@ -85,6 +99,7 @@ html.story-live .story__still {
 }
 .story__panel .h1 {
   font-size: clamp(2.3rem, 1.3rem + 3vw, 4.4rem);
+  line-height: 1.08;
   max-width: 14ch;
 }
 .story__facts {
@@ -145,7 +160,7 @@ html.story-live .story__panel {
   position: absolute;
   left: var(--gutter);
   bottom: clamp(64px, 13vh, 150px);
-  width: min(660px, calc(100% - var(--gutter) * 2));
+  width: min(740px, calc(100% - var(--gutter) * 2));
   /* Opacity only (not visibility), so screen readers can still read every scene */
   opacity: 0;
   pointer-events: none;
@@ -171,6 +186,7 @@ html.story-live .story__progress {
 .story__progress li {
   position: relative;
   padding-right: 22px;
+  text-shadow: 0 1px 10px rgb(4 18 13 / 0.95), 0 0 2px rgb(4 18 13 / 0.9);
   font-size: 0.75rem;
   color: var(--faint-on-dark);
   text-align: right;
@@ -220,6 +236,13 @@ html.story-live .story__hint {
     transform: translate(-50%, 6px);
   }
 }
+.story--visual .story__shade {
+  background:
+    radial-gradient(34% 46% at 74% 52%, rgb(4 18 13 / 0.8), transparent 100%),
+    linear-gradient(90deg, rgb(4 18 13 / 0.92) 0%, rgb(4 18 13 / 0.55) 46%, rgb(4 18 13 / 0.2) 100%),
+    linear-gradient(180deg, rgb(4 18 13 / 0.65) 0%, transparent 22%, transparent 70%, rgb(4 18 13 / 0.95) 100%);
+}
+
 @media (max-width: 900px) {
   html.story-live .story__progress {
     top: auto;

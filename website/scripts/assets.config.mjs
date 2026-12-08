@@ -27,9 +27,6 @@ export const images = [
   /* Cone ice cream: developer render (brief 05 allows developer-supplied imagery), made with tools/softserve.html */
   { key: 'menu/soft-serve-cone', src: 'website/tools/renders/soft-serve-cone.png', widths: [360, 720, 1080], aspect: '1:1', quality: 80 },
 
-  /* Still of the 3D hero (mug + coffee ribbon) for reduced-motion and no-WebGL visitors; from tools/renders */
-  { key: 'story/hero-still', src: 'website/tools/renders/hero-still.png', crop: { left: 60, top: 50, width: 600, height: 480 }, widths: [600], quality: 84 },
-
   /* Outlets */
   photo('outlets/aeon-kiosk', `${AEON}/DSC06393.jpg`),
   photo('outlets/aeon-sign', `${AEON}/DSC06414.jpg`),
@@ -127,6 +124,24 @@ export const montages = [
       { suffix: 'wide', w: 1280, h: 720, crf: 31 },
       { suffix: 'tall', w: 540, h: 960, crf: 31 }
     ]
+  }
+];
+
+/*
+ * Hero visual (replaces the 3D cup the client rejected): a short AI-generated coffee clip on a pure black
+ * background, composited over the café film with screen blending. Drop the generated file at
+ * Client Drive/Generated/hero-visual.mp4 and run `npm run assets`. `loopFade` crossfades the end into the
+ * start so any clip loops seamlessly; `blackPoint` pushes near-black to true black so no box shows.
+ */
+export const loops = [
+  {
+    key: 'film/hero-visual',
+    src: `${DRIVE}/Generated/hero-visual.mp4`,
+    width: 1600,
+    fps: 24,
+    loopFade: 0, // the ElevenLabs clip (Seedance, same start and end frame) already loops; use 0.8 for clips that don't
+    blackPoint: 0.06,
+    crf: 25
   }
 ];
 

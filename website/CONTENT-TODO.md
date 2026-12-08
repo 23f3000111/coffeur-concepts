@@ -44,5 +44,7 @@ Brief 18: temporary placeholders are labelled and must be replaced before public
   Port Makan Malaya, Zulaeikha, Koi Anak Maran, Diari Melaka, Capik, Syok Wei, My Food Delivery.
 - Testimonials are Healthy Mix buyer reviews from Coffeur's Shopee feedback images, quoted word for word.
 - The home background film is cut from Coffeur's AEON Mall Shah Alam launch footage.
+- The home hero's coffee swirl is an AI-generated clip made for the site in ElevenLabs (Seedance); please confirm
+  the client is happy with it.
 - Healthy Mix lifestyle images come from Coffeur's Shopee image set. No Higgsfield AI concept images are used on
   the site.

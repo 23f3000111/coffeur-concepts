@@ -14,7 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import sharp from 'sharp';
-import { images, videos, textures, montages } from './assets.config.mjs';
+import { images, videos, textures, montages, loops } from './assets.config.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PROJECT = path.resolve(ROOT, '..');
@@ -278,6 +278,48 @@ async function buildMontage(spec) {
   }
 }
 
+/* ---------- 4c. Seamless loop (AI-generated hero visual) ---------- */
+async function buildLoop(spec) {
+  const out = path.join(PUBLIC, 'video', `${spec.key}.mp4`);
+  const poster = path.join(PUBLIC, 'video', `${spec.key}-poster.webp`);
+  const input = src(spec.src);
+  if (!fs.existsSync(input)) {
+    log(`  (no ${spec.src} yet: hero visual slot stays empty)`);
+    return;
+  }
+  if (fresh([out, poster]) && manifest[spec.key]) return;
+  ensureDir(out);
+  const info = JSON.parse(run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'json', input]));
+  const T = Number(info.format.duration);
+  const f = Math.min(spec.loopFade, T / 4);
+  const level = `colorlevels=rimin=${spec.blackPoint}:gimin=${spec.blackPoint}:bimin=${spec.blackPoint}`;
+  const prep = `[0:v]scale=${spec.width}:-2:flags=lanczos,${level},format=yuv420p`;
+  const graph = f
+    ? [
+        // Crossfade the clip's tail into its own head: the output starts and ends on the same frame.
+        `${prep},fps=30,split[a][b]`,
+        `[a]trim=start=${f.toFixed(3)},setpts=PTS-STARTPTS[main]`,
+        `[b]trim=end=${f.toFixed(3)},setpts=PTS-STARTPTS[head]`,
+        `[main][head]xfade=transition=fade:duration=${f.toFixed(3)}:offset=${(T - 2 * f).toFixed(3)}[v]`
+      ].join(';')
+    : // Already loops (generated with the same start and end frame): drop the repeated last frame.
+      `${prep},trim=end_frame=${Math.round(T * spec.fps) - 1},setpts=PTS-STARTPTS[v]`;
+  run('ffmpeg', ['-v', 'error', '-y', '-i', input, '-filter_complex', graph, '-map', '[v]', '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(spec.crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]);
+  const tmp = path.join(CACHE, 'poster.png');
+  run('ffmpeg', ['-v', 'error', '-y', '-i', out, '-frames:v', '1', tmp]);
+  await sharp(tmp).webp({ quality: 80 }).toFile(poster);
+  const probe = JSON.parse(run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height:format=duration', '-of', 'json', out]));
+  manifest[spec.key] = {
+    src: `/video/${spec.key}.mp4`,
+    poster: `/video/${spec.key}-poster.webp`,
+    w: probe.streams[0].width,
+    h: probe.streams[0].height,
+    duration: Math.round(Number(probe.format.duration) * 10) / 10,
+    bytes: fs.statSync(out).size
+  };
+  log(`  loop ${spec.key} ${(fs.statSync(out).size / 1048576).toFixed(2)} MB, ${Number(probe.format.duration).toFixed(2)} s`);
+}
+
 /* ---------- 5. Textures (perspective unwarp of a flat face) ---------- */
 function squareToQuad([[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) {
   const sx = x0 - x1 + x2 - x3;
@@ -350,6 +392,7 @@ for (const spec of images) if (wanted(spec.key)) await buildImage(spec);
 for (const spec of textures) if (wanted('3d/' + spec.key)) await buildTexture(spec);
 for (const spec of videos) if (wanted(spec.key)) await buildVideo(spec);
 for (const spec of montages) if (wanted(spec.keyBase)) await buildMontage(spec);
+for (const spec of loops) if (wanted(spec.key)) await buildLoop(spec);
 
 const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)));
 fs.writeFileSync(MANIFEST, JSON.stringify(sorted, null, 1) + '\n');

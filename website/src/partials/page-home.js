@@ -4,22 +4,31 @@ import { outlets } from '../content/outlets.js';
 import { healthyMix, comingSoon, tradeRoutes } from '../content/products.js';
 import { reels } from '../content/media.js';
 import { roles } from '../content/careers.js';
-import { esc, icon, img, btn, asset, ph } from './helpers.js';
+import { esc, icon, img, btn, asset, hasAsset, ph } from './helpers.js';
 import { sectionHead, opportunities, formatsStrip, outletCards, menuCard, reelCards, shopButtons, ctaBand, videoDialog } from './blocks.js';
 import { storeBadges, deliveryLogos } from './layout.js';
 
 const FEATURED = ['coffeur-latte', 'caramel-macchiato', 'spanish-latte', 'matcha-strawberry', 'lotus-biscoff-frappe', 'croffle-biscoff'];
 
+/* The AI-generated coffee loop that replaces the 3D cup. Rendered only once its file has been processed. */
+function heroVisual() {
+  if (!hasAsset('film/hero-visual')) return '';
+  const v = asset('film/hero-visual');
+  return `<div class="story__visual" data-story-visual aria-hidden="true">
+      <video muted loop playsinline preload="none" poster="${v.poster}" data-src="${v.src}" width="${v.w}" height="${v.h}"></video>
+    </div>`;
+}
+
 function story() {
   const wide = asset('film/cafe-montage-wide');
   const tall = asset('film/cafe-montage-tall');
-  return `<section class="story" data-story aria-label="Introducing Coffeur">
+  return `<section class="story${hasAsset('film/hero-visual') ? ' story--visual' : ''}" data-story aria-label="Introducing Coffeur">
   <div class="story__sticky">
     <video class="story__film" data-story-film muted loop playsinline preload="none" poster="${wide.poster}"
       data-src-wide="${wide.src}" data-src-tall="${tall.src}" data-poster-tall="${tall.poster}" aria-hidden="true"></video>
-    <canvas class="story__canvas" data-story-canvas aria-hidden="true"></canvas>
-    ${img('story/hero-still', { alt: '', sizes: '(max-width: 900px) 0px, 42vw', cls: 'story__still', priority: true })}
     <div class="story__shade" aria-hidden="true"></div>
+    ${heroVisual()}
+    <canvas class="story__canvas" data-story-canvas aria-hidden="true"></canvas>
     <div class="container story__layer">
       <div class="story__panel" data-scene="0">
         <h1 class="display story__title"><span>More Than Coffee.</span> <span>A Growing Coffee Experience.</span></h1>

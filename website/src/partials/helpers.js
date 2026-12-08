@@ -11,6 +11,7 @@ function assets() {
   if (mtimeMs !== cache.mtime) cache = { mtime: mtimeMs, data: JSON.parse(fs.readFileSync(MANIFEST_URL, 'utf8')) };
   return cache.data;
 }
+export const hasAsset = (key) => Boolean(assets()[key]);
 export const asset = (key) => {
   const a = assets()[key];
   if (!a) throw new Error(`Asset "${key}" is missing from asset-manifest.json (run npm run assets)`);

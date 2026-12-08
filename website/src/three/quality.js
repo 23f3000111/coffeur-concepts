@@ -3,9 +3,9 @@
  * No three.js imports here, so it runs under node:test.
  */
 export const TIERS = {
-  high: { maxDpr: 2, antialias: true, physical: true, freeBeans: 46, mapBeans: 420, ribbon: [260, 24], droplets: 44, env: true },
-  medium: { maxDpr: 1.5, antialias: true, physical: true, freeBeans: 36, mapBeans: 300, ribbon: [200, 18], droplets: 30, env: true },
-  low: { maxDpr: 1.25, antialias: false, physical: false, freeBeans: 22, mapBeans: 180, ribbon: [140, 12], droplets: 16, env: false }
+  high: { maxDpr: 2, antialias: true, physical: true, freeBeans: 46, mapBeans: 420, env: true },
+  medium: { maxDpr: 1.5, antialias: true, physical: true, freeBeans: 36, mapBeans: 300, env: true },
+  low: { maxDpr: 1.25, antialias: false, physical: false, freeBeans: 22, mapBeans: 180, env: false }
 };
 
 /** @param {{dpr:number, cores:number, mem:number, mobile:boolean, webgl2:boolean, width:number}} d */

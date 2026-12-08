@@ -60,8 +60,14 @@ web-sized WebP images, compressed MP4 videos, the logo SVGs, favicons and the sh
 in `src/content/asset-manifest.json`. To add a photo, add a line to `scripts/assets.config.mjs`, run
 `npm run assets`, then reference its key from the content files.
 
-Two images were made for this site and are flagged for approval: the cone ice cream render
-(`tools/softserve.html`) and the still of the 3D hero (shown to visitors who turn off animation).
+The cone ice cream photo is a render made for this site (`tools/softserve.html`) and is flagged for approval.
+
+### Hero coffee visual
+
+The home hero has a slot for a short AI-generated coffee clip (shot on a pure black background). Save the
+generated file as `../Client Drive/Generated/hero-visual.mp4` and run `npm run assets`: the script trims it into
+a seamless loop, crushes near-black to true black and writes `public/video/film/hero-visual.mp4`. The home page
+then shows it automatically, blended over the café film. Until the file exists, the slot stays empty.
 
 ## Forms and leads
 
@@ -85,10 +91,10 @@ Coffeur's approval or real content. The full list is in `CONTENT-TODO.md`.
 
 ## How the 3D story works
 
-`src/three/story.js` builds one three.js scene (mug, coffee ribbon, pour and splash, Healthy Mix box and sachets,
-coffee beans that form a map of Malaysia) and plays it as the visitor scrolls. It loads only on the home page.
-Phones get a lighter version (`src/three/quality.js`), and visitors who prefer reduced motion, or whose device
-has no WebGL, see a still image and the same text.
+`src/three/story.js` builds one three.js scene (floating roasted beans, the Healthy Mix box and sachets, and
+beans that regroup into a map of Malaysia) and plays it as the visitor scrolls, above the café film and the hero
+coffee visual. It loads only on the home page. Phones get a lighter version (`src/three/quality.js`), and
+visitors who prefer reduced motion, or whose device has no WebGL, see the same text over the film's still frame.
 
 ## Ownership
 

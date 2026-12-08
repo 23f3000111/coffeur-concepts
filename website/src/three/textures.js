@@ -1,12 +1,8 @@
 /**
- * Canvas-drawn textures for the 3D story: the glazed Coffeur mug, latte art, the Healthy Mix sachet and the
- * plain faces of the retail box. Drawn with the site's own fonts and the official logo paths.
+ * Canvas-drawn textures for the 3D story: the Healthy Mix sachet, the plain faces of the retail box and
+ * soft glow sprites. Drawn with the site's own fonts.
  */
 import * as THREE from 'three';
-import { LOGO_PATHS } from '../content/logo.js';
-
-const MARK_BOX = { x: 186, y: 412, w: 149, h: 176 };
-const WORD_BOX = { x: 358, y: 436, w: 458, h: 76 };
 
 function canvas(w, h) {
   const c = document.createElement('canvas');
@@ -15,24 +11,11 @@ function canvas(w, h) {
   return [c, c.getContext('2d')];
 }
 
-function toTexture(c, renderer, { repeatX = false } = {}) {
+function toTexture(c, renderer) {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  if (repeatX) t.wrapS = THREE.RepeatWrapping;
   return t;
-}
-
-/** Draw a group of logo paths so its box is centred at (cx, cy), `height` tall, squashed by sx. */
-function drawPaths(ctx, paths, box, cx, cy, height, { sx = 1, color = '#f3ecdf' } = {}) {
-  const k = height / box.h;
-  ctx.save();
-  ctx.translate(cx - (box.w * k * sx) / 2, cy - height / 2);
-  ctx.scale(k * sx, k);
-  ctx.translate(-box.x, -box.y);
-  ctx.fillStyle = color;
-  for (const d of paths) ctx.fill(new Path2D(d));
-  ctx.restore();
 }
 
 function speckle(ctx, w, h, n, alpha) {
@@ -40,86 +23,6 @@ function speckle(ctx, w, h, n, alpha) {
     ctx.fillStyle = `rgba(255,255,255,${Math.random() * alpha})`;
     ctx.fillRect(Math.random() * w, Math.random() * h, 1.4, 1.4);
   }
-}
-
-/**
- * Mug glaze. v (0 = bottom of the canvas) follows the lathe profile: the outside wall runs from v=0 to `vRim`,
- * the inside from `vRim` to 1. The logo sits on the outside at u = 0.5.
- */
-export function mugTexture(renderer, { vRim, vBase, aspectFix }) {
-  const W = 2048;
-  const H = 1024;
-  const [c, ctx] = canvas(W, H);
-  const yRim = H * (1 - vRim);
-  // Inside: warm porcelain
-  const inner = ctx.createLinearGradient(0, 0, 0, yRim);
-  inner.addColorStop(0, '#d9cbb3');
-  inner.addColorStop(1, '#f4ecdf');
-  ctx.fillStyle = inner;
-  ctx.fillRect(0, 0, W, yRim);
-  // Outside: emerald glaze, deeper at the foot
-  const outer = ctx.createLinearGradient(0, yRim, 0, H);
-  outer.addColorStop(0, '#1b6a4d');
-  outer.addColorStop(0.18, '#145a40');
-  outer.addColorStop(0.85, '#0c3e2c');
-  outer.addColorStop(1, '#082a1e');
-  ctx.fillStyle = outer;
-  ctx.fillRect(0, yRim, W, H - yRim);
-  speckle(ctx, W, H, 2600, 0.05);
-  // Glazed rim edge
-  ctx.fillStyle = '#efe5d3';
-  ctx.fillRect(0, yRim - 6, W, 12);
-  // Unglazed foot ring
-  ctx.fillStyle = '#c9b796';
-  ctx.fillRect(0, H * (1 - vBase), W, H * vBase);
-  // Logo: mark above the wordmark, centred on the front of the mug
-  const wallTop = yRim;
-  const wallBottom = H * (1 - vBase);
-  const mid = wallTop + (wallBottom - wallTop) * 0.46;
-  const markH = (wallBottom - wallTop) * 0.36;
-  drawPaths(ctx, LOGO_PATHS.mark, MARK_BOX, W / 2, mid - markH * 0.18, markH, { sx: aspectFix });
-  drawPaths(ctx, LOGO_PATHS.word, WORD_BOX, W / 2, mid + markH * 0.62, markH * 0.2, { sx: aspectFix });
-  return toTexture(c, renderer, { repeatX: true });
-}
-
-/** Crema with a tulip pour, seen from above. */
-export function latteTexture(renderer) {
-  const S = 1024;
-  const [c, ctx] = canvas(S, S);
-  const r = S / 2;
-  const g = ctx.createRadialGradient(r, r, 0, r, r, r);
-  g.addColorStop(0, '#d29a5c');
-  g.addColorStop(0.55, '#b9773c');
-  g.addColorStop(0.88, '#7c431c');
-  g.addColorStop(1, '#4a2410');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, S, S);
-  // Microfoam tulip: stacked hearts, then the pull-through line.
-  ctx.fillStyle = '#f6ead6';
-  const heart = (cx, cy, w, h) => {
-    ctx.beginPath();
-    ctx.moveTo(cx, cy + h * 0.5);
-    ctx.bezierCurveTo(cx - w * 0.62, cy + h * 0.05, cx - w * 0.5, cy - h * 0.55, cx, cy - h * 0.22);
-    ctx.bezierCurveTo(cx + w * 0.5, cy - h * 0.55, cx + w * 0.62, cy + h * 0.05, cx, cy + h * 0.5);
-    ctx.fill();
-  };
-  heart(r, r + 150, 360, 250);
-  ctx.fillStyle = '#c98c51';
-  heart(r, r + 108, 300, 170);
-  ctx.fillStyle = '#f6ead6';
-  heart(r, r + 70, 260, 175);
-  ctx.fillStyle = '#c98c51';
-  heart(r, r + 28, 190, 115);
-  ctx.fillStyle = '#f6ead6';
-  heart(r, r - 20, 170, 150);
-  ctx.strokeStyle = '#f6ead6';
-  ctx.lineWidth = 10;
-  ctx.beginPath();
-  ctx.moveTo(r, r - 120);
-  ctx.lineTo(r, r + 250);
-  ctx.stroke();
-  speckle(ctx, S, S, 1800, 0.08);
-  return toTexture(c, renderer);
 }
 
 const DISPLAY = '"Antonio Variable", "Antonio", "Arial Narrow", sans-serif';

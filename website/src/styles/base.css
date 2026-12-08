@@ -106,12 +106,12 @@ h3,
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.005em;
-  line-height: 0.98;
+  line-height: 1.06;
   text-wrap: balance;
 }
 .display {
   font-size: var(--step-6);
-  line-height: 0.9;
+  line-height: 1.02;
   letter-spacing: -0.015em;
 }
 h1,

@@ -47,6 +47,14 @@
   "duration": 14,
   "bytes": 1991150
  },
+ "film/hero-visual": {
+  "src": "/video/film/hero-visual.mp4",
+  "poster": "/video/film/hero-visual-poster.webp",
+  "w": 1600,
+  "h": 902,
+  "duration": 5,
+  "bytes": 472916
+ },
  "media/customer-drink": {
   "w": 1600,
   "h": 1067,
@@ -758,13 +766,5 @@
   "h": 960,
   "duration": 71,
   "bytes": 6631528
- },
- "story/hero-still": {
-  "w": 600,
-  "h": 480,
-  "src": "/img/story/hero-still-600.webp",
-  "srcset": "/img/story/hero-still-600.webp 600w",
-  "color": "#081808",
-  "alpha": false
  }
 }

@@ -6,7 +6,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { boot, reducedMotion, countUp, scrollToTarget } from './js/site.js';
-import { webglAvailable, pickTier, detectDevice } from './three/quality.js';
+import { webglAvailable, pickTier, detectDevice, smoothstep } from './three/quality.js';
 
 boot();
 
@@ -26,9 +26,23 @@ function initFilm(film) {
   io.observe(section);
 }
 
+/* The generated coffee loop: plays while the hero is on screen; reduced motion keeps its still poster. */
+function initVisual(wrap) {
+  const video = wrap.querySelector('video');
+  if (reducedMotion || navigator.connection?.saveData) return;
+  video.src = video.dataset.src;
+  const io = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && wrap.style.visibility !== 'hidden') video.play().catch(() => {});
+    else video.pause();
+  });
+  io.observe(section);
+}
+
 function initStory(section) {
   const film = section.querySelector('[data-story-film]');
   if (film) initFilm(film);
+  const visual = section.querySelector('[data-story-visual]');
+  if (visual) initVisual(visual);
   if (reducedMotion || !webglAvailable()) return;
 
   document.documentElement.classList.add('story-live');
@@ -77,6 +91,18 @@ function initStory(section) {
     end: 'bottom bottom',
     onUpdate(self) {
       story?.setProgress(self.progress);
+      if (visual) {
+        // The coffee visual leads scenes 1–2, then makes way for Healthy Mix and the map.
+        const p = self.progress;
+        const out = smoothstep(0.38, 0.5, p);
+        const video = visual.querySelector('video');
+        visual.style.opacity = String(1 - out);
+        // Scale the video, not the wrapper: the wrapper's CSS transform does the centring.
+        gsap.set(video, { scale: 1 + 0.08 * smoothstep(0.05, 0.4, p) });
+        if (out >= 1 && !video.paused) video.pause();
+        else if (out < 1 && video.paused && video.src) video.play().catch(() => {});
+        visual.style.visibility = out >= 1 ? 'hidden' : '';
+      }
       const i = Math.min(3, Math.floor(self.progress * 4));
       if (i !== current) show(i);
     }
