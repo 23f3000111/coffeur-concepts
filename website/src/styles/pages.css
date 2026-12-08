@@ -1,5 +1,5 @@
 /* =========================================================
-   Home: the scroll story (3D stage over café footage)
+   Home: the scroll story (hero video, then the 3D stage)
    Default (no JS / reduced motion / no WebGL): panels stack in normal flow.
    html.story-live: tall scroll track with a sticky stage.
    ========================================================= */
@@ -13,16 +13,38 @@
   overflow: hidden;
   isolation: isolate;
 }
+/*
+ * Hero background: the still shows at once and the video fades in over it once it plays (home.js). One plain video
+ * layer, no filters or blending, so the compositor has little to do. The mug sits right of centre in the footage;
+ * the focus point keeps it clear of the headline on 16:10 and 4:3 screens and keeps its rim below the header.
+ */
+.story__media {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -4;
+  height: 100svh;
+  will-change: transform, opacity;
+}
+.story__media img,
 .story__film {
   position: absolute;
   inset: 0;
-  z-index: -4;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.3;
-  filter: saturate(0.8) blur(1.5px);
-  transform: scale(1.03);
+  object-position: 40% 0%;
+}
+.story__film {
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+}
+.story__film.is-playing {
+  opacity: 1;
+}
+@media (max-aspect-ratio: 4/5) {
+  .story__media img {
+    object-position: 50% 50%;
+  }
 }
 .story__canvas {
   position: absolute;
@@ -32,46 +54,15 @@
   height: 100%;
   display: none;
 }
-/*
- * Hero visual: an AI-generated coffee loop shot on pure black. Screen blending drops the black so only the
- * lit coffee shows over the café film, and the elliptical mask fades the clip's edges into the page.
- */
-.story__visual {
-  position: absolute;
-  z-index: -2;
-  left: 70%;
-  top: 50%;
-  /* Sized by width and height, so short laptop screens get a smaller swirl that clears the text */
-  width: min(60vw, 108vh, 1080px);
-  aspect-ratio: 16 / 9;
-  transform: translate(-50%, -48%);
-  mix-blend-mode: screen;
-  -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-.story__visual video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-@media (max-width: 900px) {
-  .story__visual {
-    left: 50%;
-    top: calc(var(--header-h) - 4vh);
-    width: 130vw;
-    transform: translateX(-50%);
-  }
-}
 .story__shade {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
   z-index: -3;
+  height: 100svh;
+  /* Dark behind the text on the left, clear over the pour on the right */
   background:
-    radial-gradient(90% 70% at 72% 45%, rgb(14 59 44 / 0.25), transparent 70%),
-    linear-gradient(90deg, rgb(4 18 13 / 0.92) 0%, rgb(4 18 13 / 0.55) 46%, rgb(4 18 13 / 0.2) 100%),
-    linear-gradient(180deg, rgb(4 18 13 / 0.65) 0%, transparent 22%, transparent 70%, rgb(4 18 13 / 0.95) 100%);
+    linear-gradient(90deg, rgb(4 18 13 / 0.88) 0%, rgb(4 18 13 / 0.72) 30%, rgb(4 18 13 / 0.3) 55%, rgb(4 18 13 / 0) 78%),
+    linear-gradient(180deg, rgb(4 18 13 / 0.6) 0%, transparent 18%, transparent 68%, rgb(4 18 13 / 0.9) 94%, var(--night) 100%);
 }
 .story__layer {
   position: relative;
@@ -186,7 +177,6 @@ html.story-live .story__progress {
 .story__progress li {
   position: relative;
   padding-right: 22px;
-  text-shadow: 0 1px 10px rgb(4 18 13 / 0.95), 0 0 2px rgb(4 18 13 / 0.9);
   font-size: 0.75rem;
   color: var(--faint-on-dark);
   text-align: right;
@@ -207,8 +197,10 @@ html.story-live .story__progress {
 .story__progress li:not(.is-active) {
   color: transparent;
 }
+/* Inactive labels are transparent text, so only the active one gets a shadow (it would show as a smudge) */
 .story__progress li.is-active {
   color: var(--milk);
+  text-shadow: 0 1px 10px rgb(4 18 13 / 0.95), 0 0 2px rgb(4 18 13 / 0.9);
 }
 .story__progress li.is-active::after {
   background: var(--gold);
@@ -235,12 +227,6 @@ html.story-live .story__hint {
   50% {
     transform: translate(-50%, 6px);
   }
-}
-.story--visual .story__shade {
-  background:
-    radial-gradient(34% 46% at 74% 52%, rgb(4 18 13 / 0.8), transparent 100%),
-    linear-gradient(90deg, rgb(4 18 13 / 0.92) 0%, rgb(4 18 13 / 0.55) 46%, rgb(4 18 13 / 0.2) 100%),
-    linear-gradient(180deg, rgb(4 18 13 / 0.65) 0%, transparent 22%, transparent 70%, rgb(4 18 13 / 0.95) 100%);
 }
 
 @media (max-width: 900px) {
@@ -344,8 +330,7 @@ html.story-live .story__hint {
   position: absolute;
   inset: 8% 6%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(217 168 91 / 0.28), rgb(31 138 99 / 0.12) 55%, transparent 75%);
-  filter: blur(10px);
+  background: radial-gradient(closest-side, rgb(217 168 91 / 0.28), rgb(31 138 99 / 0.12) 55%, transparent 80%);
 }
 .fmcg__pack {
   position: relative;

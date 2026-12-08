@@ -62,12 +62,18 @@ in `src/content/asset-manifest.json`. To add a photo, add a line to `scripts/ass
 
 The cone ice cream photo is a render made for this site (`tools/softserve.html`) and is flagged for approval.
 
-### Hero coffee visual
+### Home hero video and still
 
-The home hero has a slot for a short AI-generated coffee clip (shot on a pure black background). Save the
-generated file as `../Client Drive/Generated/hero-visual.mp4` and run `npm run assets`: the script trims it into
-a seamless loop, crushes near-black to true black and writes `public/video/film/hero-visual.mp4`. The home page
-then shows it automatically, blended over the café film. Until the file exists, the slot stays empty.
+The home hero is stock footage from Pexels: "Fresh Coffee Being Poured In Slow Motion In Mug" (video 19157857) by
+Joshua Woroniecki, under the Pexels License (free for commercial use, editing allowed, no credit required). The
+original is not in the repository: download the 2730 x 1440 file from
+https://www.pexels.com/video/fresh-coffee-being-poured-in-slow-motion-in-mug-19157857/ to
+`../Stock/pexels-19157857-2730.mp4`, then run `npm run assets -- film/ hero/`. The script mirrors and crops it,
+grades it slightly darker, crossfades the end into the start so it loops (`public/video/film/hero-coffee.mp4`,
+about 1 MB), and takes the still from the loop's first frame (`public/img/hero/`), with a 4:5 crop for phones.
+
+Phones, visitors who prefer reduced motion and data saver get the still only. Larger screens show the still at
+once and fade the video in when it plays; it pauses whenever the hero is off screen.
 
 ## Forms and leads
 
@@ -91,10 +97,19 @@ Coffeur's approval or real content. The full list is in `CONTENT-TODO.md`.
 
 ## How the 3D story works
 
-`src/three/story.js` builds one three.js scene (floating roasted beans, the Healthy Mix box and sachets, and
-beans that regroup into a map of Malaysia) and plays it as the visitor scrolls, above the café film and the hero
-coffee visual. It loads only on the home page. Phones get a lighter version (`src/three/quality.js`), and
-visitors who prefer reduced motion, or whose device has no WebGL, see the same text over the film's still frame.
+`src/three/story.js` builds one three.js scene (the Healthy Mix box and sachets among floating roasted beans,
+then beans that regroup into a map of Malaysia) and plays it as the visitor scrolls past the hero. It loads only on
+the home page, and only once the visitor starts scrolling. Phones get a lighter version (`src/three/quality.js`),
+and visitors who prefer reduced motion, or whose device has no WebGL, see the same text over the hero still.
+
+Performance rules (the first version made some laptops lag; measured with Chrome's performance tools):
+
+- One video at a time, with no CSS filter, blend mode or mask over it.
+- No WebGL work while the hero shows: the scene is built during the first scroll and draws from the Healthy Mix
+  scene on, only while it is on screen.
+- The canvas renders at no more than 1.5x pixel density (1x on low-end devices) and lowers its resolution
+  automatically if frames take longer than 22 ms.
+- No `backdrop-filter` on elements that sit over moving content (the scrolled header uses a solid tint).
 
 ## Ownership
 

@@ -2,11 +2,48 @@
  * Rendering budgets for the home story, and the maths that maps scroll progress to scenes.
  * No three.js imports here, so it runs under node:test.
  */
+/*
+ * Budgets measured on integrated graphics (Dec 2026): at 2x pixel density the full-screen canvas drew 5 million
+ * pixels a frame and the bean map fell to 44 fps, so no tier goes above 1.5x and the scene adapts at runtime.
+ * No tier uses a generated (PMREM) environment map: compiling its blur shader blocked the page for ~0.8 s on a
+ * first visit, for a difference in gloss that is hard to see. Direct lights do the work instead.
+ */
 export const TIERS = {
-  high: { maxDpr: 2, antialias: true, physical: true, freeBeans: 46, mapBeans: 420, env: true },
-  medium: { maxDpr: 1.5, antialias: true, physical: true, freeBeans: 36, mapBeans: 300, env: true },
-  low: { maxDpr: 1.25, antialias: false, physical: false, freeBeans: 22, mapBeans: 180, env: false }
+  high: { maxDpr: 1.5, antialias: true, physical: true, freeBeans: 40, mapBeans: 340 },
+  medium: { maxDpr: 1.25, antialias: true, physical: true, freeBeans: 32, mapBeans: 260 },
+  low: { maxDpr: 1, antialias: false, physical: false, freeBeans: 22, mapBeans: 160 }
 };
+
+const round2 = (x) => Math.round(x * 100) / 100;
+
+/**
+ * Next canvas pixel ratio from the median frame time of the last window. Slow (under ~45 fps): drop 20% and lower
+ * the ceiling, so a level that was too slow is not tried again. Keeping pace with a 60 Hz display: creep back up
+ * towards the ceiling (rAF never runs faster than the display, so "at refresh rate" is the only headroom signal).
+ */
+export function adaptPixelRatio({ ratio, ceiling }, frameMs, min) {
+  if (frameMs > 22) {
+    const next = Math.max(min, round2(ratio * 0.8));
+    return { ratio: next, ceiling: Math.max(next, round2(ratio - 0.05)) };
+  }
+  if (frameMs < 18 && ratio < ceiling) return { ratio: Math.min(ceiling, round2(ratio + 0.1)), ceiling };
+  return { ratio, ceiling };
+}
+
+/** Median of a list of numbers: one long stall (a garbage collection, a tab switch) does not skew it. */
+export function median(list) {
+  const a = [...list].sort((x, y) => x - y);
+  const m = a.length >> 1;
+  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+}
+
+/**
+ * What the home story needs at scroll progress p: the hero video only plays in the opening scenes, the 3D scene
+ * draws only from the Healthy Mix scene on, and scrolling this far builds it if the idle-time build has not yet.
+ */
+export function storyPhase(p) {
+  return { video: p < 0.42, render3D: p >= 0.36, load3D: p >= 0.12 };
+}
 
 /** @param {{dpr:number, cores:number, mem:number, mobile:boolean, webgl2:boolean, width:number}} d */
 export function pickTier({ cores = 4, mem = 4, mobile = false, webgl2 = true, width = 1280 }) {

@@ -4,30 +4,35 @@ import { outlets } from '../content/outlets.js';
 import { healthyMix, comingSoon, tradeRoutes } from '../content/products.js';
 import { reels } from '../content/media.js';
 import { roles } from '../content/careers.js';
-import { esc, icon, img, btn, asset, hasAsset, ph } from './helpers.js';
+import { esc, icon, img, btn, asset, ph } from './helpers.js';
 import { sectionHead, opportunities, formatsStrip, outletCards, menuCard, reelCards, shopButtons, ctaBand, videoDialog } from './blocks.js';
 import { storeBadges, deliveryLogos } from './layout.js';
 
 const FEATURED = ['coffeur-latte', 'caramel-macchiato', 'spanish-latte', 'matcha-strawberry', 'lotus-biscoff-frappe', 'croffle-biscoff'];
 
-/* The AI-generated coffee loop that replaces the 3D cup. Rendered only once its file has been processed. */
-function heroVisual() {
-  if (!hasAsset('film/hero-visual')) return '';
-  const v = asset('film/hero-visual');
-  return `<div class="story__visual" data-story-visual aria-hidden="true">
-      <video muted loop playsinline preload="none" poster="${v.poster}" data-src="${v.src}" width="${v.w}" height="${v.h}"></video>
+/*
+ * Hero background (stock footage, see scripts/assets.config.mjs): a still of the coffee pour that shows at once,
+ * and is all that phones, reduced motion and data saver get, under the looping video that home.js loads on larger
+ * screens and fades in once it plays.
+ */
+function heroMedia() {
+  const wide = asset('hero/coffee-pour');
+  const tall = asset('hero/coffee-pour-portrait');
+  const film = asset('film/hero-coffee');
+  return `<div class="story__media" data-story-media aria-hidden="true">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="${tall.srcset}" sizes="100vw" width="${tall.w}" height="${tall.h}">
+        <img src="${wide.src}" srcset="${wide.srcset}" sizes="100vw" width="${wide.w}" height="${wide.h}" alt="" fetchpriority="high" decoding="async">
+      </picture>
+      <video class="story__film" data-story-film muted loop playsinline preload="none" data-src="${film.src}" width="${film.w}" height="${film.h}"></video>
     </div>`;
 }
 
 function story() {
-  const wide = asset('film/cafe-montage-wide');
-  const tall = asset('film/cafe-montage-tall');
-  return `<section class="story${hasAsset('film/hero-visual') ? ' story--visual' : ''}" data-story aria-label="Introducing Coffeur">
+  return `<section class="story" data-story aria-label="Introducing Coffeur">
   <div class="story__sticky">
-    <video class="story__film" data-story-film muted loop playsinline preload="none" poster="${wide.poster}"
-      data-src-wide="${wide.src}" data-src-tall="${tall.src}" data-poster-tall="${tall.poster}" aria-hidden="true"></video>
+    ${heroMedia()}
     <div class="story__shade" aria-hidden="true"></div>
-    ${heroVisual()}
     <canvas class="story__canvas" data-story-canvas aria-hidden="true"></canvas>
     <div class="container story__layer">
       <div class="story__panel" data-scene="0">

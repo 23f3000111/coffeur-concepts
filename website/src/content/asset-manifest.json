@@ -31,29 +31,28 @@
   "color": "#c8b8a8",
   "alpha": false
  },
- "film/cafe-montage-tall": {
-  "src": "/video/film/cafe-montage-tall.mp4",
-  "poster": "/video/film/cafe-montage-tall-poster.webp",
-  "w": 540,
-  "h": 960,
-  "duration": 14,
-  "bytes": 1069338
+ "film/hero-coffee": {
+  "src": "/video/film/hero-coffee.mp4",
+  "w": 1920,
+  "h": 1080,
+  "duration": 16.1,
+  "bytes": 1123407
  },
- "film/cafe-montage-wide": {
-  "src": "/video/film/cafe-montage-wide.mp4",
-  "poster": "/video/film/cafe-montage-wide-poster.webp",
-  "w": 1280,
-  "h": 720,
-  "duration": 14,
-  "bytes": 1991150
+ "hero/coffee-pour": {
+  "w": 2460,
+  "h": 1384,
+  "src": "/img/hero/coffee-pour-1440.webp",
+  "srcset": "/img/hero/coffee-pour-960.webp 960w, /img/hero/coffee-pour-1440.webp 1440w, /img/hero/coffee-pour-1920.webp 1920w, /img/hero/coffee-pour-2460.webp 2460w",
+  "color": "#281818",
+  "alpha": false
  },
- "film/hero-visual": {
-  "src": "/video/film/hero-visual.mp4",
-  "poster": "/video/film/hero-visual-poster.webp",
-  "w": 1600,
-  "h": 902,
-  "duration": 5,
-  "bytes": 472916
+ "hero/coffee-pour-portrait": {
+  "w": 1080,
+  "h": 1350,
+  "src": "/img/hero/coffee-pour-portrait-1080.webp",
+  "srcset": "/img/hero/coffee-pour-portrait-640.webp 640w, /img/hero/coffee-pour-portrait-1080.webp 1080w",
+  "color": "#181818",
+  "alpha": false
  },
  "media/customer-drink": {
   "w": 1600,

@@ -7,7 +7,7 @@ import { outlets, pipeline } from '../content/outlets.js';
 export function makeMaterials(tier) {
   const Physical = tier.physical ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
   return {
-    bean: new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.02, envMapIntensity: 0.45 }),
+    bean: new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.02 }),
     print: (map) => new Physical({ map, roughness: 0.48, metalness: 0, ...(tier.physical ? { clearcoat: 0.25, clearcoatRoughness: 0.4 } : {}) })
   };
 }

@@ -12,3 +12,5 @@ website/dist/
 # Client brief and reference video (client originals, kept local)
 Coffeur_Website_Development_Brief_English.pdf
 client_choice.mp4
+# Stock footage originals (Pexels); the web-ready hero files are built into website/public by npm run assets
+Stock/

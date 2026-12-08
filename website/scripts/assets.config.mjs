@@ -3,7 +3,9 @@
  * Images: { key, src, widths, aspect?, crop?, position?, quality?, frame? (video still at seconds) }
  *   aspect  'w:h'  → centre-crop (or `position`) to that ratio before resizing
  *   crop    { left, top, width, height } in source pixels, applied first
+ *   vf      ffmpeg filters for a video still (frame), applied before crop
  * Videos: { key, src, vf, crf, maxSeconds?, start?, poster (seconds) }
+ * Loops: { key, src, vf?, width, fps, loopFade (s, 0 = already loops), blackPoint?, crf }
  */
 import { menuItems } from '../src/content/menu.js';
 
@@ -104,46 +106,41 @@ export const videos = [
 ];
 
 /*
- * Home background film (brief 03: cafés, coffee preparation, customers and products).
- * Cut from Coffeur's own AEON Mall Shah Alam launch footage (portrait phone video), joined with crossfades
- * and faded through black at both ends so the loop is seamless. `y` = vertical position of the 16:9 crop band.
+ * Home hero (replaces the café montage and the generated swirl, Dec 2026). Stock footage from Pexels:
+ * "Fresh Coffee Being Poured In Slow Motion In Mug" (video 19157857) by Joshua Woroniecki, Pexels License
+ * (free for commercial use, editing allowed, no attribution required). The original is kept in ../Stock/ (git-ignored);
+ * re-download the 2730x1440 file from https://www.pexels.com/video/fresh-coffee-being-poured-in-slow-motion-in-mug-19157857/
+ * Mirrored and cropped to 16:9 so the mug sits right of the headline, kept at its natural exposure (the page's shade
+ * darkens it behind the text), 30 fps, and the tail crossfades into the head so it loops. The still is the loop's
+ * first frame with the same crop, so the video takes over without a jump. Phones get a 4:5 crop and no video.
  */
-const AEON_DIR = `${DRIVE}/03 - Menu & Outlet Photos/Aeon Shah Alam`;
-export const montages = [
-  {
-    keyBase: 'film/cafe-montage',
-    clips: [
-      { src: `${AEON_DIR}/Video Aug 08 2026, 11 47 57.mov`, start: 8.6, dur: 3.2, y: 0.82 },
-      { src: `${AEON_DIR}/Video Aug 08 2026, 13 09 27.mov`, start: 4.4, dur: 3.4, y: 0.5 },
-      { src: `${AEON_DIR}/Video Aug 08 2026, 14 31 01.mov`, start: 2.0, dur: 3.4, y: 0.45 },
-      { src: `${AEON_DIR}/WhatsApp Video 2026-08-08 at 23.34.11.mp4`, start: 4.0, dur: 3.2, y: 0.45 },
-      { src: `${AEON_DIR}/WhatsApp Video 2026-08-08 at 23.32.31.mp4`, start: 6.0, dur: 3.2, y: 0.5 }
-    ],
-    fade: 0.6,
-    outputs: [
-      { suffix: 'wide', w: 1280, h: 720, crf: 31 },
-      { suffix: 'tall', w: 540, h: 960, crf: 31 }
-    ]
-  }
-];
-
-/*
- * Hero visual (replaces the 3D cup the client rejected): a short AI-generated coffee clip on a pure black
- * background, composited over the café film with screen blending. Drop the generated file at
- * Client Drive/Generated/hero-visual.mp4 and run `npm run assets`. `loopFade` crossfades the end into the
- * start so any clip loops seamlessly; `blackPoint` pushes near-black to true black so no box shows.
- */
+const HERO_SRC = 'Stock/pexels-19157857-2730.mp4';
+const HERO_LOOK = 'hflip';
+const HERO_CROP = { left: 0, top: 20, width: 2460, height: 1384 };
+const HERO_START = 1.5; // the loop starts here: the crossfade uses the first 1.5 s
 export const loops = [
   {
-    key: 'film/hero-visual',
-    src: `${DRIVE}/Generated/hero-visual.mp4`,
-    width: 1600,
-    fps: 24,
-    loopFade: 0, // the ElevenLabs clip (Seedance, same start and end frame) already loops; use 0.8 for clips that don't
-    blackPoint: 0.06,
-    crf: 25
+    key: 'film/hero-coffee',
+    src: HERO_SRC,
+    vf: `${HERO_LOOK},crop=${HERO_CROP.width}:${HERO_CROP.height}:${HERO_CROP.left}:${HERO_CROP.top}`,
+    width: 1920,
+    fps: 30,
+    loopFade: HERO_START,
+    crf: 26
   }
 ];
+images.push(
+  { key: 'hero/coffee-pour', src: HERO_SRC, frame: HERO_START, vf: HERO_LOOK, crop: HERO_CROP, widths: [960, 1440, 1920, 2460], quality: 80 },
+  {
+    key: 'hero/coffee-pour-portrait',
+    src: HERO_SRC,
+    frame: HERO_START,
+    vf: HERO_LOOK,
+    crop: { left: 724, top: 0, width: 1152, height: 1440 },
+    widths: [640, 1080],
+    quality: 80
+  }
+);
 
 /* Pack textures for the 3D Healthy Mix box (front face is unwarped from a straight-on shot). */
 export const textures = [

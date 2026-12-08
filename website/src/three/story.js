@@ -1,39 +1,26 @@
 /**
  * The home story: one WebGL scene driven by scroll progress (0..1) through four scenes:
- *   0 roasted beans drifting over the café film · 1 the journey · 2 Healthy Mix · 3 beans form the Malaysia map.
- * The hero's coffee visual itself is a video layer in the page (see home.js), not part of this scene.
+ *   0 welcome · 1 the journey (both belong to the hero video, a page layer; nothing is drawn here) ·
+ *   2 Healthy Mix, with roasted beans drifting in · 3 the beans form the Malaysia map.
  * createStory(canvas, { tier }) → { setProgress, setPointer, start, stop, dispose, ready }
+ * home.js only starts the frame loop once `ready` (shaders compiled) and only while a 3D scene shows.
  */
 import * as THREE from 'three';
-import { TIERS, sceneWeights, smoothstep, blend, clamp, lerp } from './quality.js';
+import { TIERS, sceneWeights, smoothstep, blend, clamp, lerp, adaptPixelRatio, median } from './quality.js';
 import { makeMaterials, makeBeans, makeProducts, makePins, makeDust } from './objects.js';
 
 const FOV = 30;
 const CAM_Z = 7.4;
 const MAP_HEIGHT = 3.0;
 
-/** Reflection environment: a dark emerald room with warm softboxes, so gloss reads gold, not grey. */
-function warmStudio() {
-  const env = new THREE.Scene();
-  const room = new THREE.Mesh(new THREE.BoxGeometry(20, 12, 20), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.012, 0.045, 0.032), side: THREE.BackSide }));
-  env.add(room);
-  const panel = (w, h, color, pos, look = [0, 0, 0]) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
-    m.position.set(...pos);
-    m.lookAt(...look);
-    env.add(m);
-  };
-  panel(6, 4, new THREE.Color(5.2, 4.0, 2.6), [-5, 5, 5]); // warm key softbox, upper left
-  panel(1.2, 7, new THREE.Color(3.4, 2.4, 1.1), [7, 1, 1]); // gold strip, right
-  panel(8, 1.5, new THREE.Color(0.25, 0.9, 0.6), [0, -5, -4]); // emerald bounce from below-behind
-  panel(3, 3, new THREE.Color(1.6, 1.4, 1.2), [0, 6, -6]); // soft top fill
-  return env;
-}
-
 export function createStory(canvas, { tier: tierName = 'medium', onReady } = {}) {
   const tier = TIERS[tierName];
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: tier.antialias, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, tier.maxDpr));
+  // Canvas resolution: capped per tier, then lowered at runtime if frames run slow (see frame()).
+  const maxDpr = Math.min(window.devicePixelRatio || 1, tier.maxDpr);
+  const minDpr = Math.min(maxDpr, 0.75);
+  let res = { ratio: maxDpr, ceiling: maxDpr };
+  renderer.setPixelRatio(res.ratio);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.setClearColor(0x000000, 0);
@@ -42,17 +29,12 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 60);
   camera.position.set(0, 0.35, CAM_Z);
 
-  if (tier.env) {
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(warmStudio(), 0.03).texture;
-    scene.environmentIntensity = 1;
-    pmrem.dispose();
-  }
-  const key = new THREE.DirectionalLight(0xffe2b8, tier.env ? 2.1 : 2.8);
+  // Direct lights only (no environment map, see TIERS): warm key, emerald rim, soft fill and a gold glint.
+  const key = new THREE.DirectionalLight(0xffe2b8, 2.8);
   key.position.set(-3, 4.5, 5);
   const rim = new THREE.DirectionalLight(0x7fe0b0, 1.6);
   rim.position.set(4, 2, -4);
-  const fill = new THREE.HemisphereLight(0xfff1dc, 0x0b2a1f, tier.env ? 0.45 : 1.1);
+  const fill = new THREE.HemisphereLight(0xfff1dc, 0x0b2a1f, 1.1);
   const glint = new THREE.PointLight(0xf0c983, 6, 7, 2);
   glint.position.set(1.8, 1.4, 2.2);
   scene.add(key, rim, fill, glint);
@@ -118,8 +100,8 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   let last = 0;
   let elapsed = 0;
-  let introT = 0;
   let running = false;
+  const frameTimes = [];
   let raf = 0;
   const m4 = new THREE.Matrix4();
   const q = new THREE.Quaternion();
@@ -132,13 +114,13 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
 
   function update(dt) {
     elapsed += dt;
-    introT = Math.min(1, introT + dt / 2.2);
     progress += (target - progress) * Math.min(1, dt * 6);
     pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 3);
     pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 3);
     const p = progress;
     const w = sceneWeights(p);
-    const intro = 1 - Math.pow(1 - introT, 3);
+    // Beans and dust arrive with the Healthy Mix scene; the opening scenes belong to the hero video.
+    const appear = smoothstep(0.38, 0.54, p);
 
     /* Camera */
     camera.position.set(pointer.x * 0.25, 0.35 + pointer.y * 0.12, blend([CAM_Z, CAM_Z - 0.5, CAM_Z - 0.2, CAM_Z + 0.2], w));
@@ -200,7 +182,7 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
         q.copy(qFree).slerp(qMap, mi);
       } else q.copy(qFree);
       let size;
-      if (b.free) size = lerp(b.size * (0.2 + 0.8 * intro), 0.072 * L.ms, mi); // beans grow in on load
+      if (b.free) size = lerp(b.size * appear, 0.072 * L.ms, mi); // beans grow in as Healthy Mix arrives
       else size = 0.072 * L.ms * mi;
       // free beans thin out while the products are on stage, so the pack stays clear
       if (b.free && b.home.z > -1) size *= 1 - 0.6 * w[2] * (1 - mi);
@@ -212,15 +194,24 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
     /* Gold dust drifts and fades a little on the map */
     dust.rotation.y = elapsed * 0.02;
     dust.position.y = Math.sin(elapsed * 0.2) * 0.2;
-    dust.material.opacity = 0.65 - mapMix * 0.3;
+    dust.material.opacity = (0.65 - mapMix * 0.3) * appear;
   }
 
   function frame(now = performance.now()) {
     raf = requestAnimationFrame(frame);
-    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+    const ms = now - last;
+    const dt = Math.min(0.05, Math.max(0, ms / 1000));
     last = now;
     update(dt);
     renderer.render(scene, camera);
+    // Every 45 frames, adapt the resolution to the median frame time (the first frames after a start are skipped).
+    frameTimes.push(ms);
+    if (frameTimes.length === 45) {
+      const next = adaptPixelRatio(res, median(frameTimes.slice(5)), minDpr);
+      if (next.ratio !== res.ratio) renderer.setPixelRatio(next.ratio);
+      res = next;
+      frameTimes.length = 0;
+    }
   }
 
   const api = {
@@ -234,6 +225,9 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
     start() {
       if (running) return;
       running = true;
+      // Nothing was drawn while stopped, so jump to the current scroll position instead of easing from the old one.
+      progress = target;
+      frameTimes.length = 0;
       last = performance.now();
       frame();
     },
@@ -246,12 +240,16 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
       ro.disconnect();
       renderer.dispose();
     },
-    debug: { scene, camera, beans, renderer },
-    ready: Promise.all([productsReady]).then(() => {
-      update(0.016);
-      renderer.render(scene, camera);
-      onReady?.();
-    })
+    debug: { scene, camera, beans, renderer, get dpr() { return res.ratio; } },
+    // Compile every shader without blocking the page, then draw once (hidden) so textures and buffers are uploaded
+    // before the scene first shows.
+    ready: productsReady
+      .then(() => renderer.compileAsync(scene, camera))
+      .then(() => {
+        update(0.016);
+        renderer.render(scene, camera);
+        onReady?.();
+      })
   };
   return api;
 }

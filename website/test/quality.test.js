@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pickTier, TIERS, sceneWeights, smoothstep } from '../src/three/quality.js';
+import { pickTier, TIERS, sceneWeights, smoothstep, adaptPixelRatio, median, storyPhase } from '../src/three/quality.js';
 
 test('a mid-range phone (mobile, 4 cores) gets the low tier', () => {
   assert.equal(pickTier({ dpr: 3, cores: 4, mem: 4, mobile: true, webgl2: true, width: 390 }), 'low');
@@ -41,4 +41,37 @@ test('scene weights always sum to 1 and pick the right scene in the middle of ea
   assert.deepEqual(sceneWeights(0.37).map((x) => Math.round(x)), [0, 1, 0, 0]);
   assert.deepEqual(sceneWeights(0.62).map((x) => Math.round(x)), [0, 0, 1, 0]);
   assert.deepEqual(sceneWeights(0.95).map((x) => Math.round(x)), [0, 0, 0, 1]);
+});
+
+test('no tier draws the 3D layer above 1.5x pixel density (2x made the bean map drop to 44 fps)', () => {
+  for (const [name, t] of Object.entries(TIERS)) assert.ok(t.maxDpr <= 1.5, `${name} maxDpr ${t.maxDpr}`);
+  assert.equal(TIERS.low.maxDpr, 1);
+});
+
+test('adaptPixelRatio steps down when frames are slow and never returns to a level that was slow', () => {
+  assert.deepEqual(adaptPixelRatio({ ratio: 1.5, ceiling: 1.5 }, 30, 0.75), { ratio: 1.2, ceiling: 1.45 });
+  assert.deepEqual(adaptPixelRatio({ ratio: 0.8, ceiling: 1 }, 40, 0.75), { ratio: 0.75, ceiling: 0.75 }); // floor
+});
+
+test('adaptPixelRatio climbs back while frames keep pace with a 60 Hz display, up to the ceiling', () => {
+  assert.deepEqual(adaptPixelRatio({ ratio: 1.2, ceiling: 1.45 }, 16.7, 0.75), { ratio: 1.3, ceiling: 1.45 });
+  assert.deepEqual(adaptPixelRatio({ ratio: 1.4, ceiling: 1.45 }, 16.7, 0.75), { ratio: 1.45, ceiling: 1.45 });
+  assert.deepEqual(adaptPixelRatio({ ratio: 1.45, ceiling: 1.45 }, 8.3, 0.75), { ratio: 1.45, ceiling: 1.45 });
+  assert.deepEqual(adaptPixelRatio({ ratio: 1.2, ceiling: 1.45 }, 20, 0.75), { ratio: 1.2, ceiling: 1.45 }); // in between
+});
+
+test('median ignores a single long stall in the frame window', () => {
+  assert.equal(median([16, 17, 250, 16, 18]), 17);
+  assert.equal(median([10, 20]), 15);
+});
+
+test('storyPhase keeps the hero light: video only in the opening scenes, 3D only from Healthy Mix on', () => {
+  assert.deepEqual(storyPhase(0), { video: true, render3D: false, load3D: false });
+  assert.deepEqual(storyPhase(0.2), { video: true, render3D: false, load3D: true });
+  assert.deepEqual(storyPhase(0.45), { video: false, render3D: true, load3D: true });
+  assert.deepEqual(storyPhase(0.9), { video: false, render3D: true, load3D: true });
+});
+
+test('no tier generates an environment map (its cold shader compile froze the page for ~0.8 s)', () => {
+  for (const [name, t] of Object.entries(TIERS)) assert.ok(!t.env, `${name} still asks for an environment map`);
 });

@@ -14,7 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import sharp from 'sharp';
-import { images, videos, textures, montages, loops } from './assets.config.mjs';
+import { images, videos, textures, loops } from './assets.config.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PROJECT = path.resolve(ROOT, '..');
@@ -138,10 +138,14 @@ async function buildFavicons(tile) {
 }
 
 /* ---------- 3. Images ---------- */
-function videoFrame(file, seconds) {
-  const tmp = path.join(CACHE, 'frames', path.basename(file).replace(/\W+/g, '_') + `_${seconds}.png`);
+/** One frame of a video as PNG, optionally through ffmpeg filters (vf), cached in .cache/frames. */
+function videoFrame(file, seconds, vf) {
+  const tag = vf ? '_' + vf.replace(/\W+/g, '').slice(0, 40) : '';
+  const tmp = path.join(CACHE, 'frames', path.basename(file).replace(/\W+/g, '_') + `_${seconds}${tag}.png`);
   ensureDir(tmp);
-  if (!fs.existsSync(tmp)) run('ffmpeg', ['-v', 'error', '-y', '-ss', String(seconds), '-i', file, '-frames:v', '1', tmp]);
+  if (!fs.existsSync(tmp) || FORCE) {
+    run('ffmpeg', ['-v', 'error', '-y', '-ss', String(seconds), '-i', file, ...(vf ? ['-vf', vf] : []), '-frames:v', '1', tmp]);
+  }
   return tmp;
 }
 
@@ -149,7 +153,7 @@ async function buildImage(spec) {
   const outFor = (w) => path.join(PUBLIC, 'img', `${spec.key}-${w}.webp`);
   const outs = spec.widths.map(outFor);
   if (fresh(outs) && manifest[spec.key]) return;
-  const input = spec.frame != null ? videoFrame(src(spec.src), spec.frame) : src(spec.src);
+  const input = spec.frame != null ? videoFrame(src(spec.src), spec.frame, spec.vf) : src(spec.src);
   if (!fs.existsSync(input)) {
     log(`  ! missing source for ${spec.key}: ${spec.src}`);
     return;
@@ -231,87 +235,39 @@ function buildVideo(spec) {
     });
 }
 
-/* ---------- 4b. Montage (hero background film) ---------- */
-async function buildMontage(spec) {
-  for (const o of spec.outputs) {
-    const key = `${spec.keyBase}-${o.suffix}`;
-    const out = path.join(PUBLIC, 'video', `${key}.mp4`);
-    const poster = path.join(PUBLIC, 'video', `${key}-poster.webp`);
-    if (fresh([out, poster]) && manifest[key]) continue;
-    ensureDir(out);
-    const argv = ['-v', 'error', '-y'];
-    for (const c of spec.clips) argv.push('-ss', String(c.start), '-t', String(c.dur), '-i', src(c.src));
-    const ratio = o.w / o.h;
-    const parts = spec.clips.map((c, i) => {
-      // Inputs are auto-rotated portrait frames; cut a band of the target ratio at height fraction y.
-      const crop = ratio >= 1
-        ? `crop=iw:trunc(iw/${ratio.toFixed(4)}/2)*2:0:(ih-trunc(iw/${ratio.toFixed(4)}/2)*2)*${c.y}`
-        : `crop=trunc(ih*${ratio.toFixed(4)}/2)*2:ih:(iw-trunc(ih*${ratio.toFixed(4)}/2)*2)/2:0`;
-      return `[${i}:v]${crop},scale=${o.w}:${o.h}:flags=lanczos,fps=24,setsar=1,format=yuv420p,setpts=PTS-STARTPTS[c${i}]`;
-    });
-    let last = 'c0';
-    let offset = 0;
-    const chain = [];
-    spec.clips.slice(1).forEach((c, i) => {
-      offset += spec.clips[i].dur - spec.fade;
-      const label = `x${i + 1}`;
-      chain.push(`[${last}][c${i + 1}]xfade=transition=fade:duration=${spec.fade}:offset=${offset.toFixed(2)}[${label}]`);
-      last = label;
-    });
-    const total = spec.clips.reduce((t, c) => t + c.dur, 0) - spec.fade * (spec.clips.length - 1);
-    const grade = `[${last}]eq=brightness=-0.05:saturation=0.82:contrast=1.04,gblur=sigma=0.8,fade=t=in:st=0:d=0.5,fade=t=out:st=${(total - 0.5).toFixed(2)}:d=0.5[v]`;
-    argv.push('-filter_complex', [...parts, ...chain, grade].join(';'), '-map', '[v]', '-an');
-    argv.push('-c:v', 'libx264', '-preset', 'slow', '-crf', String(o.crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out);
-    run('ffmpeg', argv);
-    const tmp = path.join(CACHE, 'poster.png');
-    run('ffmpeg', ['-v', 'error', '-y', '-ss', '1.2', '-i', out, '-frames:v', '1', tmp]);
-    await sharp(tmp).webp({ quality: 70 }).toFile(poster);
-    manifest[key] = {
-      src: `/video/${key}.mp4`,
-      poster: `/video/${key}-poster.webp`,
-      w: o.w,
-      h: o.h,
-      duration: Math.round(total),
-      bytes: fs.statSync(out).size
-    };
-    log(`  montage ${key} ${(fs.statSync(out).size / 1048576).toFixed(2)} MB, ${total.toFixed(1)} s`);
-  }
-}
-
-/* ---------- 4c. Seamless loop (AI-generated hero visual) ---------- */
+/* ---------- 4b. Seamless loop (home hero video) ---------- */
 async function buildLoop(spec) {
   const out = path.join(PUBLIC, 'video', `${spec.key}.mp4`);
-  const poster = path.join(PUBLIC, 'video', `${spec.key}-poster.webp`);
   const input = src(spec.src);
   if (!fs.existsSync(input)) {
-    log(`  (no ${spec.src} yet: hero visual slot stays empty)`);
+    log(`  ! missing source for ${spec.key}: ${spec.src}`);
     return;
   }
-  if (fresh([out, poster]) && manifest[spec.key]) return;
+  if (fresh([out]) && manifest[spec.key]) return;
   ensureDir(out);
   const info = JSON.parse(run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'json', input]));
   const T = Number(info.format.duration);
   const f = Math.min(spec.loopFade, T / 4);
-  const level = `colorlevels=rimin=${spec.blackPoint}:gimin=${spec.blackPoint}:bimin=${spec.blackPoint}`;
-  const prep = `[0:v]scale=${spec.width}:-2:flags=lanczos,${level},format=yuv420p`;
+  const level = spec.blackPoint && `colorlevels=rimin=${spec.blackPoint}:gimin=${spec.blackPoint}:bimin=${spec.blackPoint}`;
+  const prep = '[0:v]' + [spec.vf, `scale=${spec.width}:-2:flags=lanczos`, level, `fps=${spec.fps}`, 'format=yuv420p'].filter(Boolean).join(',');
   const graph = f
     ? [
-        // Crossfade the clip's tail into its own head: the output starts and ends on the same frame.
-        `${prep},fps=30,split[a][b]`,
+        // Crossfade the clip's tail into its own head: the output starts and ends on the same frame (source time f).
+        `${prep},split[a][b]`,
         `[a]trim=start=${f.toFixed(3)},setpts=PTS-STARTPTS[main]`,
         `[b]trim=end=${f.toFixed(3)},setpts=PTS-STARTPTS[head]`,
         `[main][head]xfade=transition=fade:duration=${f.toFixed(3)}:offset=${(T - 2 * f).toFixed(3)}[v]`
       ].join(';')
-    : // Already loops (generated with the same start and end frame): drop the repeated last frame.
+    : // Already loops (same start and end frame): drop the repeated last frame.
       `${prep},trim=end_frame=${Math.round(T * spec.fps) - 1},setpts=PTS-STARTPTS[v]`;
-  run('ffmpeg', ['-v', 'error', '-y', '-i', input, '-filter_complex', graph, '-map', '[v]', '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(spec.crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]);
-  const tmp = path.join(CACHE, 'poster.png');
-  run('ffmpeg', ['-v', 'error', '-y', '-i', out, '-frames:v', '1', tmp]);
-  await sharp(tmp).webp({ quality: 80 }).toFile(poster);
+  run('ffmpeg', [
+    '-v', 'error', '-y', '-i', input, '-filter_complex', graph, '-map', '[v]', '-an',
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', String(spec.crf), '-pix_fmt', 'yuv420p',
+    '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-movflags', '+faststart', out
+  ]);
   const probe = JSON.parse(run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height:format=duration', '-of', 'json', out]));
   manifest[spec.key] = {
     src: `/video/${spec.key}.mp4`,
-    poster: `/video/${spec.key}-poster.webp`,
     w: probe.streams[0].width,
     h: probe.streams[0].height,
     duration: Math.round(Number(probe.format.duration) * 10) / 10,
@@ -391,7 +347,6 @@ await buildOgImage();
 for (const spec of images) if (wanted(spec.key)) await buildImage(spec);
 for (const spec of textures) if (wanted('3d/' + spec.key)) await buildTexture(spec);
 for (const spec of videos) if (wanted(spec.key)) await buildVideo(spec);
-for (const spec of montages) if (wanted(spec.keyBase)) await buildMontage(spec);
 for (const spec of loops) if (wanted(spec.key)) await buildLoop(spec);
 
 const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)));

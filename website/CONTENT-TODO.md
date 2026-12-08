@@ -43,8 +43,8 @@ Brief 18: temporary placeholders are labelled and must be replaced before public
 - Customer and influencer videos come from the Drive folder **Content to Publish**. Creators named: Khaidir Adam,
   Port Makan Malaya, Zulaeikha, Koi Anak Maran, Diari Melaka, Capik, Syok Wei, My Food Delivery.
 - Testimonials are Healthy Mix buyer reviews from Coffeur's Shopee feedback images, quoted word for word.
-- The home background film is cut from Coffeur's AEON Mall Shah Alam launch footage.
-- The home hero's coffee swirl is an AI-generated clip made for the site in ElevenLabs (Seedance); please confirm
-  the client is happy with it.
+- The home hero video and still are stock footage from Pexels ("Fresh Coffee Being Poured In Slow Motion In Mug" by
+  Joshua Woroniecki, Pexels License: free for commercial use, no credit required). Coffeur can replace it with its
+  own footage later: a 10 to 20 second landscape clip of at least 1920 x 1080, with the subject right of centre.
 - Healthy Mix lifestyle images come from Coffeur's Shopee image set. No Higgsfield AI concept images are used on
   the site.
