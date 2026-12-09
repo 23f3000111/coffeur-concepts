@@ -53,7 +53,7 @@ export function schemaFor(pageId) {
       sku: 'SPANLAT-003A',
       brand: { '@type': 'Brand', name: 'Coffeur' },
       manufacturer: { '@id': ORG_ID },
-      image: `${SITE_URL}/img/premix/box-sachet-1200.webp`,
+      image: `${SITE_URL}/img/premix/box-scene-1024.webp`,
       weight: { '@type': 'QuantitativeValue', value: 300, unitCode: 'GRM' }
     });
   }

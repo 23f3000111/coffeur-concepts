@@ -246,7 +246,8 @@ async function buildLoop(spec) {
   if (fresh([out]) && manifest[spec.key]) return;
   ensureDir(out);
   const info = JSON.parse(run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'json', input]));
-  const T = Number(info.format.duration);
+  const from = spec.start ?? 0;
+  const T = Math.min(Number(info.format.duration), spec.end ?? Infinity) - from; // length of the trimmed source
   const f = Math.min(spec.loopFade, T / 4);
   const level = spec.blackPoint && `colorlevels=rimin=${spec.blackPoint}:gimin=${spec.blackPoint}:bimin=${spec.blackPoint}`;
   const prep = '[0:v]' + [spec.vf, `scale=${spec.width}:-2:flags=lanczos`, level, `fps=${spec.fps}`, 'format=yuv420p'].filter(Boolean).join(',');
@@ -261,7 +262,7 @@ async function buildLoop(spec) {
     : // Already loops (same start and end frame): drop the repeated last frame.
       `${prep},trim=end_frame=${Math.round(T * spec.fps) - 1},setpts=PTS-STARTPTS[v]`;
   run('ffmpeg', [
-    '-v', 'error', '-y', '-i', input, '-filter_complex', graph, '-map', '[v]', '-an',
+    '-v', 'error', '-y', '-ss', String(from), '-t', String(T), '-i', input, '-filter_complex', graph, '-map', '[v]', '-an',
     '-c:v', 'libx264', '-preset', 'slow', '-crf', String(spec.crf), '-pix_fmt', 'yuv420p',
     '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-movflags', '+faststart', out
   ]);

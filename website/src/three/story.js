@@ -1,5 +1,5 @@
 /**
- * The home story: one WebGL scene driven by scroll progress (0..1) through four scenes:
+ * The home story: one WebGL scene driven by scroll progress (0..1; panel i fills the screen at p = i / 3):
  *   0 welcome · 1 the journey (both belong to the hero video, a page layer; nothing is drawn here) ·
  *   2 Healthy Mix, with roasted beans drifting in · 3 the beans form the Malaysia map.
  * createStory(canvas, { tier }) → { setProgress, setPointer, start, stop, dispose, ready }
@@ -120,7 +120,7 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
     const p = progress;
     const w = sceneWeights(p);
     // Beans and dust arrive with the Healthy Mix scene; the opening scenes belong to the hero video.
-    const appear = smoothstep(0.38, 0.54, p);
+    const appear = smoothstep(0.42, 0.62, p);
 
     /* Camera */
     camera.position.set(pointer.x * 0.25, 0.35 + pointer.y * 0.12, blend([CAM_Z, CAM_Z - 0.5, CAM_Z - 0.2, CAM_Z + 0.2], w));
@@ -128,8 +128,8 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
 
     /* Products */
     if (products) {
-      const enter = smoothstep(0.42, 0.56, p);
-      const exit = smoothstep(0.7, 0.8, p);
+      const enter = smoothstep(0.44, 0.62, p);
+      const exit = smoothstep(0.76, 0.86, p);
       const pPos = L.portrait ? [L.px, L.py, 0.2] : [L.px, L.py, 0.5];
       products.group.position.set(pPos[0] + (1 - enter) * 2.4 - exit * 0.6, pPos[1] - (1 - enter) * 0.5 + exit * 1.8, pPos[2] - exit * 2);
       products.group.scale.setScalar(Math.max(0.0001, L.s * (L.portrait ? 1 : 1.12) * enter * (1 - exit)));
@@ -144,13 +144,13 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
     }
 
     /* Map: beans swarm into Peninsular Malaysia */
-    const mapMix = smoothstep(0.72, 0.9, p);
+    const mapMix = smoothstep(0.8, 0.96, p);
     mapGroup.position.set(L.mx, L.my, 0);
     mapGroup.scale.setScalar(L.ms * MAP_HEIGHT);
     mapGroup.rotation.set(-0.42 + pointer.y * 0.06, -0.18 + pointer.x * 0.22 + Math.sin(elapsed * 0.3) * 0.05, 0.05);
     mapGroup.updateMatrixWorld();
     pins.group.scale.setScalar(1 / MAP_HEIGHT);
-    const pinShow = smoothstep(0.86, 0.95, p);
+    const pinShow = smoothstep(0.92, 1, p);
     pins.pins.forEach((pin, i) => {
       const k = smoothstep(i * 0.04, i * 0.04 + 0.6, pinShow);
       if (pin.open) {

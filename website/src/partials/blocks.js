@@ -1,13 +1,25 @@
 /** Reusable content blocks, rendered to static HTML at build time. */
 import { menuItems, menuCategories } from '../content/menu.js';
-import { outlets } from '../content/outlets.js';
+import { outlets, mapsPlaceholder } from '../content/outlets.js';
 import { shops } from '../content/site.js';
 import { esc, icon, img, ph, btn, logo, asset } from './helpers.js';
 
-export function pageHero({ crumb, title, lead, actions = '', media = '', photo, photoAlt = '', cls = '' }) {
+/**
+ * Inner page hero. Variants: plain, with a media card (media), with a full-bleed photo (photo), or full height with a
+ * picture filling the right side and blending into the green (side: an image key, sideAlt, sidePos = object-position),
+ * the look of the home hero, used where the client asked for a hero that "covers the full page with a blend".
+ */
+export function pageHero({ crumb, title, lead, actions = '', after = '', media = '', photo, photoAlt = '', side, sideAlt = '', sidePos = '50% 50%', sidePortrait = false, cls = '' }) {
   const crumbs = crumb
     ? `<nav aria-label="Breadcrumb"><ol class="crumbs" role="list"><li><a href="/">Home</a></li><li aria-current="page">${esc(crumb)}</li></ol></nav>`
     : '';
+  const copy = `${crumbs}<h1 class="display">${title}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}${actions ? `<div class="btn-row">${actions}</div>` : ''}${after}`;
+  if (side) {
+    return `<section class="page-hero page-hero--side${sidePortrait ? ' page-hero--portrait' : ''} ${cls}">
+  <div class="page-hero__side" style="--side-pos:${sidePos}">${img(side, { alt: sideAlt, priority: true, sizes: '(max-width: 759px) 100vw, 58vw' })}</div>
+  <div class="container"><div class="page-hero__copy">${copy}</div></div>
+</section>`;
+  }
   if (photo) {
     return `<section class="page-hero page-hero--photo ${cls}">
   <div class="page-hero__bg">${img(photo, { alt: photoAlt, priority: true })}</div>
@@ -130,9 +142,38 @@ export function outletCards(list = outlets) {
         soon ? 'Coming soon' : 'Open now'
       }</span><h3>${esc(o.name)}</h3><p class="small">${esc([o.area, o.state].filter(Boolean).join(', '))}${soon ? '' : `. ${esc(o.format)}`}</p><p${ph(
         o.placeholder
-      )}>${esc(o.text)}</p></div></li>`;
+      )}>${esc(o.text)}</p><button class="outlet__map" type="button" data-outlet="${o.id}">${icon('map-pin')}<span>Map &amp; directions<span class="visually-hidden"> to Coffeur ${esc(
+        o.name
+      )}</span></span></button></div></li>`;
     })
-    .join('')}</ul>`;
+    .join('')}</ul>
+${outletDialog(list)}`;
+}
+
+/*
+ * Clicking an outlet opens this dialog: the outlet on an embedded Google map (loaded only then), a route from the
+ * visitor's location on request, and links that open directions in Google Maps or Waze (js/outlets.js).
+ */
+function outletDialog(list) {
+  const data = list.map((o) => ({
+    id: o.id,
+    name: `Coffeur ${o.name}`,
+    where: [o.area, o.state].filter(Boolean).join(', '),
+    soon: o.status === 'coming-soon',
+    query: o.mapQuery
+  }));
+  return `<dialog class="dialog outlet-dialog" data-outlet-dialog aria-labelledby="outlet-dialog-title">
+  <button class="dialog__close" type="button" data-dialog-close>${icon('x')}<span class="visually-hidden">Close map</span></button>
+  <div class="outlet-dialog__head"><span class="status" data-outlet-status>Open now</span><h2 class="h3" id="outlet-dialog-title" data-outlet-name>Coffeur</h2><p class="small" data-outlet-where></p></div>
+  <div class="outlet-dialog__map"${ph(mapsPlaceholder)}><iframe title="Map showing the outlet" data-outlet-frame src="about:blank" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  <div class="outlet-dialog__foot">
+    <button class="btn btn--gold btn--sm" type="button" data-outlet-route>${icon('locate-fixed')}<span>Route from my location</span></button>
+    <a class="btn btn--ghost btn--sm" data-outlet-gmaps href="https://www.google.com/maps" target="_blank" rel="noopener">${icon('si-googlemaps')}<span>Google Maps</span></a>
+    <a class="btn btn--ghost btn--sm" data-outlet-waze href="https://waze.com" target="_blank" rel="noopener">${icon('si-waze')}<span>Waze</span></a>
+    <p class="small outlet-dialog__note" data-outlet-note role="status"></p>
+  </div>
+</dialog>
+<script type="application/json" id="outlet-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 
 export function menuCard(item, { sizes = '(max-width: 600px) 50vw, 240px', dialog = true } = {}) {

@@ -11,15 +11,8 @@ html {
   background: var(--night);
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: clip;
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 body {
@@ -178,14 +171,36 @@ h3,
 .section--tight {
   padding-block: calc(var(--section) * 0.65);
 }
-/* Two sections on the same dark background in a row share one gap instead of stacking two paddings */
-.section:not(.on-light, .on-panel, .section--business, .enquire) + .section:not(.on-light, .on-panel, .section--business, .enquire) {
+/* Two sections on the same background in a row share one gap instead of stacking two paddings */
+.section:not(.on-light, .on-panel, .section--business, .enquire) + .section:not(.on-light, .on-panel, .section--business, .enquire),
+.section.on-light + .section.on-light {
   padding-top: 0;
 }
+/*
+ * Cream sections. The on-dark colour variables are remapped here, so components written for the green sections
+ * (muted text, hairlines, faint labels) read correctly on cream without their own overrides.
+ */
 .on-light {
   --text: var(--text-on-light);
+  --text-on-dark: var(--text-on-light);
+  --muted-on-dark: var(--muted-on-light);
+  --faint-on-dark: rgb(15 36 28 / 0.58);
+  --line-on-dark: var(--line-on-light);
   background: var(--milk);
   color: var(--text-on-light);
+}
+/* Green cards inside cream sections keep the green-section colours */
+.on-dark,
+.on-light .cta-band {
+  --text-on-dark: var(--milk);
+  --muted-on-dark: rgb(243 236 223 / 0.72);
+  --faint-on-dark: rgb(243 236 223 / 0.6);
+  --line-on-dark: rgb(243 236 223 / 0.14);
+  color: var(--milk);
+}
+.on-light .cta-band .lead,
+.on-light .cta-band .muted {
+  color: var(--muted-on-dark);
 }
 .on-light .lead,
 .on-light .muted {

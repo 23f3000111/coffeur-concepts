@@ -23,26 +23,51 @@ import {
 import { enquiryForm } from './forms.js';
 import { FAQ } from '../content/faq.js';
 
-/* ---------- Malaysia footprint map (SVG) ---------- */
+/* ---------- Malaysia footprint map (SVG) ----------
+ * The client asked for coffee beans instead of yellow dots, and a map that looks less flat. The peninsula is drawn
+ * as a raised slab (stacked copies below the top face, a soft shadow, light from the top left), tilted in 3D; beans
+ * mark the outlets (filled) and the expansion pipeline (outlined). They drop in when the map scrolls into view and
+ * the open outlets pulse (CSS, off for reduced motion); the tilt follows the pointer (site.js).
+ */
+const BEAN = 'M0-12C6.6-12 10-6 10 0S6.6 12 0 12-10 6-10 0-6.6-12 0-12Z';
+const CREASE = 'M0.6-10.5C-4-5-4 5 0.6 10.5';
 export function footprintMap() {
   const W = 440;
   const H = Math.round(W * MAP_ASPECT);
   const d = 'M' + PENINSULA.map((p) => project(p, W).map((v) => v.toFixed(1)).join(' ')).join('L') + 'Z';
-  const pin = (o, cls) => {
-    const [x, y] = project([o.lat, o.lng], W);
-    return `<g class="map-pin ${cls}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${cls === 'is-open' ? 7 : 5}"></circle></g>`;
-  };
+  const at = (o) => project([o.lat, o.lng], W).map((v) => v.toFixed(1)).join(' ');
   const open = outlets.filter((o) => o.status === 'operating');
-  return `<figure class="footprint">
-  <svg class="footprint__map" viewBox="-10 -10 ${W + 20} ${H + 20}" role="img" aria-labelledby="map-title">
-    <title id="map-title">Map of Peninsular Malaysia showing ${open.length} operating Coffeur outlets and ${pipeline.sites.length} pipeline locations</title>
-    <path class="map-land" d="${d}"></path>
-    ${pipeline.sites.map((s) => pin(s, 'is-planned')).join('')}
-    ${open.map((o) => pin(o, 'is-open')).join('')}
+  const sites = [...pipeline.sites, ...outlets.filter((o) => o.status === 'coming-soon')];
+  let n = 0;
+  const bean = (o, cls, size) => {
+    const i = n++;
+    const turn = ((i * 47) % 70) - 35; // each bean lies at its own angle
+    return `<g transform="translate(${at(o)})"><g class="map-bean ${cls}" style="--i:${i}">${
+      cls === 'is-open' ? '<circle class="map-ring" r="15"></circle>' : ''
+    }<ellipse class="map-bean__shadow" cx="${(3 * size).toFixed(1)}" cy="${(9 * size).toFixed(1)}" rx="${(10 * size).toFixed(1)}" ry="${(3.6 * size).toFixed(1)}"></ellipse><g transform="rotate(${turn}) scale(${size})"><path class="map-bean__body" d="${BEAN}"></path><path class="map-bean__crease" d="${CREASE}"></path></g><title>${esc(
+      `${o.name}${o.state ? `, ${o.state}` : ''}`
+    )}</title></g></g>`;
+  };
+  const depth = Array.from({ length: 7 }, (_, k) => `<use href="#map-land" class="map-depth" y="${(7 - k) * 1.5}"></use>`).join('');
+  return `<figure class="footprint" data-map>
+  <svg class="footprint__map" viewBox="-24 -24 ${W + 48} ${H + 64}" role="img" aria-labelledby="map-title">
+    <title id="map-title">Map of Peninsular Malaysia showing ${open.length} operating Coffeur outlets and ${sites.length} upcoming locations</title>
+    <defs>
+      <path id="map-land" d="${d}"></path>
+      <linearGradient id="map-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8a66"></stop><stop offset="0.55" stop-color="#1c6650"></stop><stop offset="1" stop-color="#134c3c"></stop></linearGradient>
+      <radialGradient id="map-bean" cx="0.32" cy="0.28" r="0.8"><stop offset="0" stop-color="#d79a58"></stop><stop offset="0.5" stop-color="#8a5229"></stop><stop offset="1" stop-color="#3f2413"></stop></radialGradient>
+      <filter id="map-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
+    </defs>
+    <use href="#map-land" class="map-shadow" x="8" y="22" filter="url(#map-blur)"></use>
+    ${depth}
+    <use href="#map-land" class="map-land"></use>
+    <use href="#map-land" class="map-edge"></use>
+    ${sites.map((o) => bean(o, 'is-planned', 0.95)).join('')}
+    ${open.map((o) => bean(o, 'is-open', 1.45)).join('')}
   </svg>
   <figcaption class="footprint__legend">
-    <span><i class="dot dot--open"></i>Operating outlet</span>
-    <span><i class="dot dot--planned"></i>Expansion pipeline</span>
+    <span><svg class="legend-bean" viewBox="-12 -14 24 28" aria-hidden="true"><path class="map-bean__body" d="${BEAN}"></path><path class="map-bean__crease" d="${CREASE}"></path></svg>Operating outlet</span>
+    <span><svg class="legend-bean is-planned" viewBox="-12 -14 24 28" aria-hidden="true"><path class="map-bean__body" d="${BEAN}"></path><path class="map-bean__crease" d="${CREASE}"></path></svg>Coming soon and pipeline</span>
   </figcaption>
 </figure>`;
 }
@@ -87,7 +112,7 @@ ${pageHero({
   photoAlt: 'The Coffeur kiosk at AEON Mall Shah Alam'
 })}
 
-<section class="section" aria-labelledby="who-title">
+<section class="section on-light" aria-labelledby="who-title">
   <div class="container split split--top">
     <div class="split__copy">
       <h2 class="h2" id="who-title">Who we are</h2>
@@ -107,14 +132,14 @@ ${pageHero({
   </div>
 </section>
 
-<section class="section" aria-labelledby="values-title">
+<section class="section on-light" aria-labelledby="values-title">
   <div class="container">
     ${sectionHead({ id: 'values-title', title: 'What we value' })}
     ${features(company.values, { cols: 4 })}
   </div>
 </section>
 
-<section class="section on-light" aria-labelledby="journey-title">
+<section class="section" aria-labelledby="journey-title">
   <div class="container">
     ${sectionHead({
       id: 'journey-title',
@@ -139,7 +164,7 @@ ${pageHero({
   </div>
 </section>
 
-<section class="section" aria-labelledby="eco-title">
+<section class="section on-light" aria-labelledby="eco-title">
   <div class="container">
     ${sectionHead({
       id: 'eco-title',
@@ -148,7 +173,7 @@ ${pageHero({
     })}
     ${formatsStrip(company.formats)}
     <ul class="eco-list" role="list">${eco}
-      <li class="eco"><div class="eco__thumbs eco__thumbs--pack"><span class="media">${img('premix/box-sachet', {
+      <li class="eco"><div class="eco__thumbs eco__thumbs--pack"><span class="media">${img('premix/box-scene', {
         alt: 'Coffeur Healthy Mix',
         sizes: '160px'
       })}</span></div><h3 class="h4">Retail: premix coffee</h3><p class="muted small">Premium premix coffee with MCT oil and stevia. <a class="text-link" href="/products/">Healthy Mix</a></p></li>
@@ -170,7 +195,7 @@ ${pageHero({
   </div>
 </section>
 
-<section class="section" aria-labelledby="system-title">
+<section class="section on-light" aria-labelledby="system-title">
   <div class="container">
     ${sectionHead({
       id: 'system-title',
@@ -194,14 +219,14 @@ ${pageHero({
   </div>
 </section>
 
-<section class="section" aria-labelledby="next-title">
+<section class="section on-light" aria-labelledby="next-title">
   <div class="container">
     ${sectionHead({ id: 'next-title', title: 'The next chapter', lead: 'Our journey ahead is bigger, and we want you to be part of it.' })}
     ${timeline(company.nextChapter)}
   </div>
 </section>
 
-<section class="section section--tight" aria-labelledby="people-title">
+<section class="section section--tight on-light" aria-labelledby="people-title">
   <div class="container">
     ${sectionHead({ id: 'people-title', title: 'Powered by our people', lead: 'The baristas and crew who make every Coffeur cup.' })}
     <ul class="people" role="list">${[1, 2, 3, 4, 5]
@@ -210,7 +235,7 @@ ${pageHero({
   </div>
 </section>
 
-<section class="section section--tight">
+<section class="section section--tight on-light">
   <div class="container">${ctaBand({
     title: 'Be part of Coffeur’s growth story.',
     text: 'Partner with us. Brew success together.',
@@ -232,7 +257,7 @@ ${pageHero({
   photoAlt: 'The illuminated Coffeur sign above the AEON Mall Shah Alam kiosk'
 })}
 
-<section class="section" aria-labelledby="why-title">
+<section class="section on-light" aria-labelledby="why-title">
   <div class="container">
     ${sectionHead({
       id: 'why-title',
@@ -250,7 +275,7 @@ ${pageHero({
   </div>
 </section>
 
-<section class="section" aria-labelledby="formats-title">
+<section class="section on-light" aria-labelledby="formats-title">
   <div class="container">
     ${sectionHead({
       id: 'formats-title',
@@ -261,7 +286,7 @@ ${pageHero({
   </div>
 </section>
 
-<section class="section on-light" id="system" aria-labelledby="sys-title">
+<section class="section" id="system" aria-labelledby="sys-title">
   <div class="container">
     ${sectionHead({
       id: 'sys-title',
@@ -272,7 +297,7 @@ ${pageHero({
   </div>
 </section>
 
-<section class="section" aria-labelledby="support-title">
+<section class="section on-light" aria-labelledby="support-title">
   <div class="container">
     ${sectionHead({ id: 'support-title', title: 'How we support our partners', lead: 'You run the outlet. We back you with the brand, the recipes and the know-how.' })}
     ${features(company.partnerSupport, { cols: 4, sub: true })}
@@ -291,14 +316,14 @@ ${pageHero({
   </div>
 </section>
 
-<section class="section" aria-labelledby="chapter-title">
+<section class="section on-light" aria-labelledby="chapter-title">
   <div class="container">
     ${sectionHead({ id: 'chapter-title', title: 'The next chapter', lead: 'Our journey ahead is bigger, and we want you to be part of it.' })}
     ${timeline(company.nextChapter)}
   </div>
 </section>
 
-<section class="section section--tight" aria-labelledby="faq-title">
+<section class="section section--tight on-light" aria-labelledby="faq-title">
   <div class="container split split--top">
     <div class="split__copy">
       <h2 class="h2" id="faq-title">Questions partners ask</h2>
@@ -335,21 +360,17 @@ ${pageHero({
 /* ---------- Premix & FMCG ---------- */
 export function products() {
   return `<main id="main">
-<section class="page-hero product-hero glow-tl">
-  <div class="container page-hero__grid">
-    <div class="page-hero__copy">
-      <nav aria-label="Breadcrumb"><ol class="crumbs" role="list"><li><a href="/">Home</a></li><li aria-current="page">Premix & FMCG</li></ol></nav>
-      <h1 class="display">Coffeur Healthy Mix</h1>
-      <p class="lead">${esc(healthyMix.summary)}</p>
-      <div class="btn-row">${shopButtons()}</div>
-      <a class="text-link" href="#trade">Wholesale, distribution and export</a>
-    </div>
-    <div class="product-hero__visual">
-      <div class="fmcg__glow" aria-hidden="true"></div>
-      ${img('premix/box-sachet', { alt: 'Coffeur Healthy Mix box and a 25 g sachet', priority: true, sizes: '(max-width: 900px) 90vw, 45vw', cls: 'fmcg__pack' })}
-    </div>
-  </div>
-</section>
+${pageHero({
+  crumb: 'Premix & FMCG',
+  title: 'Coffeur Healthy Mix',
+  lead: esc(healthyMix.summary),
+  actions: shopButtons(),
+  after: '<a class="text-link" href="#trade">Wholesale, distribution and export</a>',
+  side: 'premix/scene-warm',
+  sideAlt: 'Coffeur Healthy Mix box with MCT oil, coconut and coffee beans',
+  sidePos: '40% 55%',
+  cls: 'product-hero'
+})}
 
 <section class="section section--tight" aria-labelledby="hl-title">
   <div class="container">
@@ -387,11 +408,14 @@ export function products() {
   </div>
 </section>
 
-<section class="section section--tight" aria-labelledby="soon-title">
+<section class="section on-light" aria-labelledby="soon-title">
   <div class="container">
-    ${sectionHead({ id: 'soon-title', title: 'Coming soon to the Coffeur range' })}
+    ${sectionHead({ id: 'soon-title', title: 'Coming soon to the Coffeur range', lead: 'New ways to take Coffeur home. Follow us to hear first when they launch.' })}
     <ul class="soon" role="list">${comingSoon
-      .map((c) => `<li>${icon(c.icon)}<div><span class="status status--soon">Coming soon</span><h3 class="h4">${esc(c.title)}</h3><p class="muted small">${esc(c.text)}</p></div></li>`)
+      .map(
+        (c) =>
+          `<li class="soon__item"><div class="media soon__img"${ph(c.placeholder)}>${img(c.img, { alt: c.alt, sizes: '(max-width: 900px) 92vw, 30vw' })}</div><div class="soon__text"><span class="status status--soon">Coming soon</span><h3 class="h4">${esc(c.title)}</h3><p class="small">${esc(c.text)}</p></div></li>`
+      )
       .join('')}</ul>
   </div>
 </section>

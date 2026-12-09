@@ -2,7 +2,9 @@
  * Outlets (brief 06). Operating list from the 2026 company profile; Dayabumi is in the expansion pipeline,
  * so it is shown as "Coming soon" and never as operating. No opening hours (brief 06, 17).
  * lat/lng place the pins on the Malaysia map (approximate town/mall location, not a street address).
+ * mapQuery is what the outlet's map and directions search for (mall or street; Coffeur to confirm exact pins).
  */
+export const mapsPlaceholder = 'Map searches for the mall or street: Coffeur to confirm each outlet’s exact Google Maps pin';
 export const outlets = [
   {
     id: 'kuala-lipis',
@@ -14,6 +16,7 @@ export const outlets = [
     img: 'outlets/kuala-lipis',
     imgPlaceholder: 'Older photo from 2022; a current Kuala Lipis outlet photo is needed',
     placeholder: 'Outlet description to be approved by Coffeur',
+    mapQuery: 'Coffeur, Lipis Centrepoint, Jalan Pekeliling, 27200 Kuala Lipis, Pahang',
     lat: 4.184,
     lng: 102.046
   },
@@ -26,6 +29,7 @@ export const outlets = [
     text: 'A bright, busy counter serving our full drinks menu to the Lunas community.',
     img: 'outlets/lunas-counter',
     placeholder: 'Outlet description and state (Lunas town is in Kedah) to be confirmed by Coffeur',
+    mapQuery: 'Coffeur Lunas, 09600 Lunas',
     lat: 5.42,
     lng: 100.55
   },
@@ -39,6 +43,7 @@ export const outlets = [
     text: 'Our emerald and oak kiosk in the heart of AEON Mall Shah Alam, made for quick coffee on a busy mall day.',
     img: 'outlets/aeon-kiosk',
     placeholder: 'Outlet description to be approved by Coffeur',
+    mapQuery: 'AEON Mall Shah Alam, Seksyen 13, 40100 Shah Alam, Selangor',
     lat: 3.077,
     lng: 101.539
   },
@@ -51,6 +56,7 @@ export const outlets = [
     text: 'A café corner with seating inside Lotus\'s Mutiara Damansara, for a proper sit-down between errands.',
     img: 'outlets/mutiara-damansara',
     placeholder: 'Outlet description to be approved by Coffeur',
+    mapQuery: "Lotus's Mutiara Damansara, Petaling Jaya, Selangor",
     lat: 3.158,
     lng: 101.613
   },
@@ -64,6 +70,7 @@ export const outlets = [
     text: 'A new Coffeur in the heart of Kuala Lumpur. Opening details will be announced soon.',
     img: null,
     placeholder: 'Confirm status and announcement wording before publishing',
+    mapQuery: 'Menara Dayabumi, Jalan Sultan Hishamuddin, Kuala Lumpur',
     lat: 3.143,
     lng: 101.694
   }

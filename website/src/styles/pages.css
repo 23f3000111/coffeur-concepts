@@ -1,29 +1,32 @@
 /* =========================================================
-   Home: the scroll story (hero video, then the 3D stage)
-   Default (no JS / reduced motion / no WebGL): panels stack in normal flow.
-   html.story-live: tall scroll track with a sticky stage.
+   Home: the scroll story
+   Four panels scroll like a normal page over a sticky stage (hero video, then the 3D scene). Nothing is pinned, so
+   the page always moves with the wheel or finger. Without JavaScript the panels scroll over the hero still.
    ========================================================= */
 .story {
   position: relative;
   background: var(--night);
 }
-.story__sticky {
-  position: relative;
-  min-height: 100svh;
+.story__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
   overflow: hidden;
-  isolation: isolate;
+  /* Soft light from the lower left, so the green behind the text has some depth */
+  background: radial-gradient(70% 80% at 0% 100%, rgb(47 143 104 / 0.22), transparent 70%);
 }
 /*
- * Hero background: the still shows at once and the video fades in over it once it plays (home.js). One plain video
- * layer, no filters or blending, so the compositor has little to do. The mug sits right of centre in the footage;
- * the focus point keeps it clear of the headline on 16:10 and 4:3 screens and keeps its rim below the header.
+ * Hero media: a box on the right of the stage with its left edge blended into the green. One plain video layer, no
+ * filters or blend modes (they cost GPU time on every frame). --zoom (home.js) eases the picture in as you scroll.
  */
 .story__media {
   position: absolute;
-  inset: 0 0 auto;
-  z-index: -4;
-  height: 100svh;
-  will-change: transform, opacity;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(60%, 112svh);
+  overflow: hidden;
 }
 .story__media img,
 .story__film {
@@ -32,7 +35,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 40% 0%;
+  object-position: 55% 50%;
+  transform: scale(var(--zoom, 1));
+  will-change: transform;
 }
 .story__film {
   opacity: 0;
@@ -41,40 +46,46 @@
 .story__film.is-playing {
   opacity: 1;
 }
-@media (max-aspect-ratio: 4/5) {
-  .story__media img {
-    object-position: 50% 50%;
-  }
+.story__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--night) 0%, rgb(var(--night-rgb) / 0.8) 12%, rgb(var(--night-rgb) / 0.22) 40%, transparent 62%),
+    linear-gradient(180deg, rgb(var(--night-rgb) / 0.45) 0%, transparent 20%, transparent 80%, rgb(var(--night-rgb) / 0.6) 100%);
 }
 .story__canvas {
   position: absolute;
   inset: 0;
-  z-index: -1;
   width: 100%;
   height: 100%;
   display: none;
 }
-.story__shade {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -3;
-  height: 100svh;
-  /* Dark behind the text on the left, clear over the pour on the right */
-  background:
-    linear-gradient(90deg, rgb(4 18 13 / 0.88) 0%, rgb(4 18 13 / 0.72) 30%, rgb(4 18 13 / 0.3) 55%, rgb(4 18 13 / 0) 78%),
-    linear-gradient(180deg, rgb(4 18 13 / 0.6) 0%, transparent 18%, transparent 68%, rgb(4 18 13 / 0.9) 94%, var(--night) 100%);
+html.story-live .story__canvas {
+  display: block;
 }
-.story__layer {
-  position: relative;
-  display: grid;
-  gap: clamp(56px, 9vh, 112px);
-  padding-top: calc(var(--header-h) + clamp(48px, 10vh, 120px));
-  padding-bottom: clamp(72px, 12vh, 140px);
-}
+
 .story__panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: calc(var(--header-h) + 32px) 64px;
+}
+.story__panel > .container {
+  width: 100%;
+}
+.story__copy {
   display: grid;
   gap: 24px;
   justify-items: start;
+  max-width: 640px;
+}
+.story__panel--hero {
+  align-items: flex-end;
+  padding-bottom: 0;
+}
+.story__panel--hero .story__copy {
   max-width: 740px;
 }
 .story__title {
@@ -86,7 +97,7 @@
   display: block;
 }
 .story__title span + span {
-  color: rgb(243 236 223 / 0.72);
+  color: rgb(243 236 223 / 0.74);
 }
 .story__panel .h1 {
   font-size: clamp(2.3rem, 1.3rem + 3vw, 4.4rem);
@@ -124,45 +135,40 @@
   line-height: 0.9;
   color: var(--milk);
 }
-.story__progress,
-.story__hint {
-  display: none;
+
+/* Social bar right under the hero (the client asked for the icons here) */
+.hero-follow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: clamp(32px, 6vh, 64px);
+  padding-block: 18px 22px;
+  border-top: 1px solid var(--line-on-dark);
+}
+.hero-follow__label,
+.hero-follow__count {
+  font-size: 0.875rem;
+  color: var(--muted-on-dark);
+}
+.hero-follow .socials {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-follow__count {
+  margin-left: auto;
+}
+.hero-follow__count strong {
+  margin-right: 6px;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--gold-hi);
 }
 
-html.story-live .story {
-  height: calc(100svh * 4.6);
-}
-html.story-live .story__sticky {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 0;
-}
-html.story-live .story__canvas {
-  display: block;
-}
-html.story-live .story__layer {
-  position: absolute;
-  inset: 0;
-  display: block;
-  padding: 0;
-}
-html.story-live .story__panel {
-  position: absolute;
-  left: var(--gutter);
-  bottom: clamp(64px, 13vh, 150px);
-  width: min(740px, calc(100% - var(--gutter) * 2));
-  /* Opacity only (not visibility), so screen readers can still read every scene */
-  opacity: 0;
-  pointer-events: none;
-}
-html.story-live .story__panel.is-active {
-  pointer-events: auto;
-}
-html.story-live .story__panel[data-scene='0'] {
-  opacity: 1;
-}
-html.story-live .story__progress {
+/* Which panel is up */
+.story__progress {
   position: absolute;
   right: var(--gutter);
   top: 50%;
@@ -172,7 +178,6 @@ html.story-live .story__progress {
   padding: 0;
   list-style: none;
   transform: translateY(-50%);
-  counter-reset: none;
 }
 .story__progress li {
   position: relative;
@@ -200,59 +205,41 @@ html.story-live .story__progress {
 /* Inactive labels are transparent text, so only the active one gets a shadow (it would show as a smudge) */
 .story__progress li.is-active {
   color: var(--milk);
-  text-shadow: 0 1px 10px rgb(4 18 13 / 0.95), 0 0 2px rgb(4 18 13 / 0.9);
+  text-shadow: 0 1px 10px rgb(var(--night-rgb) / 0.95), 0 0 2px rgb(var(--night-rgb) / 0.9);
 }
 .story__progress li.is-active::after {
   background: var(--gold);
   border-color: var(--gold);
   transform: scale(1.25);
 }
-html.story-live .story__hint {
-  position: absolute;
-  left: 50%;
-  bottom: 22px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.75rem;
-  color: var(--faint-on-dark);
-  transform: translateX(-50%);
-  animation: hint 2.4s var(--ease-in-out) infinite;
-}
-.story__hint .icon {
-  width: 14px;
-  height: 14px;
-}
-@keyframes hint {
-  50% {
-    transform: translate(-50%, 6px);
-  }
-}
 
-@media (max-width: 900px) {
-  html.story-live .story__progress {
-    top: auto;
-    bottom: 26px;
-    right: auto;
-    left: var(--gutter);
-    transform: none;
-    grid-auto-flow: column;
-    gap: 10px;
+/* Phones and portrait screens: the picture fills the top, the text sits below it */
+@media (max-width: 759px), (max-aspect-ratio: 4/5) {
+  .story__media {
+    left: 0;
+    bottom: auto;
+    width: auto;
+    height: 62svh;
   }
-  .story__progress li {
-    width: 8px;
-    padding: 0;
-    font-size: 0;
+  .story__media img {
+    object-position: 50% 50%;
   }
-  html.story-live .story__panel {
-    bottom: clamp(56px, 9vh, 96px);
+  .story__media::after {
+    background: linear-gradient(180deg, rgb(var(--night-rgb) / 0.4) 0%, transparent 22%, transparent 52%, var(--night) 100%);
   }
-  html.story-live .story__hint {
+  .story__panel {
+    align-items: flex-end;
+    padding-bottom: 56px;
+  }
+  .story__panel--hero {
+    padding-bottom: 0;
+  }
+  .story__progress {
     display: none;
   }
-  .story__shade {
-    background:
-      linear-gradient(180deg, rgb(4 18 13 / 0.55) 0%, transparent 24%, rgb(4 18 13 / 0.25) 46%, rgb(4 18 13 / 0.94) 78%);
+  .hero-follow__count {
+    margin-left: 0;
+    width: 100%;
   }
 }
 
@@ -319,6 +306,11 @@ html.story-live .story__hint {
 .section--fmcg {
   overflow: hidden;
 }
+/* Coffeur's AI product scene (it replaced the studio cut-out on the client's request) */
+.fmcg__photo {
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 30px 60px -30px rgb(var(--night-rgb) / 0.45);
+}
 .fmcg__visual,
 .product-hero__visual {
   position: relative;
@@ -377,6 +369,9 @@ html.story-live .story__hint {
 }
 .trade-links a:hover strong {
   color: var(--gold-hi);
+}
+.on-light .trade-links a:hover strong {
+  color: var(--panel);
 }
 @media (max-width: 560px) {
   .trade-links {
@@ -480,7 +475,7 @@ html.story-live .story__hint {
   margin-bottom: 6px;
 }
 .beginnings__grid p {
-  color: var(--muted-on-light);
+  color: var(--muted-on-dark);
 }
 @media (max-width: 900px) {
   .beginnings__grid {
@@ -615,51 +610,120 @@ html.story-live .story__hint {
 }
 .footprint__map {
   width: 100%;
-  max-width: 460px;
+  max-width: 480px;
   height: auto;
   justify-self: center;
   overflow: visible;
+  /* A raised slab, tilted towards the viewer; --rx/--ry follow the pointer (site.js) */
+  transform: perspective(1100px) rotateX(var(--rx, 14deg)) rotateY(var(--ry, -6deg)) rotateZ(-2deg);
+  transition: transform 0.6s var(--ease-out);
+}
+.map-shadow {
+  fill: rgb(var(--night-2-rgb) / 0.75);
+}
+.map-depth {
+  fill: #0c3629;
 }
 .map-land {
-  fill: rgb(243 236 223 / 0.06);
-  stroke: rgb(217 168 91 / 0.55);
+  fill: url(#map-top);
+}
+.map-edge {
+  fill: none;
+  stroke: rgb(240 201 131 / 0.55);
   stroke-width: 1.2;
   stroke-linejoin: round;
 }
-.map-pin circle {
-  fill: var(--gold);
-  stroke: var(--night);
-  stroke-width: 2;
+.map-bean__body {
+  fill: url(#map-bean);
+  stroke: rgb(30 15 6 / 0.55);
+  stroke-width: 0.8;
 }
-.map-pin.is-open circle {
-  filter: drop-shadow(0 0 8px rgb(240 201 131 / 0.9));
+.map-bean__crease {
+  fill: none;
+  stroke: #2a160a;
+  stroke-width: 2.2;
+  stroke-linecap: round;
 }
-.map-pin.is-planned circle {
-  fill: transparent;
+.map-bean.is-planned .map-bean__body,
+.legend-bean.is-planned .map-bean__body {
+  fill: rgb(240 201 131 / 0.14);
   stroke: var(--gold-hi);
-  stroke-width: 1.5;
-  stroke-dasharray: 3 2;
+  stroke-width: 1.4;
+  stroke-dasharray: 3 2.4;
+}
+.map-bean.is-planned .map-bean__crease,
+.legend-bean.is-planned .map-bean__crease {
+  stroke: rgb(240 201 131 / 0.8);
+  stroke-width: 1.4;
+}
+.map-bean__shadow {
+  fill: rgb(6 30 22 / 0.45);
+}
+.map-bean.is-planned .map-bean__shadow {
+  display: none;
+}
+.map-ring {
+  fill: none;
+  stroke: var(--gold-hi);
+  stroke-width: 1.6;
+  opacity: 0;
+}
+.map-bean {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+/* Beans drop in when the map scrolls into view, then the open outlets pulse (only while it is on screen) */
+@media (prefers-reduced-motion: no-preference) {
+  .footprint[data-map] .map-bean {
+    opacity: 0;
+  }
+  .footprint.is-seen .map-bean {
+    animation: bean-drop 0.9s var(--ease-out) both;
+    animation-delay: calc(0.25s + var(--i) * 0.08s);
+  }
+  .footprint.is-live .map-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: map-ring 2.6s ease-out infinite;
+    animation-delay: calc(1.2s + var(--i) * 0.35s);
+  }
+}
+@keyframes bean-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-34px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes map-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.8);
+  }
 }
 .footprint__legend {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 22px;
+  gap: 10px 24px;
   font-size: 0.8125rem;
   color: var(--muted-on-dark);
 }
-.dot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 8px;
-  border-radius: 50%;
-  vertical-align: -1px;
+.footprint__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
-.dot--open {
-  background: var(--gold);
-}
-.dot--planned {
-  border: 1.5px dashed var(--gold-hi);
+.legend-bean {
+  width: 14px;
+  height: 18px;
+  overflow: visible;
 }
 .footprint__lists {
   display: grid;
@@ -724,7 +788,12 @@ html.story-live .story__hint {
   padding: clamp(24px, 3.4vw, 48px);
   border-radius: var(--radius-lg);
   border: 1px solid var(--line-on-dark);
-  background: rgb(4 18 13 / 0.6);
+  background: rgb(var(--night-rgb) / 0.6);
+}
+.on-light .enquire__form {
+  background: #fff;
+  border-color: var(--line-on-light);
+  box-shadow: 0 24px 60px -36px rgb(var(--night-rgb) / 0.35);
 }
 .next-steps {
   display: grid;
@@ -807,24 +876,28 @@ html.story-live .story__hint {
   padding: 0;
   list-style: none;
 }
+/* Pack cards: Coffeur's AI product scenes, full bleed at the top of each card */
 .pack {
   display: grid;
   gap: 8px;
   align-content: start;
-  padding: 28px;
+  padding-bottom: 26px;
   border-radius: var(--radius-lg);
   background: #fff;
+  overflow: hidden;
+}
+.pack > :not(.pack__img) {
+  margin-inline: 28px;
 }
 .pack__img {
-  height: clamp(240px, 26vw, 360px);
-  margin-bottom: 12px;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 14px;
   overflow: hidden;
 }
 .pack__img img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 18px 24px rgb(15 36 28 / 0.2));
+  object-fit: cover;
 }
 .pack p {
   color: var(--muted-on-light);
@@ -855,42 +928,40 @@ html.story-live .story__hint {
     aspect-ratio: 3 / 2;
   }
 }
+/* Coming soon: photo cards on cream */
 .soon {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
+  gap: 20px;
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line-on-dark);
 }
-.soon li {
-  display: flex;
-  gap: 18px;
-  padding: 28px 24px 28px 0;
-  border-bottom: 1px solid var(--line-on-dark);
+.soon__item {
+  display: grid;
+  align-content: start;
+  border-radius: var(--radius-lg);
+  background: #fff;
+  overflow: hidden;
 }
-.soon li + li {
-  padding-left: 24px;
-  border-left: 1px solid var(--line-on-dark);
+.soon__img {
+  aspect-ratio: 1;
+  border-radius: 0;
+  background: var(--milk-2);
 }
-.soon li > .icon {
-  width: 34px;
-  height: 34px;
-  color: var(--gold);
-}
-.soon li div {
+.soon__text {
   display: grid;
   gap: 8px;
   justify-items: start;
+  padding: 22px 24px 26px;
+}
+.soon__text p {
+  color: var(--muted-on-light);
 }
 @media (max-width: 900px) {
   .soon {
     grid-template-columns: 1fr;
-  }
-  .soon li + li {
-    padding-left: 0;
-    border-left: 0;
+    max-width: 480px;
   }
 }
 .trade-detail {

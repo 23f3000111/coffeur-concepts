@@ -43,8 +43,13 @@ Brief 18: temporary placeholders are labelled and must be replaced before public
 - Customer and influencer videos come from the Drive folder **Content to Publish**. Creators named: Khaidir Adam,
   Port Makan Malaya, Zulaeikha, Koi Anak Maran, Diari Melaka, Capik, Syok Wei, My Food Delivery.
 - Testimonials are Healthy Mix buyer reviews from Coffeur's Shopee feedback images, quoted word for word.
-- The home hero video and still are stock footage from Pexels ("Fresh Coffee Being Poured In Slow Motion In Mug" by
-  Joshua Woroniecki, Pexels License: free for commercial use, no credit required). Coffeur can replace it with its
-  own footage later: a 10 to 20 second landscape clip of at least 1920 x 1080, with the subject right of centre.
-- Healthy Mix lifestyle images come from Coffeur's Shopee image set. No Higgsfield AI concept images are used on
-  the site.
+- The home hero video and still are the Pexels clip Coffeur chose ("Footage Of A Person Pouring Coffee In The Mug",
+  video 3772013, Pexels License: free for commercial use, no credit required).
+- AI imagery from Coffeur's Drive, used as the client asked (please confirm the final selection, as the Higgsfield
+  notes request): the Careers hero (barista with three drinks, Higgsfield clip 24964626) and the Contact hero
+  (barista handing over a cup, Higgsfield clip 8fe24246); the Healthy Mix hero, pack cards and home section
+  (`Coffeur Premix/Editing` product scenes). Healthy Mix lifestyle images come from Coffeur's Shopee image set.
+- Coming soon (tumbler, keychain, coffee beans) shows Pexels stock photos as stand-ins (ids 7734743, 15947229,
+  33417741). They are not Coffeur products: replace them with Coffeur product photography before launch.
+- Outlet maps search for the mall or street of each outlet. Coffeur should confirm each outlet's exact address or
+  Google Maps pin (Kuala Lipis and Lunas especially).

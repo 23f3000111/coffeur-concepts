@@ -31,27 +31,27 @@
   "color": "#c8b8a8",
   "alpha": false
  },
- "film/hero-coffee": {
-  "src": "/video/film/hero-coffee.mp4",
-  "w": 1920,
+ "film/hero-pour": {
+  "src": "/video/film/hero-pour.mp4",
+  "w": 1440,
   "h": 1080,
-  "duration": 16.1,
-  "bytes": 1123407
+  "duration": 10,
+  "bytes": 1518812
  },
- "hero/coffee-pour": {
-  "w": 2460,
-  "h": 1384,
-  "src": "/img/hero/coffee-pour-1440.webp",
-  "srcset": "/img/hero/coffee-pour-960.webp 960w, /img/hero/coffee-pour-1440.webp 1440w, /img/hero/coffee-pour-1920.webp 1920w, /img/hero/coffee-pour-2460.webp 2460w",
-  "color": "#281818",
+ "hero/pour": {
+  "w": 1440,
+  "h": 1080,
+  "src": "/img/hero/pour-1080.webp",
+  "srcset": "/img/hero/pour-720.webp 720w, /img/hero/pour-1080.webp 1080w, /img/hero/pour-1440.webp 1440w",
+  "color": "#685848",
   "alpha": false
  },
- "hero/coffee-pour-portrait": {
-  "w": 1080,
-  "h": 1350,
-  "src": "/img/hero/coffee-pour-portrait-1080.webp",
-  "srcset": "/img/hero/coffee-pour-portrait-640.webp 640w, /img/hero/coffee-pour-portrait-1080.webp 1080w",
-  "color": "#181818",
+ "hero/pour-portrait": {
+  "w": 864,
+  "h": 1080,
+  "src": "/img/hero/pour-portrait-864.webp",
+  "srcset": "/img/hero/pour-portrait-540.webp 540w, /img/hero/pour-portrait-864.webp 864w",
+  "color": "#685848",
   "alpha": false
  },
  "media/customer-drink": {
@@ -550,6 +550,22 @@
   "color": "#080808",
   "alpha": false
  },
+ "people/barista-drinks": {
+  "w": 1080,
+  "h": 1920,
+  "src": "/img/people/barista-drinks-1080.webp",
+  "srcset": "/img/people/barista-drinks-540.webp 540w, /img/people/barista-drinks-1080.webp 1080w",
+  "color": "#080808",
+  "alpha": false
+ },
+ "people/barista-handoff": {
+  "w": 1080,
+  "h": 1920,
+  "src": "/img/people/barista-handoff-1080.webp",
+  "srcset": "/img/people/barista-handoff-540.webp 540w, /img/people/barista-handoff-1080.webp 1080w",
+  "color": "#d89858",
+  "alpha": false
+ },
  "people/barista-serve": {
   "w": 1600,
   "h": 1067,
@@ -606,13 +622,21 @@
   "color": "#c8c8b8",
   "alpha": false
  },
- "premix/box-sachet": {
-  "w": 1200,
-  "h": 1076,
-  "src": "/img/premix/box-sachet-1200.webp",
-  "srcset": "/img/premix/box-sachet-640.webp 640w, /img/premix/box-sachet-1200.webp 1200w",
-  "color": "#385858",
-  "alpha": true
+ "premix/box-scene": {
+  "w": 1024,
+  "h": 1024,
+  "src": "/img/premix/box-scene-1024.webp",
+  "srcset": "/img/premix/box-scene-640.webp 640w, /img/premix/box-scene-1024.webp 1024w",
+  "color": "#283838",
+  "alpha": false
+ },
+ "premix/hero-bright": {
+  "w": 1536,
+  "h": 1024,
+  "src": "/img/premix/hero-bright-1536.webp",
+  "srcset": "/img/premix/hero-bright-768.webp 768w, /img/premix/hero-bright-1536.webp 1536w",
+  "color": "#f8e8e8",
+  "alpha": false
  },
  "premix/lifestyle-hand": {
   "w": 1024,
@@ -638,13 +662,21 @@
   "color": "#283838",
   "alpha": false
  },
- "premix/sachet": {
-  "w": 900,
-  "h": 810,
-  "src": "/img/premix/sachet-900.webp",
-  "srcset": "/img/premix/sachet-480.webp 480w, /img/premix/sachet-900.webp 900w",
-  "color": "#f8f8f8",
-  "alpha": true
+ "premix/sachet-scene": {
+  "w": 1024,
+  "h": 1024,
+  "src": "/img/premix/sachet-scene-1024.webp",
+  "srcset": "/img/premix/sachet-scene-640.webp 640w, /img/premix/sachet-scene-1024.webp 1024w",
+  "color": "#784838",
+  "alpha": false
+ },
+ "premix/scene-warm": {
+  "w": 1920,
+  "h": 1502,
+  "src": "/img/premix/scene-warm-1280.webp",
+  "srcset": "/img/premix/scene-warm-768.webp 768w, /img/premix/scene-warm-1280.webp 1280w, /img/premix/scene-warm-1920.webp 1920w",
+  "color": "#485858",
+  "alpha": false
  },
  "reels/capik": {
   "src": "/video/reels/capik.mp4",
@@ -765,5 +797,29 @@
   "h": 960,
   "duration": 71,
   "bytes": 6631528
+ },
+ "soon/beans": {
+  "w": 800,
+  "h": 800,
+  "src": "/img/soon/beans-800.webp",
+  "srcset": "/img/soon/beans-480.webp 480w, /img/soon/beans-800.webp 800w",
+  "color": "#e8e8e8",
+  "alpha": false
+ },
+ "soon/keychain": {
+  "w": 800,
+  "h": 800,
+  "src": "/img/soon/keychain-800.webp",
+  "srcset": "/img/soon/keychain-480.webp 480w, /img/soon/keychain-800.webp 800w",
+  "color": "#e8e8e8",
+  "alpha": false
+ },
+ "soon/tumbler": {
+  "w": 800,
+  "h": 800,
+  "src": "/img/soon/tumbler-800.webp",
+  "srcset": "/img/soon/tumbler-480.webp 480w, /img/soon/tumbler-800.webp 800w",
+  "color": "#b8b8a8",
+  "alpha": false
  }
 }

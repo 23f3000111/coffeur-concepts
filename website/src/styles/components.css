@@ -71,6 +71,14 @@
   border-color: var(--ink);
   background: rgb(15 36 28 / 0.05);
 }
+.on-light .cta-band .btn--ghost {
+  color: var(--milk);
+  border-color: rgb(243 236 223 / 0.32);
+}
+.on-light .cta-band .btn--ghost:hover {
+  border-color: rgb(243 236 223 / 0.7);
+  background: rgb(243 236 223 / 0.08);
+}
 .btn--sm {
   --btn-h: 42px;
   padding: 0 18px;
@@ -120,7 +128,7 @@
 }
 /* A solid tint, not a backdrop blur: blurring the moving page behind a fixed header costs GPU time every frame. */
 .site-header.is-scrolled {
-  background: rgb(4 18 13 / 0.94);
+  background: rgb(var(--night-rgb) / 0.94);
   border-color: var(--line-on-dark);
 }
 /* Past its own height, so the gold button's glow does not peek in at the top of the page */
@@ -376,6 +384,15 @@
 .socials .icon {
   width: 18px;
   height: 18px;
+}
+.on-light .socials a {
+  color: var(--ink);
+  border-color: var(--line-on-light);
+}
+.on-light .socials a:hover {
+  background: var(--panel);
+  border-color: var(--panel);
+  color: var(--milk);
 }
 .footer-strip {
   display: grid;
@@ -927,7 +944,7 @@ fieldset.field {
   overflow: hidden;
 }
 .dialog::backdrop {
-  background: rgb(2 9 6 / 0.82);
+  background: rgb(6 34 25 / 0.86);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
@@ -951,12 +968,82 @@ fieldset.field {
   height: 44px;
   border: 0;
   border-radius: 50%;
-  background: rgb(4 18 13 / 0.7);
+  background: rgb(var(--night-rgb) / 0.7);
   color: var(--milk);
 }
 .dialog__close:hover {
   background: var(--gold);
   color: var(--night);
+}
+/* Dialogs are always green, even when opened from a cream section: reset the colours the cream sections remap */
+.dialog {
+  --text-on-dark: var(--milk);
+  --muted-on-dark: rgb(243 236 223 / 0.72);
+  --faint-on-dark: rgb(243 236 223 / 0.6);
+  --line-on-dark: rgb(243 236 223 / 0.14);
+}
+.on-light .dialog .status {
+  background: rgb(31 138 99 / 0.16);
+  color: #8fe0b8;
+}
+.on-light .dialog .status--soon {
+  background: rgb(217 168 91 / 0.14);
+  color: var(--gold-hi);
+}
+.on-light .dialog .btn--ghost {
+  color: var(--milk);
+  border-color: rgb(243 236 223 / 0.32);
+}
+.on-light .dialog .btn--ghost:hover {
+  border-color: rgb(243 236 223 / 0.7);
+  background: rgb(243 236 223 / 0.08);
+}
+/* Outlet map and directions */
+.outlet-dialog {
+  width: min(900px, calc(100vw - 32px));
+  overflow: auto;
+}
+.outlet-dialog__head {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 24px 76px 18px 28px;
+}
+.outlet-dialog__head p {
+  color: var(--muted-on-dark);
+}
+.outlet-dialog__map {
+  aspect-ratio: 16 / 9;
+  background: var(--night);
+}
+.outlet-dialog__map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.outlet-dialog__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 28px 24px;
+}
+.outlet-dialog__foot .btn .icon {
+  width: 16px;
+  height: 16px;
+}
+.outlet-dialog__note {
+  flex-basis: 100%;
+  color: var(--muted-on-dark);
+}
+.outlet-dialog__note:empty {
+  display: none;
+}
+@media (max-width: 600px) {
+  .outlet-dialog__map {
+    aspect-ratio: 4 / 5;
+  }
 }
 .dialog--video {
   width: auto;
@@ -1029,7 +1116,7 @@ fieldset.field {
   flex-direction: column;
   border-radius: 20px;
   border: 1px solid var(--line-on-dark);
-  background: rgb(7 29 22 / 0.98);
+  background: rgb(var(--night-2-rgb) / 0.98);
   box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.7);
   overflow: hidden;
   transform-origin: 100% 100%;

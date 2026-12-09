@@ -1,10 +1,13 @@
 /**
- * Runs on every page: smooth scrolling, header behaviour, mobile menu, counters, video dialog,
+ * Runs on every page: anchor scrolling, header behaviour, mobile menu, counters, video dialog,
  * review mode and the chat assistant. Page features load on demand when their markup is present.
+ *
+ * Scrolling is the browser's own (Dec 2026). A JavaScript smooth-scroll layer made every scroll wait for the main
+ * thread, so on slower laptops the page stalled for up to 350 ms whenever the page was busy; native scrolling runs on
+ * the compositor and stays smooth.
  */
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,25 +15,15 @@ export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matc
 const root = document.documentElement;
 root.classList.add('js');
 
-/* ---------- Smooth scroll ---------- */
-export let lenis = null;
-function initScroll() {
-  if (reducedMotion) return;
-  lenis = new Lenis({ lerp: 0.11, smoothWheel: true, anchors: false });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
-}
-
+/* ---------- Scrolling ---------- */
+/** Scroll to an element, selector or y position, clear of the fixed header (smoothly unless reduced motion). */
 export function scrollToTarget(target, { offset } = {}) {
   const header = document.querySelector('[data-header]');
   const top = offset ?? -((header?.offsetHeight || 0) + 16);
-  if (lenis) lenis.scrollTo(target, { offset: top, duration: 1.2 });
-  else {
-    const el = typeof target === 'string' ? document.querySelector(target) : target;
-    if (typeof target === 'number') window.scrollTo({ top: target });
-    else if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + top });
-  }
+  const behavior = reducedMotion ? 'auto' : 'smooth';
+  if (typeof target === 'number') return window.scrollTo({ top: target, behavior });
+  const el = typeof target === 'string' ? document.querySelector(target) : target;
+  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + top, behavior });
 }
 
 function initAnchors() {
@@ -87,12 +80,7 @@ function initMenu() {
     menu.inert = !open;
     root.classList.toggle('has-menu-open', open);
     document.querySelector('[data-header]')?.classList.remove('is-hidden');
-    if (open) {
-      lenis?.stop();
-      menu.querySelector('a')?.focus();
-    } else {
-      lenis?.start();
-    }
+    if (open) menu.querySelector('a')?.focus();
   };
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
   menu.addEventListener('click', (e) => {
@@ -143,16 +131,9 @@ function initCounters() {
 }
 
 /* ---------- Dialogs (video reels, photos) ---------- */
+/* While a dialog is open the page behind it does not scroll (html:has(dialog[open]) in base.css). */
 export function openDialog(dialog) {
-  lenis?.stop();
   dialog.showModal();
-  dialog.addEventListener(
-    'close',
-    () => {
-      lenis?.start();
-    },
-    { once: true }
-  );
 }
 function initDialogs() {
   document.addEventListener('click', (e) => {
@@ -181,6 +162,32 @@ function initDialogs() {
   }
 }
 
+/* ---------- Footprint map: beans drop in when seen, rings pulse only on screen, tilt follows the pointer ---------- */
+function initMaps() {
+  for (const fig of document.querySelectorAll('[data-map]')) {
+    new IntersectionObserver(
+      ([e]) => {
+        fig.classList.toggle('is-live', e.isIntersecting);
+        if (e.isIntersecting) fig.classList.add('is-seen');
+      },
+      { threshold: 0.25 }
+    ).observe(fig);
+    const svg = fig.querySelector('svg');
+    if (reducedMotion || !svg || !matchMedia('(pointer: fine)').matches) continue;
+    fig.addEventListener('pointermove', (e) => {
+      const r = fig.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      svg.style.setProperty('--ry', `${(-6 + x * 14).toFixed(2)}deg`);
+      svg.style.setProperty('--rx', `${(14 - y * 10).toFixed(2)}deg`);
+    });
+    fig.addEventListener('pointerleave', () => {
+      svg.style.removeProperty('--ry');
+      svg.style.removeProperty('--rx');
+    });
+  }
+}
+
 /* ---------- Review mode: ?review outlines placeholder content ---------- */
 function initReview() {
   if (!new URLSearchParams(location.search).has('review')) return;
@@ -195,15 +202,16 @@ function initReview() {
 
 /* ---------- Boot ---------- */
 export function boot() {
-  initScroll();
   initAnchors();
   initHeader();
   initMenu();
   initCounters();
   initDialogs();
+  initMaps();
   initReview();
   if (document.querySelector('[data-chat]')) import('./chat.js').then((m) => m.initChat());
   if (document.querySelector('[data-form]')) import('./forms.js').then((m) => m.initForms());
   if (document.querySelector('[data-menu-grid]')) import('./menu.js').then((m) => m.initMenuPage());
   if (document.querySelector('[data-reel-filter], [data-photo]')) import('./media.js').then((m) => m.initMediaPage());
+  if (document.querySelector('[data-outlet]')) import('./outlets.js').then((m) => m.initOutlets());
 }

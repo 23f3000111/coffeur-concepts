@@ -35,6 +35,9 @@ export const ICON_NAMES = [
   'leaf',
   'mail',
   'map-pin',
+  'navigation',
+  'locate-fixed',
+  'external-link',
   'medal',
   'megaphone',
   'message-circle',
@@ -59,6 +62,8 @@ export const ICON_NAMES = [
   'x',
   // Simple Icons (brand marks)
   'si-apple',
+  'si-googlemaps',
+  'si-waze',
   'si-facebook',
   'si-foodpanda',
   'si-googleplay',

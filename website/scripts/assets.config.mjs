@@ -5,7 +5,7 @@
  *   crop    { left, top, width, height } in source pixels, applied first
  *   vf      ffmpeg filters for a video still (frame), applied before crop
  * Videos: { key, src, vf, crf, maxSeconds?, start?, poster (seconds) }
- * Loops: { key, src, vf?, width, fps, loopFade (s, 0 = already loops), blackPoint?, crf }
+ * Loops: { key, src, vf?, width, fps, start?/end? (s, trim the source), loopFade (s, 0 = already loops), blackPoint?, crf }
  */
 import { menuItems } from '../src/content/menu.js';
 
@@ -15,7 +15,9 @@ const AEON = `${DRIVE}/03 - Menu & Outlet Photos/Aeon Shah Alam/Launching Coffeu
 const PREMIX = `${DRIVE}/02 - Product Photos & Information/Coffeur Premix`;
 const SOCIAL = `${DRIVE}/05 - Website Content & References/Content to Publish`;
 const HIGGS = `${DRIVE}/05 - Website Content & References/Higgsfield - Website Creative References`;
+const HIGGS_CLIPS = `${HIGGS}/Full-Resolution Downloads/extracted`;
 const UI = 'UI Images';
+const STOCK = 'Stock'; // Pexels originals (git-ignored), see README
 const OLD = 'assets/img';
 const DOCX = 'website/.cache/about-doc'; // unpacked from "OLD - About Us & Contract.docx" by the script
 
@@ -58,6 +60,9 @@ export const images = [
   ...[1, 2, 3, 4, 5].map((n) => ({ key: `people/crew-${n}`, src: `${OLD}/crew-${n}.webp`, widths: [400], aspect: '3:4', quality: 80 })),
   photo('people/baristas-grinders', `${AEON}/DSC06417.jpg`),
   photo('people/barista-serve', `${AEON}/DSC06524.jpg`),
+  // Careers and Contact heroes: stills from Coffeur's own AI clips (Higgsfield), portrait 1080 x 1920
+  { key: 'people/barista-drinks', src: `${HIGGS_CLIPS}/Coffeur_Creative_20261129_24964626.mp4`, frame: 11.4, widths: [540, 1080], quality: 82 },
+  { key: 'people/barista-handoff', src: `${HIGGS_CLIPS}/Coffeur_Cafe_Concept_20261130_8fe24246.mp4`, frame: 0.8, widths: [540, 1080], quality: 82 },
 
   /* Community / media */
   photo('media/customers-smile', `${AEON}/DSC06549.jpg`),
@@ -68,9 +73,11 @@ export const images = [
   photo('media/launch-wide', `${AEON}/DSC06390.jpg`),
   photo('media/drinks-trio', `${UI}/605183521_886263627492808_8287057532943577744_n.jpg`),
 
-  /* Premix (cut-outs keep their transparency) */
-  { key: 'premix/box-sachet', src: `${PREMIX}/DSC01937.png`, widths: [640, 1200], trim: true, quality: 82 },
-  { key: 'premix/sachet', src: `${PREMIX}/DSC01942.png`, widths: [480, 900], trim: true, quality: 82 },
+  /* Premix: Coffeur's AI product scenes (Editing folder) replace the studio cut-outs, as the client asked (Dec 2026) */
+  photo('premix/hero-bright', `${PREMIX}/Editing/image654.png`, { widths: [768, 1536], quality: 82 }),
+  photo('premix/scene-warm', `${PREMIX}/Editing/From Siddik.png`, { widths: [768, 1280, 1920], quality: 80 }),
+  photo('premix/box-scene', `${PREMIX}/Editing/image1q.png`, { widths: [640, 1024], aspect: '1:1', quality: 80 }),
+  photo('premix/sachet-scene', `${PREMIX}/Editing/image5.png`, { widths: [640, 1024], aspect: '1:1', quality: 80 }),
   photo('premix/lifestyle-hand', `${PREMIX}/Shopee Pict/03.png`, { widths: [640, 1024], aspect: '1:1' }),
   photo('premix/lifestyle-open', `${PREMIX}/Shopee Pict/02.png`, { widths: [640, 1024], aspect: '1:1' }),
   photo('premix/lifestyle-wide', `${PREMIX}/Editing/image234.png`, { widths: [768, 1536] }),
@@ -106,40 +113,29 @@ export const videos = [
 ];
 
 /*
- * Home hero (replaces the café montage and the generated swirl, Dec 2026). Stock footage from Pexels:
- * "Fresh Coffee Being Poured In Slow Motion In Mug" (video 19157857) by Joshua Woroniecki, Pexels License
- * (free for commercial use, editing allowed, no attribution required). The original is kept in ../Stock/ (git-ignored);
- * re-download the 2730x1440 file from https://www.pexels.com/video/fresh-coffee-being-poured-in-slow-motion-in-mug-19157857/
- * Mirrored and cropped to 16:9 so the mug sits right of the headline, kept at its natural exposure (the page's shade
- * darkens it behind the text), 30 fps, and the tail crossfades into the head so it loops. The still is the loop's
- * first frame with the same crop, so the video takes over without a jump. Phones get a 4:5 crop and no video.
+ * Home hero video, chosen by the client (Dec 2026): Pexels "Footage Of A Person Pouring Coffee In The Mug" (video 3772013),
+ * Pexels License (free for commercial use, editing allowed, no attribution required). Download the 1920 x 1080 file from
+ * https://www.pexels.com/video/footage-of-a-person-pouring-coffee-in-the-mug-3772013/ to ../Stock/pexels-3772013/.
+ * Top-down cup on a table: the centre 1440 x 1080 is kept (the page shows it in a box on the right of the hero), warmed
+ * and brightened a little, trimmed to 2–13 s (before 2 s the cup is empty; after 13 s the pouring hand covers it) and
+ * crossfaded into a loop. The still is the loop's first frame with the same crop and grade; phones get a 4:5 crop of it
+ * and no video.
  */
-const HERO_SRC = 'Stock/pexels-19157857-2730.mp4';
-const HERO_LOOK = 'hflip';
-const HERO_CROP = { left: 0, top: 20, width: 2460, height: 1384 };
-const HERO_START = 1.5; // the loop starts here: the crossfade uses the first 1.5 s
+const HERO_SRC = `${STOCK}/pexels-3772013/pexels-3772013-1920.mp4`;
+const HERO_LOOK = 'eq=contrast=1.12:saturation=1.16:brightness=0.02,colorbalance=rs=0.04:bs=-0.06:rm=0.03:bm=-0.05:rh=0.02:bh=-0.02';
+const HERO_IN = 2;
+const HERO_FADE = 1; // the first second after HERO_IN is crossfaded into the tail
+const HERO_START = HERO_IN + HERO_FADE; // source time of the loop's first frame
 export const loops = [
-  {
-    key: 'film/hero-coffee',
-    src: HERO_SRC,
-    vf: `${HERO_LOOK},crop=${HERO_CROP.width}:${HERO_CROP.height}:${HERO_CROP.left}:${HERO_CROP.top}`,
-    width: 1920,
-    fps: 30,
-    loopFade: HERO_START,
-    crf: 26
-  }
+  { key: 'film/hero-pour', src: HERO_SRC, vf: `crop=1440:1080:240:0,${HERO_LOOK}`, width: 1440, fps: 25, start: HERO_IN, end: 13, loopFade: HERO_FADE, crf: 25 }
 ];
 images.push(
-  { key: 'hero/coffee-pour', src: HERO_SRC, frame: HERO_START, vf: HERO_LOOK, crop: HERO_CROP, widths: [960, 1440, 1920, 2460], quality: 80 },
-  {
-    key: 'hero/coffee-pour-portrait',
-    src: HERO_SRC,
-    frame: HERO_START,
-    vf: HERO_LOOK,
-    crop: { left: 724, top: 0, width: 1152, height: 1440 },
-    widths: [640, 1080],
-    quality: 80
-  }
+  { key: 'hero/pour', src: HERO_SRC, frame: HERO_START, vf: HERO_LOOK, crop: { left: 240, top: 0, width: 1440, height: 1080 }, widths: [720, 1080, 1440], quality: 80 },
+  { key: 'hero/pour-portrait', src: HERO_SRC, frame: HERO_START, vf: HERO_LOOK, crop: { left: 624, top: 0, width: 864, height: 1080 }, widths: [540, 864], quality: 80 },
+  /* Coming soon range: Pexels stock stand-ins until Coffeur has its own product shots (ids in the file names) */
+  { key: 'soon/tumbler', src: `${STOCK}/pexels-photos/pexels-7734743.jpg`, widths: [480, 800], aspect: '1:1', position: 'centre', quality: 78 },
+  { key: 'soon/keychain', src: `${STOCK}/pexels-photos/pexels-15947229.jpg`, widths: [480, 800], aspect: '1:1', position: 'centre', quality: 78 },
+  { key: 'soon/beans', src: `${STOCK}/pexels-photos/pexels-33417741.jpg`, widths: [480, 800], aspect: '1:1', position: 'centre', quality: 78 }
 );
 
 /* Pack textures for the 3D Healthy Mix box (front face is unwarped from a straight-on shot). */

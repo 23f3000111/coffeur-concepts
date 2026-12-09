@@ -81,7 +81,7 @@ ${pageHero({
   photo: 'outlets/aeon-motion',
   photoAlt: 'Shoppers passing the Coffeur kiosk at AEON Mall Shah Alam'
 })}
-<section class="section" aria-labelledby="list-title">
+<section class="section on-light" aria-labelledby="list-title">
   <div class="container">
     <h2 class="visually-hidden" id="list-title">Outlet list</h2>
     ${outletCards(outlets)}
@@ -98,7 +98,7 @@ ${pageHero({
     ${footprintMap()}
   </div>
 </section>
-<section class="section section--tight" aria-labelledby="delivery-title">
+<section class="section section--tight on-light" aria-labelledby="delivery-title">
   <div class="container split">
     <div class="split__copy">
       <h2 class="h2" id="delivery-title">Prefer delivery?</h2>
@@ -152,7 +152,7 @@ ${pageHero({
     ${quotes(testimonials.slice(0, 3))}
   </div>
 </section>
-<section class="section section--tight">
+<section class="section section--tight on-light">
   <div class="container">${ctaBand({
     title: 'Follow Coffeur',
     text: 'New drinks, outlet openings and community moments, first on our social channels.',
@@ -172,9 +172,12 @@ ${pageHero({
   title: 'Careers at Coffeur',
   lead: 'Coffeur is growing, and so are the teams behind every cup. Find a role at our outlets or head office and apply online.',
   actions: btn('See open roles', '#roles') + btn('Apply now', '#apply', { variant: 'ghost' }),
-  media: `<figure class="media">${img('people/barista-serve', { alt: 'A Coffeur barista serving a customer', sizes: '(max-width: 900px) 100vw, 45vw', priority: true })}</figure>`
+  side: 'people/barista-drinks',
+  sideAlt: 'A smiling Coffeur barista in a green apron presenting three iced drinks at the counter',
+  sidePos: '50% 12%',
+  sidePortrait: true
 })}
-<section class="section section--tight" aria-labelledby="why-work-title">
+<section class="section section--tight on-light" aria-labelledby="why-work-title">
   <div class="container">
     <h2 class="visually-hidden" id="why-work-title">Why work with us</h2>
     ${features(perks, { cols: 3 })}
@@ -185,8 +188,8 @@ ${pageHero({
     ${sectionHead({ id: 'roles-title', title: 'Open roles', lead: 'Don’t see your role? Send a general application and we will keep your CV on file.' })}
     <ul class="roles" role="list"${ph(roles.placeholder)}>${roles.items
       .map(
-        (r) => `<li class="role"><div><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p></div><p>${esc(r.type)}<br>${esc(r.where)}</p>
-      <a class="btn btn--ghost btn--sm" href="#apply" data-apply="${esc(r.title)}"><span>Apply for ${esc(r.title.toLowerCase())}</span></a></li>`
+        (r) => `<li class="role"><div><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p></div><p class="role__meta">${esc(r.type)}<br>${esc(r.where)}</p>
+      <a class="btn btn--ghost btn--sm" href="#apply" data-apply="${esc(r.title)}" aria-label="Apply for ${esc(r.title.toLowerCase())}"><span>Apply now</span></a></li>`
       )
       .join('')}</ul>
   </div>
@@ -210,9 +213,14 @@ export function contact() {
 ${pageHero({
   crumb: 'Contact',
   title: 'Contact Coffeur',
-  lead: 'Questions, feedback, media or partnerships: we would like to hear from you.'
+  lead: 'Questions, feedback, media or partnerships: we would like to hear from you.',
+  actions: btn('Send us a message', '#message') + btn('Call us', `tel:${site.phone}`, { variant: 'ghost', iconName: 'phone' }),
+  side: 'people/barista-handoff',
+  sideAlt: 'A Coffeur barista in a green apron and cap handing over a coffee at the counter',
+  sidePos: '55% 18%',
+  sidePortrait: true
 })}
-<section class="section section--tight" aria-label="Contact details and form">
+<section class="section on-light" aria-label="Contact details and form">
   <div class="container enquire__grid">
     <div class="enquire__aside">
       <ul class="contact-list" role="list">
@@ -233,7 +241,7 @@ ${pageHero({
         </ul>
       </div>
     </div>
-    <div class="enquire__form">
+    <div class="enquire__form" id="message">
       <h2 class="h3" style="margin-bottom:24px">Send us a message</h2>
       ${contactForm()}
     </div>

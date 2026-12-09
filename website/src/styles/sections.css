@@ -90,11 +90,63 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgb(4 18 13 / 0.55) 0%, rgb(4 18 13 / 0.2) 35%, rgb(4 18 13 / 0.92) 100%),
-    linear-gradient(90deg, rgb(4 18 13 / 0.75), transparent 70%);
+    linear-gradient(180deg, rgb(var(--night-rgb) / 0.55) 0%, rgb(var(--night-rgb) / 0.2) 35%, rgb(var(--night-rgb) / 0.92) 100%),
+    linear-gradient(90deg, rgb(var(--night-rgb) / 0.75), transparent 70%);
 }
 .page-hero--photo .container {
   position: relative;
+}
+/* Full-height hero with the picture filling the right side, its left edge blended into the green (like the home hero) */
+.page-hero--side {
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+}
+.page-hero__side {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(58%, 96svh);
+}
+.page-hero__side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--side-pos, 50% 50%);
+}
+.page-hero__side::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--night) 0%, rgb(var(--night-rgb) / 0.78) 14%, rgb(var(--night-rgb) / 0.2) 42%, transparent 64%),
+    linear-gradient(180deg, rgb(var(--night-rgb) / 0.5) 0%, transparent 22%, transparent 82%, rgb(var(--night-rgb) / 0.55) 100%);
+}
+/* Portrait pictures (the AI barista stills): a narrower box, so face and cup both fit */
+.page-hero--portrait .page-hero__side {
+  width: min(52%, 74svh);
+}
+.page-hero--side .container {
+  position: relative;
+}
+.page-hero--side .page-hero__copy {
+  max-width: 620px;
+}
+@media (max-width: 759px), (max-aspect-ratio: 4/5) {
+  .page-hero--side {
+    align-items: flex-end;
+    padding-top: 58svh;
+  }
+  .page-hero--side .page-hero__side {
+    left: 0;
+    bottom: auto;
+    width: auto;
+    height: 64svh;
+  }
+  .page-hero__side::after {
+    background: linear-gradient(180deg, rgb(var(--night-rgb) / 0.45) 0%, transparent 24%, transparent 50%, var(--night) 100%);
+  }
 }
 .crumbs {
   display: flex;
@@ -585,9 +637,50 @@
   padding: 0;
 }
 .outlet {
+  position: relative;
   display: grid;
   gap: 16px;
   align-content: start;
+}
+/* The map button covers the whole card, so clicking anywhere on an outlet opens its map and directions */
+.outlet__map {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold-hi);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.outlet__map::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: calc(var(--radius-lg) + 6px);
+}
+.outlet__map .icon {
+  width: 16px;
+  height: 16px;
+}
+.outlet__map:focus-visible {
+  outline: none;
+}
+.outlet__map:focus-visible::after {
+  outline: 2px solid var(--gold-hi);
+}
+.outlet:hover .outlet__map span {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.on-light .outlet__map {
+  color: var(--panel);
+}
+.on-light .outlet__map:focus-visible::after {
+  outline-color: var(--panel);
 }
 .outlet .media {
   aspect-ratio: 3 / 4;
@@ -880,19 +973,37 @@
 }
 
 /* ---------- Roles (careers) ---------- */
+/* Every row shares the list's three columns (subgrid), so role, hours/place and button line up down the list */
 .roles {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr) auto;
+  column-gap: 40px;
   list-style: none;
   margin: 0;
   padding: 0;
   border-top: 1px solid var(--line-on-dark);
 }
 .role {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: 16px 32px;
+  row-gap: 16px;
   padding: 26px 0;
   border-bottom: 1px solid var(--line-on-dark);
+}
+@supports not (grid-template-columns: subgrid) {
+  .role {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr) 9rem;
+    column-gap: 40px;
+  }
+}
+.role .btn {
+  justify-self: end;
+}
+.role h3 + p {
+  margin-top: 6px;
+  max-width: 52ch;
 }
 .role h3 {
   font-size: var(--step-2);
@@ -902,8 +1013,12 @@
   color: var(--muted-on-dark);
 }
 @media (max-width: 800px) {
+  .roles,
   .role {
     grid-template-columns: 1fr;
+  }
+  .role .btn {
+    justify-self: start;
   }
 }
 

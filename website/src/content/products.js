@@ -15,8 +15,8 @@ export const healthyMix = {
     { icon: 'package', title: 'Single-serve sachets', text: 'Each sachet contains 25 g; twelve sachets in every box.' }
   ],
   packs: [
-    { id: 'box', title: 'Retail box', text: '300 g: 12 sachets × 25 g', img: 'premix/box-sachet' },
-    { id: 'sachet', title: 'Single sachet', text: '25 g, individually sealed', img: 'premix/sachet' }
+    { id: 'box', title: 'Retail box', text: '300 g: 12 sachets × 25 g', img: 'premix/box-scene' },
+    { id: 'sachet', title: 'Single sachet', text: '25 g, individually sealed', img: 'premix/sachet-scene' }
   ],
   spec: [
     ['Official product', 'Coffeur Healthy Mix'],
@@ -50,10 +50,12 @@ export const healthyMix = {
 };
 
 /* Brief 07: mark tumblers, keychains and coffee beans as Coming Soon. */
+/* Photos are Pexels stock stand-ins (not Coffeur products) until Coffeur shoots its own; flagged in review mode. */
+const SAMPLE = 'Sample stock photo, not the Coffeur product: replace with Coffeur product photography before launch';
 export const comingSoon = [
-  { icon: 'cup-soda', title: 'Coffeur tumbler', text: 'Take your Coffeur everywhere.' },
-  { icon: 'key-round', title: 'Coffeur keychain', text: 'A small piece of the brand.' },
-  { icon: 'bean', title: 'Coffeur coffee beans', text: 'Our roast, for your grinder at home.' }
+  { icon: 'cup-soda', title: 'Coffeur tumbler', text: 'Take your Coffeur everywhere.', img: 'soon/tumbler', alt: 'A cream travel tumbler', placeholder: SAMPLE },
+  { icon: 'key-round', title: 'Coffeur keychain', text: 'A small piece of the brand.', img: 'soon/keychain', alt: 'A gold keychain', placeholder: SAMPLE },
+  { icon: 'bean', title: 'Coffeur coffee beans', text: 'Our roast, for your grinder at home.', img: 'soon/beans', alt: 'Roasted coffee beans spilling from a bag', placeholder: SAMPLE }
 ];
 
 /* Brief 04 + 07: OEM, distribution, wholesale, import/export. */

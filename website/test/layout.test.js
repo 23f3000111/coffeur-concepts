@@ -61,3 +61,26 @@ test('a staging build (SITE_NOINDEX) keeps every page out of search results', ()
   }
   assert.doesNotMatch(render('head', 'home'), /noindex/);
 });
+
+test('the home page shows the social links right under the hero', () => {
+  const html = render('page', 'home');
+  const hero = html.slice(html.indexOf('data-scene="0"'), html.indexOf('data-scene="1"'));
+  for (const name of ['Facebook', 'Instagram', 'TikTok', 'YouTube']) assert.ok(hero.includes(`aria-label="Coffeur on ${name}"`), name);
+});
+
+test('every outlet card opens a map with directions, and the page carries the outlet data for it', () => {
+  for (const id of ['home', 'outlets']) {
+    const html = render('page', id);
+    const buttons = html.match(/data-outlet="[^"]+"/g) || [];
+    assert.equal(buttons.length, 5, `${id}: one map button per outlet`);
+    assert.match(html, /<dialog class="dialog outlet-dialog" data-outlet-dialog/);
+    const json = html.match(/<script type="application\/json" id="outlet-data">([^<]*)<\/script>/);
+    assert.ok(json, `${id}: outlet data`);
+    assert.equal(JSON.parse(json[1]).length, 5);
+  }
+});
+
+test('Careers and Contact open with a full-height picture hero', () => {
+  assert.match(render('page', 'careers'), /class="page-hero page-hero--side page-hero--portrait/);
+  assert.match(render('page', 'contact'), /class="page-hero page-hero--side page-hero--portrait/);
+});

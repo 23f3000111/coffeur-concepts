@@ -19,7 +19,7 @@ export function head(ctx) {
 <meta name="description" content="${esc(page.description)}">
 ${process.env.SITE_NOINDEX ? '<meta name="robots" content="noindex, nofollow">' : ''}
 ${page.noindex ? (process.env.SITE_NOINDEX ? '' : '<meta name="robots" content="noindex">') : `<link rel="canonical" href="${url}">`}
-<meta name="theme-color" content="#04120d">
+<meta name="theme-color" content="#0f3d2e">
 <meta name="color-scheme" content="dark light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Coffeur">

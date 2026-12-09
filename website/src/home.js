@@ -1,16 +1,16 @@
 /**
- * Home page: everything from main.js, plus the scroll story. The hero is a still and a looping video; the 3D scene
- * (three.js) is built once the page has settled, and only on devices that can run it without reduced motion.
- * Without it the story stays a simple, stacked set of panels over the hero still.
+ * Home page: everything from main.js, plus the scroll story. The story's panels scroll like a normal page over a sticky
+ * stage (no pinning, no scroll-jacking): the hero video sits behind the first two panels, then the 3D scene (three.js)
+ * shows the Healthy Mix box and the bean map behind the last two. The 3D scene is built once the page has settled, and
+ * only on devices that can run it without reduced motion; without it the panels simply scroll over the green stage.
  *
- * Performance budget (the site used to stall integrated graphics): one video at a time, no CSS filters or blend
- * modes over it, nothing drawn in WebGL until the Healthy Mix scene, no environment map, and the canvas resolution
- * adapts to the frame rate (see three/quality.js).
+ * Performance budget (the site used to stall integrated graphics): native scrolling, one video at a time, no CSS
+ * filters or blend modes over it, nothing drawn in WebGL until the Healthy Mix scene, no environment map, and the canvas
+ * resolution adapts to the frame rate (see three/quality.js).
  */
-import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { boot, reducedMotion, countUp, scrollToTarget } from './js/site.js';
-import { webglAvailable, pickTier, detectDevice, smoothstep, storyPhase } from './three/quality.js';
+import { boot, reducedMotion, countUp } from './js/site.js';
+import { webglAvailable, pickTier, detectDevice, smoothstep, storyPhase, scenePosition } from './three/quality.js';
 
 boot();
 
@@ -55,28 +55,28 @@ function whenSettled(cb) {
 function initStory(section) {
   const media = section.querySelector('[data-story-media]');
   const setFilm = initFilm(section.querySelector('[data-story-film]'));
-  if (reducedMotion || !webglAvailable()) return;
-
-  document.documentElement.classList.add('story-live');
-  const canvas = section.querySelector('[data-story-canvas]');
   const panels = [...section.querySelectorAll('[data-scene]')];
   const dots = [...section.querySelectorAll('.story__progress li')];
+  const use3D = !reducedMotion && webglAvailable();
+  const canvas = section.querySelector('[data-story-canvas]');
+  if (use3D) document.documentElement.classList.add('story-live');
+  else canvas?.remove();
+
   let story = null; // set once the scene is built and its shaders are compiled
   let loading = false;
   let inView = false;
   let phase = storyPhase(0);
-  let current = 0;
+  let current = -1;
   let counted = false;
-  dots[0]?.classList.add('is-active');
-  panels[0]?.classList.add('is-active');
+  let tops = [];
 
   /*
    * The scene is built once the page has settled (the visitor is usually still reading the headline), or as soon as
-   * they scroll into the story, whichever comes first. Nothing is drawn until the Healthy Mix scene, and the work is
-   * split into separate tasks (load the code, then build), so the page never freezes for long.
+   * they scroll towards it, whichever comes first. Nothing is drawn until the Healthy Mix scene, and the work is split
+   * into separate tasks (load the code, then build), so the page never freezes for long.
    */
   function load3D() {
-    if (loading) return;
+    if (loading || !use3D) return;
     loading = true;
     import('./three/story.js')
       .then((mod) => new Promise((resolve) => setTimeout(() => resolve(mod))))
@@ -86,7 +86,7 @@ function initStory(section) {
       })
       .then((s) => {
         story = s;
-        s.setProgress(trigger.progress);
+        s.setProgress(progress());
         if (import.meta.env.DEV) window.__story = s;
         canvas.classList.add('is-ready');
         run3D();
@@ -99,8 +99,8 @@ function initStory(section) {
 
   // Draw only while the story is on screen, the tab is visible and a 3D scene is showing.
   function run3D() {
-    canvas.style.visibility = phase.render3D ? '' : 'hidden';
     if (!story) return;
+    canvas.style.visibility = phase.render3D ? '' : 'hidden';
     if (inView && phase.render3D && !document.hidden) story.start();
     else story.stop();
   }
@@ -109,24 +109,30 @@ function initStory(section) {
     run3D();
   }).observe(section);
   document.addEventListener('visibilitychange', run3D);
-  whenSettled(load3D);
+  if (use3D) whenSettled(load3D);
 
-  function show(i) {
-    const prev = panels[current];
-    const next = panels[i];
+  // Panel offsets inside the story (the section is their offset parent), measured again on layout changes.
+  function measure() {
+    tops = panels.map((p) => p.offsetTop);
+  }
+  /** Story progress 0..1: panel i fills the screen at i / 3. */
+  function progress() {
+    if (!tops.length) measure();
+    return scenePosition(-section.getBoundingClientRect().top, tops) / (panels.length - 1);
+  }
+
+  function setScene(i) {
+    if (i === current) return;
     current = i;
-    prev.classList.remove('is-active');
-    next.classList.add('is-active');
-    gsap.to(prev, { opacity: 0, y: -18, duration: 0.4, ease: 'power2.in', overwrite: true });
-    gsap.fromTo(next, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.18, ease: 'power3.out', overwrite: true });
     dots.forEach((d, k) => d.classList.toggle('is-active', k === i));
     if (i === 1 && !counted) {
       counted = true;
-      next.querySelectorAll('[data-count]').forEach((el) => countUp(el, { duration: 1.4 }));
+      panels[1].querySelectorAll('[data-count]').forEach((el) => countUp(el, { duration: 1.4 }));
     }
   }
 
-  function update(p) {
+  function update() {
+    const p = progress();
     const next = storyPhase(p);
     if (next.load3D) load3D();
     if (next.render3D !== phase.render3D || next.video !== phase.video) {
@@ -136,33 +142,18 @@ function initStory(section) {
     }
     story?.setProgress(p);
     if (media) {
-      // The hero leads the first two scenes, easing in a little, then gives way to Healthy Mix and the map.
-      const out = smoothstep(0.32, 0.42, p);
+      // The hero leads the first two panels, easing in a little, then gives way to Healthy Mix and the map.
+      const out = smoothstep(0.4, 0.52, p);
       media.style.opacity = String(1 - out);
       media.style.visibility = out >= 1 ? 'hidden' : '';
-      media.style.transform = `scale(${(1 + 0.06 * smoothstep(0, 0.42, p)).toFixed(4)})`;
+      media.style.setProperty('--zoom', (1 + 0.06 * smoothstep(0, 0.5, p)).toFixed(4));
     }
-    const i = Math.min(3, Math.floor(p * 4));
-    if (i !== current) show(i);
+    setScene(Math.round(p * (panels.length - 1)));
   }
 
-  const trigger = ScrollTrigger.create({
-    trigger: section,
-    start: 'top top',
-    end: 'bottom bottom',
-    onUpdate: (self) => update(self.progress)
-  });
-  update(trigger.progress);
-
-  // Keyboard users: tabbing into a panel that is not showing scrolls the story to it.
-  section.addEventListener('focusin', (e) => {
-    const panel = e.target.closest('[data-scene]');
-    if (!panel) return;
-    const i = Number(panel.dataset.scene);
-    if (i === current) return;
-    const range = section.offsetHeight - innerHeight;
-    scrollToTarget(section.offsetTop + range * ((i + 0.5) / 4), { offset: 0 });
-  });
+  ScrollTrigger.create({ trigger: section, start: 'top bottom', end: 'bottom top', onUpdate: update, onRefresh: () => (measure(), update()) });
+  measure();
+  update();
 
   // Gentle parallax on the 3D layer.
   section.addEventListener('pointermove', (e) => {

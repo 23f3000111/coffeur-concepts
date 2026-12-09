@@ -7,7 +7,7 @@ outlet footage and company profile.
 | | |
 |---|---|
 | Pages | Home, About, Business opportunities, Premix & FMCG, Menu, Outlets, Media, Careers, Contact, Privacy, 404 |
-| Stack | Vite (static build), vanilla JavaScript, three.js (3D story), GSAP + ScrollTrigger, Lenis |
+| Stack | Vite (static build), vanilla JavaScript, three.js (3D story), GSAP + ScrollTrigger |
 | Forms | Business enquiry, careers (CV upload), contact and the chat assistant, all saved to Google Sheets through Google Apps Script (`backend/`) |
 | Hosting | Any static host with SSL: Netlify, Cloudflare Pages, Vercel or cPanel / Apache (`public/.htaccess` included) |
 
@@ -64,16 +64,26 @@ The cone ice cream photo is a render made for this site (`tools/softserve.html`)
 
 ### Home hero video and still
 
-The home hero is stock footage from Pexels: "Fresh Coffee Being Poured In Slow Motion In Mug" (video 19157857) by
-Joshua Woroniecki, under the Pexels License (free for commercial use, editing allowed, no credit required). The
-original is not in the repository: download the 2730 x 1440 file from
-https://www.pexels.com/video/fresh-coffee-being-poured-in-slow-motion-in-mug-19157857/ to
-`../Stock/pexels-19157857-2730.mp4`, then run `npm run assets -- film/ hero/`. The script mirrors and crops it,
-grades it slightly darker, crossfades the end into the start so it loops (`public/video/film/hero-coffee.mp4`,
-about 1 MB), and takes the still from the loop's first frame (`public/img/hero/`), with a 4:5 crop for phones.
+The home hero video was chosen by Coffeur: Pexels "Footage Of A Person Pouring Coffee In The Mug" (video 3772013),
+under the Pexels License (free for commercial use, editing allowed, no credit required). The original is not in the
+repository: download the 1920 x 1080 file from
+https://www.pexels.com/video/footage-of-a-person-pouring-coffee-in-the-mug-3772013/ to
+`../Stock/pexels-3772013/pexels-3772013-1920.mp4`, then run `npm run assets -- film/ hero/`. The script keeps the
+centre 1440 x 1080, warms and brightens it a little, trims it to 2–13 s, crossfades the end into the start so it
+loops (`public/video/film/hero-pour.mp4`, about 1.5 MB), and takes the still from the loop's first frame
+(`public/img/hero/`), with a 4:5 crop for phones.
 
-Phones, visitors who prefer reduced motion and data saver get the still only. Larger screens show the still at
-once and fade the video in when it plays; it pauses whenever the hero is off screen.
+The video sits in a box on the right of the hero, blended into the green. Phones, visitors who prefer reduced motion
+and data saver get the still only. Larger screens show the still at once and fade the video in when it plays; it
+pauses whenever the hero is off screen.
+
+### Other photography
+
+- Careers and Contact heroes: stills from Coffeur's own AI clips (Drive: Higgsfield folder, `Coffeur_Creative_…24964626`
+  at 11.4 s and `Coffeur_Cafe_Concept_…8fe24246` at 0.8 s).
+- Healthy Mix: Coffeur's AI product scenes from the Drive's `Coffeur Premix/Editing` folder (hero, pack cards, home).
+- Coming soon (tumbler, keychain, coffee beans): Pexels stock photos 7734743, 15947229 and 33417741 as stand-ins,
+  kept in `../Stock/pexels-photos/` (git-ignored) and flagged in review mode until Coffeur has its own products.
 
 ## Forms and leads
 
@@ -97,23 +107,34 @@ Coffeur's approval or real content. The full list is in `CONTENT-TODO.md`.
 
 ## How the 3D story works
 
-`src/three/story.js` builds one three.js scene (the Healthy Mix box and sachets among floating roasted beans,
-then beans that regroup into a map of Malaysia) and plays it as the visitor scrolls past the hero. It loads only on
-the home page, and only once the visitor starts scrolling. Phones get a lighter version (`src/three/quality.js`),
-and visitors who prefer reduced motion, or whose device has no WebGL, see the same text over the hero still.
+The home story is four panels (welcome, our journey, Healthy Mix, growth) that scroll like a normal page over a
+sticky stage: the hero video sits behind the first two, and `src/three/story.js` draws one three.js scene behind the
+last two (the Healthy Mix box and sachets among floating roasted beans, then beans that regroup into a map of
+Malaysia). Nothing is pinned, so the page always moves with the wheel or finger. The 3D code loads only on the home
+page, once the page has settled. Phones get a lighter version (`src/three/quality.js`), and visitors who prefer
+reduced motion, or whose device has no WebGL, see the same panels without the 3D layer.
 
-Performance rules (the first version made some laptops lag; measured with Chrome's performance tools):
+Performance rules (the first versions made some laptops lag; measured with Chrome's performance tools):
 
+- Scrolling is the browser's own. A JavaScript smooth-scroll library used to intercept the wheel, so every busy
+  moment on a slow laptop stalled the page; there must be no non-passive wheel or touch listeners.
 - One video at a time, with no CSS filter, blend mode or mask over it.
-- No WebGL work while the hero shows: the scene is built during the first scroll and draws from the Healthy Mix
-  scene on, only while it is on screen.
+- No WebGL work while the hero shows: the scene is built when the page is idle and draws from the Healthy Mix scene
+  on, only while it is on screen. No environment map (its shader compile froze the page for ~0.8 s).
 - The canvas renders at no more than 1.5x pixel density (1x on low-end devices) and lowers its resolution
-  automatically if frames take longer than 22 ms.
+  automatically if the median frame takes longer than 22 ms.
 - No `backdrop-filter` on elements that sit over moving content (the scrolled header uses a solid tint).
+
+### Outlet maps
+
+Every outlet card opens a dialog with the outlet on an embedded Google map (keyless embed, loaded only when opened),
+a route from the visitor's location on request (the browser asks first), and links to directions in Google Maps and
+Waze (`src/js/outlets.js`, `src/content/maps.js`). Each outlet's `mapQuery` in `src/content/outlets.js` is what the
+map searches for; replace it with the exact address or place name from Coffeur's Google Business listing.
 
 ## Ownership
 
 Coffeur owns the domain, hosting, content and all enquiry data (in Coffeur's own Google account). Third-party
-code shipped on the site: three.js and Lenis (MIT), GSAP (GreenSock's standard "no charge" licence, which allows
+code shipped on the site: three.js (MIT), GSAP (GreenSock's standard "no charge" licence, which allows
 use on commercial websites), Lucide icons (ISC), Simple Icons brand marks (CC0), and the Antonio and Lexend fonts
 (SIL Open Font License). Build tools only, not shipped: Vite (MIT) and sharp (Apache-2.0).

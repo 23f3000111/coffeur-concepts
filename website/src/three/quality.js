@@ -38,11 +38,24 @@ export function median(list) {
 }
 
 /**
- * What the home story needs at scroll progress p: the hero video only plays in the opening scenes, the 3D scene
- * draws only from the Healthy Mix scene on, and scrolling this far builds it if the idle-time build has not yet.
+ * What the home story needs at scroll progress p (0..1, see scenePosition): the hero video plays while the welcome and
+ * journey panels are up, the 3D scene draws from the hand-over to Healthy Mix on, and scrolling this far builds it if
+ * the idle-time build has not yet.
  */
 export function storyPhase(p) {
-  return { video: p < 0.42, render3D: p >= 0.36, load3D: p >= 0.12 };
+  return { video: p < 0.52, render3D: p >= 0.4, load3D: p >= 0.08 };
+}
+
+/**
+ * The story's four panels scroll like a normal page over a sticky background. tops are the panels' offsets from the top
+ * of the story; the result is a continuous panel index (1.5 = halfway from panel 1 to panel 2), clamped to 0..last.
+ */
+export function scenePosition(y, tops) {
+  if (y <= tops[0]) return 0;
+  for (let i = 0; i < tops.length - 1; i++) {
+    if (y < tops[i + 1]) return i + (y - tops[i]) / (tops[i + 1] - tops[i]);
+  }
+  return tops.length - 1;
 }
 
 /** @param {{dpr:number, cores:number, mem:number, mobile:boolean, webgl2:boolean, width:number}} d */
@@ -83,8 +96,8 @@ export function smoothstep(a, b, x) {
 }
 export const lerp = (a, b, t) => a + (b - a) * t;
 
-/** The story has four scenes, each a quarter of the scroll, with soft hand-overs. */
-export const SCENE_EDGES = [0.25, 0.5, 0.75];
+/** The story has four scenes; panel i fills the screen at p = i / 3, so the hand-overs sit halfway between. */
+export const SCENE_EDGES = [1 / 6, 1 / 2, 5 / 6];
 const HALF = 0.06;
 
 /** Weights of scenes 0..3 at scroll progress p; they always sum to 1. */

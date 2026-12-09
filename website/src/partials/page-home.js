@@ -5,37 +5,55 @@ import { healthyMix, comingSoon, tradeRoutes } from '../content/products.js';
 import { reels } from '../content/media.js';
 import { roles } from '../content/careers.js';
 import { esc, icon, img, btn, asset, ph } from './helpers.js';
+import { socials } from '../content/site.js';
 import { sectionHead, opportunities, formatsStrip, outletCards, menuCard, reelCards, shopButtons, ctaBand, videoDialog } from './blocks.js';
 import { storeBadges, deliveryLogos } from './layout.js';
 
 const FEATURED = ['coffeur-latte', 'caramel-macchiato', 'spanish-latte', 'matcha-strawberry', 'lotus-biscoff-frappe', 'croffle-biscoff'];
 
 /*
- * Hero background (stock footage, see scripts/assets.config.mjs): a still of the coffee pour that shows at once,
- * and is all that phones, reduced motion and data saver get, under the looping video that home.js loads on larger
- * screens and fades in once it plays.
+ * Hero media (client-chosen Pexels footage, see scripts/assets.config.mjs): a still of the pour that shows at once, and
+ * is all that phones, reduced motion and data saver get, under the looping video that home.js loads on larger screens.
+ * On wide screens it sits in a box on the right of the hero, blended into the green; on phones it fills the top.
  */
 function heroMedia() {
-  const wide = asset('hero/coffee-pour');
-  const tall = asset('hero/coffee-pour-portrait');
-  const film = asset('film/hero-coffee');
-  return `<div class="story__media" data-story-media aria-hidden="true">
+  const wide = asset('hero/pour');
+  const tall = asset('hero/pour-portrait');
+  const film = asset('film/hero-pour');
+  return `<div class="story__media" data-story-media>
       <picture>
-        <source media="(max-aspect-ratio: 4/5)" srcset="${tall.srcset}" sizes="100vw" width="${tall.w}" height="${tall.h}">
-        <img src="${wide.src}" srcset="${wide.srcset}" sizes="100vw" width="${wide.w}" height="${wide.h}" alt="" fetchpriority="high" decoding="async">
+        <source media="(max-width: 759px), (max-aspect-ratio: 4/5)" srcset="${tall.srcset}" sizes="100vw" width="${tall.w}" height="${tall.h}">
+        <img src="${wide.src}" srcset="${wide.srcset}" sizes="60vw" width="${wide.w}" height="${wide.h}" alt="" fetchpriority="high" decoding="async">
       </picture>
       <video class="story__film" data-story-film muted loop playsinline preload="none" data-src="${film.src}" width="${film.w}" height="${film.h}"></video>
     </div>`;
 }
 
+/* The client asked for the social icons right under the hero. */
+function followBar() {
+  return `<div class="hero-follow">
+        <p class="hero-follow__label">Follow Coffeur</p>
+        <ul class="socials" role="list">${socials
+          .map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${icon(s.icon, { label: `Coffeur on ${s.label}` })}</a></li>`)
+          .join('')}</ul>
+        <p class="hero-follow__count"><strong>600K+</strong> followers across our channels</p>
+      </div>`;
+}
+
+/*
+ * The home story: four panels that scroll like a normal page over a sticky stage. The stage shows the hero video for the
+ * welcome and journey panels, then the 3D Healthy Mix box and the bean map of Malaysia (three/story.js, via home.js).
+ */
 function story() {
   return `<section class="story" data-story aria-label="Introducing Coffeur">
-  <div class="story__sticky">
+  <div class="story__stage" aria-hidden="true">
     ${heroMedia()}
-    <div class="story__shade" aria-hidden="true"></div>
-    <canvas class="story__canvas" data-story-canvas aria-hidden="true"></canvas>
-    <div class="container story__layer">
-      <div class="story__panel" data-scene="0">
+    <canvas class="story__canvas" data-story-canvas></canvas>
+    <ol class="story__progress"><li>Welcome</li><li>Our journey</li><li>Healthy Mix</li><li>Grow with us</li></ol>
+  </div>
+  <div class="story__panel story__panel--hero" data-scene="0">
+    <div class="container">
+      <div class="story__copy">
         <h1 class="display story__title"><span>More Than Coffee.</span> <span>A Growing Coffee Experience.</span></h1>
         <p class="lead">A homegrown Malaysian café brand from Pahang, growing through cafés, kiosks and retail coffee, and building that growth with partners across Malaysia.</p>
         <div class="btn-row">
@@ -44,7 +62,12 @@ function story() {
           ${btn('Our products', '/products/', { variant: 'ghost' })}
         </div>
       </div>
-      <div class="story__panel" data-scene="1">
+      ${followBar()}
+    </div>
+  </div>
+  <div class="story__panel" data-scene="1">
+    <div class="container">
+      <div class="story__copy">
         <h2 class="h1">From a home-based coffee journey to a growing café network.</h2>
         <dl class="story__facts">
           <div><dt>Founded in Pahang</dt><dd data-count="2022" data-plain>2022</dd></div>
@@ -53,13 +76,21 @@ function story() {
           <div><dt>Social followers</dt><dd data-count="600" data-suffix="K+">600K+</dd></div>
         </dl>
       </div>
-      <div class="story__panel" data-scene="2">
+    </div>
+  </div>
+  <div class="story__panel" data-scene="2">
+    <div class="container">
+      <div class="story__copy">
         <h2 class="h1">Coffeur Healthy Mix</h2>
         <p class="lead">Premix coffee with MCT oil and stevia, in 25 g single-serve sachets. Café taste wherever your day takes you.</p>
         <div class="btn-row">${shopButtons()}</div>
         <a class="text-link" href="/products/#trade">Wholesale, distribution and export</a>
       </div>
-      <div class="story__panel" data-scene="3">
+    </div>
+  </div>
+  <div class="story__panel" data-scene="3">
+    <div class="container">
+      <div class="story__copy">
         <h2 class="h1">4 outlets today. 10 in 2026. 50 in 2027.</h2>
         <p class="lead">Coffeur is expanding across Malaysia with licensing partners, investors and distributors. There is room for you in the next chapter.</p>
         <div class="btn-row">
@@ -69,10 +100,6 @@ function story() {
         <p class="small muted">Targets are Coffeur’s plans and projections based on current strategies.</p>
       </div>
     </div>
-    <ol class="story__progress" aria-hidden="true">
-      <li>Welcome</li><li>Our journey</li><li>Healthy Mix</li><li>Grow with us</li>
-    </ol>
-    <p class="story__hint" aria-hidden="true">${icon('arrow-down')}Scroll</p>
   </div>
 </section>`;
 }
@@ -82,7 +109,7 @@ export function home() {
   return `<main id="main">
 ${story()}
 
-<section class="section glow-tl" aria-labelledby="about-title">
+<section class="section on-light" aria-labelledby="about-title">
   <div class="container split">
     <div class="split__copy">
       <h2 class="h2" id="about-title">A homegrown café brand, built to be consistent.</h2>
@@ -143,12 +170,12 @@ ${story()}
   </div>
 </section>
 
-<section class="section section--fmcg" aria-labelledby="fmcg-title">
+<section class="section section--fmcg on-light" aria-labelledby="fmcg-title">
   <div class="container split">
-    <div class="fmcg__visual">
-      <div class="fmcg__glow" aria-hidden="true"></div>
-      ${img('premix/box-sachet', { alt: 'Coffeur Healthy Mix retail box with a single sachet', sizes: '(max-width: 900px) 90vw, 46vw', cls: 'fmcg__pack' })}
-    </div>
+    <figure class="media fmcg__photo">${img('premix/hero-bright', {
+      alt: 'An open Coffeur Healthy Mix box with sachets, coconut and MCT oil in morning light',
+      sizes: '(max-width: 900px) 92vw, 46vw'
+    })}</figure>
     <div class="split__copy">
       <h2 class="h2" id="fmcg-title">Coffeur at home, at work and abroad</h2>
       <p class="lead">${esc(healthyMix.summary)}</p>
@@ -176,7 +203,7 @@ ${story()}
   </div>
 </section>
 
-<section class="section section--tight" aria-label="Careers, app and delivery">
+<section class="section section--tight on-light" aria-label="Careers, app and delivery">
   <div class="container trio">
     <div class="trio__item">
       ${icon('briefcase')}
@@ -199,7 +226,7 @@ ${story()}
   </div>
 </section>
 
-<section class="section section--tight">
+<section class="section section--tight on-light">
   <div class="container">
     ${ctaBand({
       title: 'Be part of Coffeur’s growth story.',
