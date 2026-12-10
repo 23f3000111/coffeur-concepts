@@ -1,14 +1,12 @@
 /** Geometry and object factories for the home story: roasted beans, the Healthy Mix box, map pins and dust. */
 import * as THREE from 'three';
-import { sachetTexture, boxFaceTexture, glowTexture } from './textures.js';
+import { glowTexture } from './textures.js';
 import { sampleMalaysia, toMapXY } from '../content/malaysia.js';
 import { outlets, pipeline } from '../content/outlets.js';
 
-export function makeMaterials(tier) {
-  const Physical = tier.physical ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial;
+export function makeMaterials() {
   return {
-    bean: new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.02 }),
-    print: (map) => new Physical({ map, roughness: 0.48, metalness: 0, ...(tier.physical ? { clearcoat: 0.25, clearcoatRoughness: 0.4 } : {}) })
+    bean: new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.02 })
   };
 }
 
@@ -34,7 +32,7 @@ export function beanGeometry(segments) {
 export function makeBeans(tier, material, rand = Math.random) {
   const total = tier.mapBeans;
   const free = tier.freeBeans;
-  const mesh = new THREE.InstancedMesh(beanGeometry(tier.physical ? 22 : 14), material, total);
+  const mesh = new THREE.InstancedMesh(beanGeometry(tier.beanSegments), material, total);
   mesh.frustumCulled = false;
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   const mapLocal = sampleMalaysia(total, 1, 11);
@@ -65,35 +63,6 @@ export function makeBeans(tier, material, rand = Math.random) {
 }
 
 /* ---------- Healthy Mix box and sachets ---------- */
-export function makeProducts(renderer, mats, boxFront) {
-  const group = new THREE.Group();
-  const front = mats.print(boxFront);
-  const side = mats.print(boxFaceTexture(renderer, 'side'));
-  const top = mats.print(boxFaceTexture(renderer, 'top'));
-  const back = mats.print(boxFaceTexture(renderer, 'back'));
-  const box = new THREE.Mesh(new THREE.BoxGeometry(1, 1.13, 0.5), [side, side, top, top, front, back]);
-  group.add(box);
-
-  const sachetGeo = new THREE.BoxGeometry(0.3, 0.95, 0.06, 1, 16, 1);
-  const p = sachetGeo.attributes.position;
-  for (let i = 0; i < p.count; i++) {
-    const y = p.getY(i) / 0.475;
-    const puff = 1 - Math.pow(Math.abs(y), 6);
-    p.setZ(i, p.getZ(i) * (0.15 + 0.85 * puff));
-  }
-  sachetGeo.computeVertexNormals();
-  const sFront = mats.print(sachetTexture(renderer));
-  const sPlain = new THREE.MeshStandardMaterial({ color: 0x113a30, roughness: 0.35, metalness: 0.2 });
-  const sachets = [0, 1, 2].map((i) => {
-    const m = new THREE.Mesh(sachetGeo, [sPlain, sPlain, sPlain, sPlain, sFront, sPlain]);
-    m.userData = { orbit: 1.05 + i * 0.08, speed: 0.32 + i * 0.05, phase: (i * Math.PI * 2) / 3, lift: [0.35, -0.25, 0.05][i] };
-    group.add(m);
-    return m;
-  });
-  return { group, box, sachets };
-}
-
-/* ---------- Map pins ---------- */
 export function makePins(renderer, mapHeight) {
   const group = new THREE.Group();
   const glow = glowTexture(renderer);

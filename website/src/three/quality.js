@@ -9,9 +9,9 @@
  * first visit, for a difference in gloss that is hard to see. Direct lights do the work instead.
  */
 export const TIERS = {
-  high: { maxDpr: 1.5, antialias: true, physical: true, freeBeans: 40, mapBeans: 340 },
-  medium: { maxDpr: 1.25, antialias: true, physical: true, freeBeans: 32, mapBeans: 260 },
-  low: { maxDpr: 1, antialias: false, physical: false, freeBeans: 22, mapBeans: 160 }
+  high: { maxDpr: 1.5, antialias: true, beanSegments: 22, freeBeans: 40, mapBeans: 340 },
+  medium: { maxDpr: 1.25, antialias: true, beanSegments: 22, freeBeans: 32, mapBeans: 260 },
+  low: { maxDpr: 1, antialias: false, beanSegments: 14, freeBeans: 22, mapBeans: 160 }
 };
 
 const round2 = (x) => Math.round(x * 100) / 100;
@@ -39,11 +39,11 @@ export function median(list) {
 
 /**
  * What the home story needs at scroll progress p (0..1, see scenePosition): the hero video plays while the welcome and
- * journey panels are up, the 3D scene draws from the hand-over to Healthy Mix on, and scrolling this far builds it if
- * the idle-time build has not yet.
+ * journey panels are up, a product photo takes the Healthy Mix panel, the 3D scene draws only once the beans start
+ * gathering for the map, and scrolling this far builds it if the idle-time build has not yet.
  */
 export function storyPhase(p) {
-  return { video: p < 0.52, render3D: p >= 0.4, load3D: p >= 0.08 };
+  return { video: p < 0.52, render3D: p >= 0.7, load3D: p >= 0.08 };
 }
 
 /**

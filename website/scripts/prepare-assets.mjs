@@ -5,7 +5,7 @@
  *   node scripts/prepare-assets.mjs --force    # rebuild everything
  *   node scripts/prepare-assets.mjs menu/ reels/   # only keys starting with these prefixes
  *
- * Writes public/img, public/video, public/brand, public/3d and src/content/asset-manifest.json.
+ * Writes public/img, public/video, public/brand and src/content/asset-manifest.json.
  * Needs: sharp (npm), ffmpeg + pdftocairo on PATH.
  */
 import fs from 'node:fs';
@@ -14,7 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import sharp from 'sharp';
-import { images, videos, textures, loops } from './assets.config.mjs';
+import { images, videos, loops } from './assets.config.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PROJECT = path.resolve(ROOT, '..');
@@ -277,48 +277,6 @@ async function buildLoop(spec) {
   log(`  loop ${spec.key} ${(fs.statSync(out).size / 1048576).toFixed(2)} MB, ${Number(probe.format.duration).toFixed(2)} s`);
 }
 
-/* ---------- 5. Textures (perspective unwarp of a flat face) ---------- */
-function squareToQuad([[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) {
-  const sx = x0 - x1 + x2 - x3;
-  const sy = y0 - y1 + y2 - y3;
-  const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2;
-  const det = dx1 * dy2 - dx2 * dy1;
-  const g = (sx * dy2 - dx2 * sy) / det;
-  const h = (dx1 * sy - sx * dy1) / det;
-  const a = x1 - x0 + g * x1, b = x3 - x0 + h * x3, c = x0;
-  const d = y1 - y0 + g * y1, e = y3 - y0 + h * y3, f = y0;
-  return (u, v) => {
-    const z = g * u + h * v + 1;
-    return [(a * u + b * v + c) / z, (d * u + e * v + f) / z];
-  };
-}
-
-async function buildTexture(spec) {
-  const out = path.join(PUBLIC, '3d', `${spec.key}.webp`);
-  if (fresh([out])) return;
-  const { data, info } = await sharp(src(spec.src)).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  const [W, H] = spec.out;
-  const map = squareToQuad(spec.quad);
-  const pixels = Buffer.alloc(W * H * 3);
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W; x++) {
-      const [sx, sy] = map((x + 0.5) / W, (y + 0.5) / H);
-      const ix = Math.max(0, Math.min(info.width - 2, Math.floor(sx)));
-      const iy = Math.max(0, Math.min(info.height - 2, Math.floor(sy)));
-      const fx = sx - ix, fy = sy - iy;
-      for (let c = 0; c < 3; c++) {
-        const p = (yy, xx) => data[(yy * info.width + xx) * 3 + c];
-        const top = p(iy, ix) * (1 - fx) + p(iy, ix + 1) * fx;
-        const bot = p(iy + 1, ix) * (1 - fx) + p(iy + 1, ix + 1) * fx;
-        pixels[(y * W + x) * 3 + c] = Math.round(top * (1 - fy) + bot * fy);
-      }
-    }
-  }
-  ensureDir(out);
-  await sharp(pixels, { raw: { width: W, height: H, channels: 3 } }).webp({ quality: 86 }).toFile(out);
-  log(`  texture ${spec.key}`);
-}
-
 /* ---------- 6. Social sharing image (1200 x 630) ---------- */
 async function buildOgImage() {
   const out = path.join(PUBLIC, 'og-image.jpg');
@@ -346,7 +304,6 @@ const tile = buildLogo();
 await buildFavicons(tile);
 await buildOgImage();
 for (const spec of images) if (wanted(spec.key)) await buildImage(spec);
-for (const spec of textures) if (wanted('3d/' + spec.key)) await buildTexture(spec);
 for (const spec of videos) if (wanted(spec.key)) await buildVideo(spec);
 for (const spec of loops) if (wanted(spec.key)) await buildLoop(spec);
 

@@ -22,7 +22,6 @@ test('a desktop with 8 cores gets the high tier', () => {
 test('the low tier keeps the phone budget from the plan: at most 40 floating beans and DPR 1.5', () => {
   assert.ok(TIERS.low.freeBeans <= 40);
   assert.ok(TIERS.low.maxDpr <= 1.5);
-  assert.equal(TIERS.low.physical, false);
   for (const t of Object.values(TIERS)) assert.ok(t.mapBeans >= 120, 'enough beans to read as a map');
 });
 
@@ -76,12 +75,13 @@ test('median ignores a single long stall in the frame window', () => {
   assert.equal(median([10, 20]), 15);
 });
 
-test('storyPhase keeps the hero light: video only in the opening scenes, 3D only from Healthy Mix on', () => {
+test('storyPhase: video for the opening scenes, the Healthy Mix photo next, 3D only for the bean map', () => {
   assert.deepEqual(storyPhase(0), { video: true, render3D: false, load3D: false });
   assert.deepEqual(storyPhase(0.2), { video: true, render3D: false, load3D: true });
   assert.deepEqual(storyPhase(1 / 3), { video: true, render3D: false, load3D: true }); // our journey: still the video
-  assert.deepEqual(storyPhase(0.46), { video: true, render3D: true, load3D: true }); // hand-over to Healthy Mix
-  assert.deepEqual(storyPhase(0.6), { video: false, render3D: true, load3D: true });
+  assert.deepEqual(storyPhase(0.46), { video: true, render3D: false, load3D: true }); // hand-over to the Healthy Mix photo
+  assert.deepEqual(storyPhase(2 / 3), { video: false, render3D: false, load3D: true }); // Healthy Mix: photo only
+  assert.deepEqual(storyPhase(0.72), { video: false, render3D: true, load3D: true }); // beans gather for the map
   assert.deepEqual(storyPhase(1), { video: false, render3D: true, load3D: true });
 });
 

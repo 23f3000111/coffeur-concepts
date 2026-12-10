@@ -137,18 +137,3 @@ images.push(
   { key: 'soon/keychain', src: `${STOCK}/pexels-photos/pexels-15947229.jpg`, widths: [480, 800], aspect: '1:1', position: 'centre', quality: 78 },
   { key: 'soon/beans', src: `${STOCK}/pexels-photos/pexels-33417741.jpg`, widths: [480, 800], aspect: '1:1', position: 'centre', quality: 78 }
 );
-
-/* Pack textures for the 3D Healthy Mix box (front face is unwarped from a straight-on shot). */
-export const textures = [
-  {
-    key: 'box-front',
-    src: `${PREMIX}/Shopee Pict/01.jpg`,
-    quad: [
-      [824, 809],
-      [3031, 809],
-      [3004, 3312],
-      [903, 3304]
-    ],
-    out: [1024, 1160]
-  }
-];

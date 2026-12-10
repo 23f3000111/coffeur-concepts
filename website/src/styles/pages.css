@@ -39,6 +39,14 @@
   transform: scale(var(--zoom, 1));
   will-change: transform;
 }
+/* The Healthy Mix photo fades in after the video (home.js) */
+.story__media--product {
+  opacity: 0;
+  visibility: hidden;
+}
+.story__media--product img {
+  object-position: 42% 58%;
+}
 .story__film {
   opacity: 0;
   transition: opacity 1.2s var(--ease-out);

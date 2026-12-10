@@ -108,10 +108,11 @@ Coffeur's approval or real content. The full list is in `CONTENT-TODO.md`.
 ## How the 3D story works
 
 The home story is four panels (welcome, our journey, Healthy Mix, growth) that scroll like a normal page over a
-sticky stage: the hero video sits behind the first two, and `src/three/story.js` draws one three.js scene behind the
-last two (the Healthy Mix box and sachets among floating roasted beans, then beans that regroup into a map of
-Malaysia). Nothing is pinned, so the page always moves with the wheel or finger. The 3D code loads only on the home
-page, once the page has settled. Phones get a lighter version (`src/three/quality.js`), and visitors who prefer
+sticky stage: the hero video sits behind the first two, a photo of the Healthy Mix box (one of Coffeur's AI product
+scenes) behind the third, and `src/three/story.js` draws roasted beans that drift in and regroup into a map of
+Malaysia behind the last. (A 3D box and sachets were dropped in Dec 2026: the client found them unconvincing.) Nothing
+is pinned, so the page always moves with the wheel or finger. The 3D code loads only on the home page, once the page
+has settled. Phones get a lighter version (`src/three/quality.js`), and visitors who prefer
 reduced motion, or whose device has no WebGL, see the same panels without the 3D layer.
 
 Performance rules (the first versions made some laptops lag; measured with Chrome's performance tools):
@@ -119,8 +120,8 @@ Performance rules (the first versions made some laptops lag; measured with Chrom
 - Scrolling is the browser's own. A JavaScript smooth-scroll library used to intercept the wheel, so every busy
   moment on a slow laptop stalled the page; there must be no non-passive wheel or touch listeners.
 - One video at a time, with no CSS filter, blend mode or mask over it.
-- No WebGL work while the hero shows: the scene is built when the page is idle and draws from the Healthy Mix scene
-  on, only while it is on screen. No environment map (its shader compile froze the page for ~0.8 s).
+- No WebGL work while the hero shows: the scene is built when the page is idle and draws only from the hand-over to
+  the map, while it is on screen. No environment map (its shader compile froze the page for ~0.8 s).
 - The canvas renders at no more than 1.5x pixel density (1x on low-end devices) and lowers its resolution
   automatically if the median frame takes longer than 22 ms.
 - No `backdrop-filter` on elements that sit over moving content (the scrolled header uses a solid tint).

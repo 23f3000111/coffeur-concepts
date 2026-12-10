@@ -1,7 +1,7 @@
 /**
  * Home page: everything from main.js, plus the scroll story. The story's panels scroll like a normal page over a sticky
- * stage (no pinning, no scroll-jacking): the hero video sits behind the first two panels, then the 3D scene (three.js)
- * shows the Healthy Mix box and the bean map behind the last two. The 3D scene is built once the page has settled, and
+ * stage (no pinning, no scroll-jacking): the hero video sits behind the first two panels, a photo of the Healthy Mix
+ * box behind the third, and the 3D scene (three.js) gathers roasted beans into a map of Malaysia behind the last. The 3D scene is built once the page has settled, and
  * only on devices that can run it without reduced motion; without it the panels simply scroll over the green stage.
  *
  * Performance budget (the site used to stall integrated graphics): native scrolling, one video at a time, no CSS
@@ -54,6 +54,8 @@ function whenSettled(cb) {
 
 function initStory(section) {
   const media = section.querySelector('[data-story-media]');
+  const product = section.querySelector('[data-story-product]');
+  const stacked = matchMedia('(max-width: 759px), (max-aspect-ratio: 4/5)'); // picture on top, text below (pages.css)
   const setFilm = initFilm(section.querySelector('[data-story-film]'));
   const panels = [...section.querySelectorAll('[data-scene]')];
   const dots = [...section.querySelectorAll('.story__progress li')];
@@ -147,6 +149,15 @@ function initStory(section) {
       media.style.opacity = String(1 - out);
       media.style.visibility = out >= 1 ? 'hidden' : '';
       media.style.setProperty('--zoom', (1 + 0.06 * smoothstep(0, 0.5, p)).toFixed(4));
+    }
+    if (product) {
+      // The Healthy Mix photo takes over from the video, then gives way to the beans that gather into the map. On phones
+      // the text scrolls across the picture, so it shows only while the Healthy Mix panel sits near its resting place.
+      const [a, b, c, d] = stacked.matches ? [0.54, 0.63, 0.71, 0.78] : [0.42, 0.54, 0.74, 0.84];
+      const shown = smoothstep(a, b, p) * (1 - smoothstep(c, d, p));
+      product.style.opacity = shown.toFixed(3);
+      product.style.visibility = shown <= 0.001 ? 'hidden' : 'visible'; // hidden by default in CSS (no JavaScript)
+      product.style.setProperty('--zoom', (1 + 0.05 * smoothstep(0.42, 0.84, p)).toFixed(4));
     }
     setScene(Math.round(p * (panels.length - 1)));
   }

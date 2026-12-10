@@ -29,6 +29,17 @@ function heroMedia() {
     </div>`;
 }
 
+/*
+ * The Healthy Mix panel shows a photo of the product (one of Coffeur's AI product scenes), in the same right-hand box as
+ * the hero video. It replaced a 3D box and sachets that the client found unconvincing (Dec 2026).
+ */
+function productMedia() {
+  const a = asset('premix/scene-warm');
+  return `<div class="story__media story__media--product" data-story-product>
+      <img src="${a.src}" srcset="${a.srcset}" sizes="(max-width: 759px) 100vw, 60vw" width="${a.w}" height="${a.h}" alt="" loading="lazy" fetchpriority="low" decoding="async">
+    </div>`;
+}
+
 /* The client asked for the social icons right under the hero. */
 function followBar() {
   return `<div class="hero-follow">
@@ -48,6 +59,7 @@ function story() {
   return `<section class="story" data-story aria-label="Introducing Coffeur">
   <div class="story__stage" aria-hidden="true">
     ${heroMedia()}
+    ${productMedia()}
     <canvas class="story__canvas" data-story-canvas></canvas>
     <ol class="story__progress"><li>Welcome</li><li>Our journey</li><li>Healthy Mix</li><li>Grow with us</li></ol>
   </div>
