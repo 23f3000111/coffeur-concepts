@@ -10,6 +10,7 @@
  */
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { boot, reducedMotion, countUp } from './js/site.js';
+import { fillTip } from './js/place-tip.js';
 import { webglAvailable, pickTier, detectDevice, smoothstep, storyPhase, scenePosition } from './three/quality.js';
 
 boot();
@@ -170,4 +171,65 @@ function initStory(section) {
   section.addEventListener('pointermove', (e) => {
     story?.setPointer((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
   });
+  initPinTips(section, () => (story && phase.render3D ? story : null));
+}
+
+/*
+ * Pop-ups for the 3D map (the client's request, Dec 2026): pointing at, or tapping, one of the glowing outlets or gold
+ * rings shows the place, with a link to its map and directions. The pop-up lives outside the stage, so it can be
+ * clicked above the scrolling panels.
+ */
+function initPinTips(section, getStory) {
+  const tip = document.createElement('div');
+  tip.className = 'map-tip map-tip--fixed';
+  tip.hidden = true;
+  section.append(tip);
+  let timer = 0;
+  let shown = null;
+  const nearest = (x, y) => {
+    const story = getStory();
+    if (!story) return null;
+    let best = null;
+    for (const pin of story.pinsOnScreen()) {
+      const d = Math.hypot(pin.x - x, pin.y - y);
+      if (d < 28 && (!best || d < best.d)) best = { ...pin, d };
+    }
+    return best;
+  };
+  const show = (pin) => {
+    clearTimeout(timer);
+    if (shown !== pin.place.id) fillTip(tip, pin.place);
+    shown = pin.place.id;
+    tip.hidden = false;
+    const half = tip.offsetWidth / 2 + 8;
+    tip.style.left = `${Math.min(Math.max(pin.x, half), innerWidth - half)}px`;
+    tip.style.top = `${pin.y - 10}px`;
+    section.style.cursor = 'pointer';
+  };
+  const hideSoon = () => {
+    clearTimeout(timer);
+    section.style.cursor = '';
+    timer = setTimeout(() => {
+      tip.hidden = true;
+      shown = null;
+    }, 260);
+  };
+  let frame = 0;
+  section.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch' || tip.contains(e.target)) return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const pin = nearest(e.clientX, e.clientY);
+      if (pin) show(pin);
+      else if (shown) hideSoon();
+    });
+  });
+  section.addEventListener('click', (e) => {
+    if (tip.contains(e.target)) return;
+    const pin = nearest(e.clientX, e.clientY);
+    if (pin) show(pin);
+  });
+  tip.addEventListener('pointerenter', () => clearTimeout(timer));
+  tip.addEventListener('pointerleave', hideSoon);
+  addEventListener('scroll', () => !tip.hidden && hideSoon(), { passive: true });
 }

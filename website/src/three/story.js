@@ -90,6 +90,7 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
   const e = new THREE.Euler();
   const v = new THREE.Vector3();
   const vMap = new THREE.Vector3();
+  const vPin = new THREE.Vector3();
   const scl = new THREE.Vector3();
 
   function update(dt) {
@@ -116,6 +117,7 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
     const pinShow = smoothstep(0.92, 1, p);
     pins.pins.forEach((pin, i) => {
       const k = smoothstep(i * 0.04, i * 0.04 + 0.6, pinShow);
+      pin.k = k;
       if (pin.open) {
         pin.core.scale.setScalar(Math.max(0.0001, k));
         pin.halo.scale.setScalar(0.42 * k * (0.9 + 0.1 * Math.sin(elapsed * 3 + i)));
@@ -178,6 +180,16 @@ export function createStory(canvas, { tier: tierName = 'medium', onReady } = {})
   const api = {
     setProgress(p) {
       target = clamp(p);
+    },
+    /** Screen positions (CSS px) of the map pins that are showing, for the hover pop-ups in home.js. */
+    pinsOnScreen() {
+      const rect = canvas.getBoundingClientRect();
+      return pins.pins
+        .filter((pin) => (pin.k || 0) > 0.5)
+        .map((pin) => {
+          pin.core.getWorldPosition(vPin).project(camera);
+          return { place: pin.place, x: rect.left + ((vPin.x + 1) / 2) * rect.width, y: rect.top + ((1 - vPin.y) / 2) * rect.height };
+        });
     },
     setPointer(x, y) {
       pointer.tx = clamp(x, -1, 1);

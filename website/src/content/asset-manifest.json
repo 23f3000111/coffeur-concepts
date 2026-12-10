@@ -502,6 +502,14 @@
   "color": "#b8c8c8",
   "alpha": false
  },
+ "outlets/aeon-front": {
+  "w": 1600,
+  "h": 1067,
+  "src": "/img/outlets/aeon-front-1024.webp",
+  "srcset": "/img/outlets/aeon-front-640.webp 640w, /img/outlets/aeon-front-1024.webp 1024w, /img/outlets/aeon-front-1600.webp 1600w",
+  "color": "#a89878",
+  "alpha": false
+ },
  "outlets/aeon-kiosk": {
   "w": 1600,
   "h": 1067,

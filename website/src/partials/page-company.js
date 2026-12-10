@@ -6,6 +6,7 @@ import { healthyMix, comingSoon, tradeRoutes, businessContact } from '../content
 import { testimonials } from '../content/media.js';
 import { site } from '../content/site.js';
 import { PENINSULA, project, MAP_ASPECT } from '../content/malaysia.js';
+import { mapPlaces, KIND_LABEL } from '../content/places.js';
 import { esc, icon, img, btn, ph } from './helpers.js';
 import {
   pageHero,
@@ -35,23 +36,48 @@ export function footprintMap() {
   const W = 440;
   const H = Math.round(W * MAP_ASPECT);
   const d = 'M' + PENINSULA.map((p) => project(p, W).map((v) => v.toFixed(1)).join(' ')).join('L') + 'Z';
-  const at = (o) => project([o.lat, o.lng], W).map((v) => v.toFixed(1)).join(' ');
-  const open = outlets.filter((o) => o.status === 'operating');
-  const sites = [...pipeline.sites, ...outlets.filter((o) => o.status === 'coming-soon')];
+  const places = mapPlaces();
+  // Beans for places a few kilometres apart (Shah Alam and Mutiara Damansara, the Klang Valley pipeline) would sit on
+  // top of each other, so nudge overlapping beans apart until each can be pointed at on its own.
+  const pos = new Map(places.map((p) => [p.id, project([p.lat, p.lng], W)]));
+  const gap = (a, b) => (a.kind === 'open' || b.kind === 'open' ? 26 : 21);
+  for (let pass = 0; pass < 40; pass++) {
+    for (let i = 0; i < places.length; i++) {
+      for (let j = i + 1; j < places.length; j++) {
+        const a = pos.get(places[i].id);
+        const b = pos.get(places[j].id);
+        const dx = b[0] - a[0] || 0.01;
+        const dy = b[1] - a[1];
+        const d = Math.hypot(dx, dy);
+        const min = gap(places[i], places[j]);
+        if (d >= min) continue;
+        const push = (min - d) / 2;
+        a[0] -= (dx / d) * push;
+        a[1] -= (dy / d) * push;
+        b[0] += (dx / d) * push;
+        b[1] += (dy / d) * push;
+      }
+    }
+  }
+  const at = (p) => pos.get(p.id).map((v) => v.toFixed(1)).join(' ');
+  const open = places.filter((p) => p.kind === 'open');
+  const sites = places.filter((p) => p.kind !== 'open');
   let n = 0;
-  const bean = (o, cls, size) => {
+  // Each bean is focusable and carries what its pop-up shows (site.js); open outlets also link to their map dialog.
+  const bean = (p, cls, size) => {
     const i = n++;
     const turn = ((i * 47) % 70) - 35; // each bean lies at its own angle
-    return `<g transform="translate(${at(o)})"><g class="map-bean ${cls}" style="--i:${i}">${
+    const label = `${p.name}, ${p.where}. ${KIND_LABEL[p.kind]}`;
+    return `<g transform="translate(${at(p)})"><g class="map-bean ${cls}" style="--i:${i}" tabindex="0" role="button" aria-label="${esc(label)}" data-place-name="${esc(
+      p.name
+    )}" data-place-where="${esc(p.where)}" data-place-kind="${p.kind}"${p.outlet ? ` data-place-outlet="${p.outlet}"` : ''}>${
       cls === 'is-open' ? '<circle class="map-ring" r="15"></circle>' : ''
-    }<ellipse class="map-bean__shadow" cx="${(3 * size).toFixed(1)}" cy="${(9 * size).toFixed(1)}" rx="${(10 * size).toFixed(1)}" ry="${(3.6 * size).toFixed(1)}"></ellipse><g transform="rotate(${turn}) scale(${size})"><path class="map-bean__body" d="${BEAN}"></path><path class="map-bean__crease" d="${CREASE}"></path></g><title>${esc(
-      `${o.name}${o.state ? `, ${o.state}` : ''}`
-    )}</title></g></g>`;
+    }<circle class="map-bean__hit" r="${(14 * size).toFixed(1)}"></circle><ellipse class="map-bean__shadow" cx="${(3 * size).toFixed(1)}" cy="${(9 * size).toFixed(1)}" rx="${(10 * size).toFixed(1)}" ry="${(3.6 * size).toFixed(1)}"></ellipse><g transform="rotate(${turn}) scale(${size})"><path class="map-bean__body" d="${BEAN}"></path><path class="map-bean__crease" d="${CREASE}"></path></g></g></g>`;
   };
   const depth = Array.from({ length: 7 }, (_, k) => `<use href="#map-land" class="map-depth" y="${(7 - k) * 1.5}"></use>`).join('');
   return `<figure class="footprint" data-map>
-  <svg class="footprint__map" viewBox="-24 -24 ${W + 48} ${H + 64}" role="img" aria-labelledby="map-title">
-    <title id="map-title">Map of Peninsular Malaysia showing ${open.length} operating Coffeur outlets and ${sites.length} upcoming locations</title>
+  <svg class="footprint__map" viewBox="-24 -24 ${W + 48} ${H + 64}" role="group" aria-labelledby="map-title">
+    <title id="map-title">Map of Peninsular Malaysia showing ${open.length} operating Coffeur outlets and ${sites.length} upcoming locations. Select a bean for details.</title>
     <defs>
       <path id="map-land" d="${d}"></path>
       <linearGradient id="map-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8a66"></stop><stop offset="0.55" stop-color="#1c6650"></stop><stop offset="1" stop-color="#134c3c"></stop></linearGradient>
@@ -65,6 +91,7 @@ export function footprintMap() {
     ${sites.map((o) => bean(o, 'is-planned', 0.95)).join('')}
     ${open.map((o) => bean(o, 'is-open', 1.45)).join('')}
   </svg>
+  <div class="map-tip" data-map-tip hidden></div>
   <figcaption class="footprint__legend">
     <span><svg class="legend-bean" viewBox="-12 -14 24 28" aria-hidden="true"><path class="map-bean__body" d="${BEAN}"></path><path class="map-bean__crease" d="${CREASE}"></path></svg>Operating outlet</span>
     <span><svg class="legend-bean is-planned" viewBox="-12 -14 24 28" aria-hidden="true"><path class="map-bean__body" d="${BEAN}"></path><path class="map-bean__crease" d="${CREASE}"></path></svg>Coming soon and pipeline</span>

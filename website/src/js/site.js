@@ -8,6 +8,7 @@
  */
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { fillTip } from './place-tip.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -162,9 +163,73 @@ function initDialogs() {
   }
 }
 
+/*
+ * Bean map pop-ups: hovering, focusing or tapping a bean shows the place (the client's request, Dec 2026). The pop-up
+ * stays open while the pointer moves onto it, so its "Map & directions" button can be clicked; Enter on a focused
+ * bean opens the directions straight away.
+ */
+function initMapTips(fig) {
+  const tip = fig.querySelector('[data-map-tip]');
+  if (!tip) return;
+  let timer = 0;
+  const placeOf = (el) => ({ name: el.dataset.placeName, where: el.dataset.placeWhere, kind: el.dataset.placeKind, outlet: el.dataset.placeOutlet || null });
+  const show = (bean) => {
+    clearTimeout(timer);
+    fillTip(tip, placeOf(bean));
+    tip.hidden = false;
+    const b = bean.getBoundingClientRect();
+    const f = fig.getBoundingClientRect();
+    const half = tip.offsetWidth / 2 + 8;
+    tip.style.left = `${Math.min(Math.max(b.left + b.width / 2 - f.left, half), f.width - half)}px`;
+    tip.style.top = `${b.top - f.top}px`;
+  };
+  const hideSoon = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => (tip.hidden = true), 220);
+  };
+  fig.addEventListener('pointerover', (e) => {
+    const bean = e.target.closest('.map-bean');
+    if (bean) show(bean);
+  });
+  fig.addEventListener('pointerout', (e) => {
+    if (e.target.closest('.map-bean') && !e.relatedTarget?.closest?.('[data-map-tip]')) hideSoon();
+  });
+  tip.addEventListener('pointerenter', () => clearTimeout(timer));
+  tip.addEventListener('pointerleave', hideSoon);
+  fig.addEventListener('focusin', (e) => {
+    const bean = e.target.closest('.map-bean');
+    if (bean) show(bean);
+  });
+  fig.addEventListener('focusout', (e) => {
+    if (!fig.contains(e.relatedTarget)) hideSoon();
+  });
+  fig.addEventListener('click', (e) => {
+    const bean = e.target.closest('.map-bean');
+    if (bean) show(bean);
+  });
+  fig.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') tip.hidden = true;
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.map-bean')) {
+      e.preventDefault();
+      tip.querySelector('[data-outlet]')?.click();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (!fig.contains(e.target)) tip.hidden = true;
+  });
+}
+
+/* ---------- Moving photo walls (menu hero) pause while off screen ---------- */
+function initMarquees() {
+  for (const el of document.querySelectorAll('[data-marquee]')) {
+    new IntersectionObserver(([e]) => el.classList.toggle('is-paused', !e.isIntersecting)).observe(el);
+  }
+}
+
 /* ---------- Footprint map: beans drop in when seen, rings pulse only on screen, tilt follows the pointer ---------- */
 function initMaps() {
   for (const fig of document.querySelectorAll('[data-map]')) {
+    initMapTips(fig);
     new IntersectionObserver(
       ([e]) => {
         fig.classList.toggle('is-live', e.isIntersecting);
@@ -208,6 +273,7 @@ export function boot() {
   initCounters();
   initDialogs();
   initMaps();
+  initMarquees();
   initReview();
   if (document.querySelector('[data-chat]')) import('./chat.js').then((m) => m.initChat());
   if (document.querySelector('[data-form]')) import('./forms.js').then((m) => m.initForms());

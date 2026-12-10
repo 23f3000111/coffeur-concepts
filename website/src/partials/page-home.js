@@ -103,7 +103,7 @@ function story() {
   <div class="story__panel" data-scene="3">
     <div class="container">
       <div class="story__copy">
-        <h2 class="h1">4 outlets today. 10 in 2026. 50 in 2027.</h2>
+        <h2 class="h1 lines"><span>4 outlets today.</span> <span>10 in 2026.</span> <span>50 in 2027.</span></h2>
         <p class="lead">Coffeur is expanding across Malaysia with licensing partners, investors and distributors. There is room for you in the next chapter.</p>
         <div class="btn-row">
           ${btn('Enquire now', '/business-opportunities/#enquire')}

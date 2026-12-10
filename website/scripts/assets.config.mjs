@@ -35,6 +35,7 @@ export const images = [
   photo('outlets/aeon-kiosk', `${AEON}/DSC06393.jpg`),
   photo('outlets/aeon-sign', `${AEON}/DSC06414.jpg`),
   photo('outlets/aeon-motion', `${AEON}/DSC06403.jpg`),
+  photo('outlets/aeon-front', `${AEON}/DSC06392.jpg`), // Outlets hero: the kiosk sign, sharp and without passers-by
   photo('outlets/aeon-arch', `${AEON}/DSC06510.jpg`),
   photo('outlets/mutiara-damansara', `${UI}/724313243_1029124063206763_6019655692962644595_n.jpg`, { aspect: '3:4' }),
   // Frame from Coffeur's Lunas video; cropped above the TikTok watermark in the lower right.

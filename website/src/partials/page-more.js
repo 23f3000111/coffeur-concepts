@@ -26,10 +26,9 @@ ${pageHero({
   crumb: 'Menu',
   title: 'Café menu',
   lead: 'Signature coffee, refreshing non-coffee drinks, frappes, croffles and cone ice cream, made the same way at every Coffeur.',
-  media: `<div class="menu-hero-stack">${['coffeur-latte', 'lotus-biscoff-frappe', 'croffle-hazelnut']
-    .map((id) => menuItems.find((m) => m.id === id))
-    .map((m, i) => `<figure class="media menu-hero-stack__${i}">${img(m.img, { alt: m.name, sizes: '(max-width: 900px) 50vw, 26vw', priority: i === 0 })}</figure>`)
-    .join('')}</div>`
+  actions: btn('See the menu', '#menu-heading'),
+  sideHtml: menuWall(),
+  cls: 'menu-hero'
 })}
 <section class="section on-light" aria-labelledby="menu-heading">
   <div class="container">
@@ -71,6 +70,28 @@ ${pageHero({
 </main>`;
 }
 
+/*
+ * Menu hero: three columns of menu photos drifting slowly up and down behind a soft fade, so the hero shows the range
+ * instead of three small pictures (the client's request, Dec 2026). Each column repeats its photos once so the loop
+ * is seamless; reduced motion keeps it still and it pauses off screen (site.js).
+ */
+const WALL = [
+  ['coffeur-latte', 'matcha-strawberry', 'croffle-biscoff', 'caramel-macchiato', 'mojito-ocean-blue', 'avocado-frappe'],
+  ['lotus-biscoff-frappe', 'spanish-latte', 'iced-mocha-strawberry', 'croffle-hazelnut', 'passion-fruit-sparkling', 'pistachio-chocolate-latte'],
+  ['strawberry-cheesecake-frappe', 'buttercream-latte', 'roselle-tea', 'croffle-pistachio', 'matcha-brown-sugar', 'mocha-chip-frappe']
+];
+function menuWall() {
+  const tile = (id, i) => {
+    const m = menuItems.find((x) => x.id === id);
+    const a = asset(m.img);
+    return `<li><img src="${a.src}" srcset="${a.srcset}" sizes="(max-width: 759px) 34vw, 18vw" width="${a.w}" height="${a.h}" alt="" decoding="async"${
+      i < 3 ? ' fetchpriority="high"' : ' loading="lazy"'
+    }></li>`;
+  };
+  const cols = WALL.map((ids) => `<div class="menu-wall__col"><ul class="menu-wall__track" role="list">${ids.map(tile).join('')}${ids.map((id) => tile(id, 9)).join('')}</ul></div>`);
+  return `<div class="page-hero__side menu-wall" data-marquee aria-hidden="true"><div class="menu-wall__inner">${cols.join('')}</div></div>`;
+}
+
 /* ---------- Outlets ---------- */
 export function outletsPage() {
   return `<main id="main">
@@ -78,8 +99,9 @@ ${pageHero({
   crumb: 'Outlets',
   title: 'Our outlets',
   lead: 'Find Coffeur in Pahang, Perak and Selangor, with Kuala Lumpur coming soon. Every outlet serves the same recipes, made to the same standard.',
-  photo: 'outlets/aeon-motion',
-  photoAlt: 'Shoppers passing the Coffeur kiosk at AEON Mall Shah Alam'
+  side: 'outlets/aeon-front',
+  sideAlt: 'The Coffeur kiosk at AEON Mall Shah Alam, its sign lit, beside a green and gold balloon column',
+  sidePos: '56% 60%'
 })}
 <section class="section on-light" aria-labelledby="list-title">
   <div class="container">
@@ -174,7 +196,7 @@ ${pageHero({
   actions: btn('See open roles', '#roles') + btn('Apply now', '#apply', { variant: 'ghost' }),
   side: 'people/barista-drinks',
   sideAlt: 'A smiling Coffeur barista in a green apron presenting three iced drinks at the counter',
-  sidePos: '50% 14%',
+  sidePos: '50% 3%',
   sidePortrait: true
 })}
 <section class="section section--tight on-light" aria-labelledby="why-work-title">
@@ -217,7 +239,7 @@ ${pageHero({
   actions: btn('Send us a message', '#message') + btn('Call us', `tel:${site.phone}`, { variant: 'ghost', iconName: 'phone' }),
   side: 'people/barista-handoff',
   sideAlt: 'A Coffeur barista in a green apron and cap handing over a coffee at the counter',
-  sidePos: '55% 22%',
+  sidePos: '55% 2%',
   sidePortrait: true
 })}
 <section class="section on-light" aria-label="Contact details and form">

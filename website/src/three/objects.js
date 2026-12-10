@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { glowTexture } from './textures.js';
 import { sampleMalaysia, toMapXY } from '../content/malaysia.js';
-import { outlets, pipeline } from '../content/outlets.js';
+import { mapPlaces } from '../content/places.js';
 
 export function makeMaterials() {
   return {
@@ -63,13 +63,15 @@ export function makeBeans(tier, material, rand = Math.random) {
 }
 
 /* ---------- Healthy Mix box and sachets ---------- */
+/** Pins for every map place (content/places.js): glowing for open outlets, a gold ring for the rest. */
 export function makePins(renderer, mapHeight) {
   const group = new THREE.Group();
   const glow = glowTexture(renderer);
   const ring = glowTexture(renderer, { ring: true });
   const pins = [];
-  for (const o of outlets.filter((x) => x.status === 'operating')) {
-    const [x, y] = toMapXY([o.lat, o.lng], mapHeight);
+  const places = mapPlaces();
+  for (const place of places.filter((p) => p.kind === 'open')) {
+    const [x, y] = toMapXY([place.lat, place.lng], mapHeight);
     const core = new THREE.Mesh(new THREE.SphereGeometry(0.042, 16, 12), new THREE.MeshBasicMaterial({ color: 0xf6d595 }));
     core.position.set(x, y, 0.3);
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: 0xf0c983, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
@@ -78,15 +80,15 @@ export function makePins(renderer, mapHeight) {
     const pulse = new THREE.Sprite(new THREE.SpriteMaterial({ map: ring, color: 0xf0c983, transparent: true, depthWrite: false, depthTest: false }));
     pulse.position.copy(core.position);
     group.add(core, halo, pulse);
-    pins.push({ core, halo, pulse, open: true });
+    pins.push({ core, halo, pulse, open: true, place });
   }
-  for (const s of pipeline.sites) {
-    const [x, y] = toMapXY([s.lat, s.lng], mapHeight);
+  for (const place of places.filter((p) => p.kind !== 'open')) {
+    const [x, y] = toMapXY([place.lat, place.lng], mapHeight);
     const mark = new THREE.Sprite(new THREE.SpriteMaterial({ map: ring, color: 0xd9a85b, transparent: true, opacity: 0.85, depthWrite: false, depthTest: false }));
     mark.position.set(x, y, 0.28);
     mark.scale.setScalar(0.11);
     group.add(mark);
-    pins.push({ core: mark, open: false });
+    pins.push({ core: mark, open: false, place });
   }
   return { group, pins };
 }

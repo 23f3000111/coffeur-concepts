@@ -108,6 +108,9 @@ html.story-live .story__canvas {
   color: rgb(243 236 223 / 0.74);
 }
 /* Story headings stay within three lines (the client asked for no more than three) */
+.story__panel .lines span {
+  display: block;
+}
 .story__panel .h1 {
   font-size: clamp(2.1rem, 1.1rem + 2.7vw, 4rem);
   line-height: 1.08;
@@ -716,6 +719,83 @@ html.story-live .story__canvas {
     transform: scale(2.8);
   }
 }
+/* Beans are buttons: a bigger invisible hit area, a lift on hover/focus, and the pop-up */
+.map-bean {
+  cursor: pointer;
+  outline: none;
+}
+.map-bean__hit {
+  fill: transparent;
+}
+.map-bean:hover .map-bean__body,
+.map-bean:focus-visible .map-bean__body {
+  stroke: var(--gold-hi);
+  stroke-width: 2;
+}
+.footprint {
+  position: relative;
+}
+.map-tip {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  min-width: 200px;
+  max-width: 260px;
+  padding: 12px 14px 14px;
+  border-radius: 14px;
+  border: 1px solid rgb(240 201 131 / 0.35);
+  background: var(--night-2);
+  color: var(--milk);
+  box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.6);
+  transform: translate(-50%, calc(-100% - 14px));
+  pointer-events: auto;
+}
+.map-tip[hidden] {
+  display: none;
+}
+.map-tip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  background: var(--night-2);
+  border-right: 1px solid rgb(240 201 131 / 0.35);
+  border-bottom: 1px solid rgb(240 201 131 / 0.35);
+  transform: rotate(45deg);
+}
+.map-tip .status {
+  margin-bottom: 4px;
+}
+.map-tip__name {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.map-tip__where {
+  font-size: 0.8125rem;
+  color: rgb(243 236 223 / 0.72);
+}
+.map-tip__go {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold-hi);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+/* Fixed version for the 3D map on Home (positioned in screen coordinates by home.js) */
+.map-tip--fixed {
+  position: fixed;
+  z-index: 60;
+}
 .footprint__legend {
   display: flex;
   flex-wrap: wrap;
@@ -1011,35 +1091,73 @@ html.story-live .story__canvas {
 /* =========================================================
    Menu
    ========================================================= */
-.menu-hero-stack {
-  position: absolute;
-  inset: 0;
+/* Menu hero: three columns of menu photos drifting in opposite directions, tilted, faded into the green on the left */
+.menu-wall {
+  z-index: 0; /* its own stacking context, so the fade below stays under the heading */
+  overflow: hidden;
 }
-/* Two classes deep: .page-hero__media .media sets inset: 0, which would pin every photo top-left. */
-.menu-hero-stack .media {
+.menu-wall__inner {
   position: absolute;
-  inset: auto;
+  inset: -12% -6% -12% 4%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  transform: rotate(-7deg);
+}
+.menu-wall__col {
+  overflow: hidden;
+}
+.menu-wall__track {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  /* padding-bottom equals the gap, so moving by half the track lands exactly on the repeated photos */
+  padding: 0 0 16px;
+  list-style: none;
+  will-change: transform;
+  animation: wall-up 70s linear infinite;
+}
+.menu-wall__col:nth-child(2) .menu-wall__track {
+  animation-name: wall-down;
+  animation-duration: 82s;
+}
+.menu-wall__col:nth-child(3) .menu-wall__track {
+  animation-duration: 76s;
+}
+.menu-wall.is-paused .menu-wall__track {
+  animation-play-state: paused;
+}
+/* Two classes deep: .page-hero__side img would otherwise stretch every photo to the full box */
+.menu-wall .menu-wall__track img {
+  display: block;
+  width: 100%;
+  height: auto;
   aspect-ratio: 1;
-  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.6);
+  object-fit: cover;
+  border-radius: 18px;
+  background: var(--milk-2);
 }
-.menu-hero-stack .menu-hero-stack__0 {
-  left: 0;
-  top: 8%;
-  width: 56%;
-  z-index: 2;
+@keyframes wall-up {
+  to {
+    transform: translateY(-50%);
+  }
 }
-.menu-hero-stack .menu-hero-stack__1 {
-  right: 0;
-  top: 0;
-  width: 44%;
-  transform: rotate(4deg);
+@keyframes wall-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
-.menu-hero-stack .menu-hero-stack__2 {
-  right: 8%;
-  bottom: 0;
-  width: 50%;
-  z-index: 3;
-  transform: rotate(-3deg);
+@media (prefers-reduced-motion: reduce) {
+  .menu-wall__track {
+    animation: none;
+  }
+}
+/* The fade sits above the photos */
+.menu-wall::after {
+  z-index: 1;
 }
 .tab__count {
   margin-left: 4px;
