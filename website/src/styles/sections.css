@@ -42,39 +42,43 @@
   position: relative;
 }
 
-/* ---------- Inner page hero ---------- */
+/* ---------- Inner page hero ----------
+ * Every variant starts its text just below the header (the client found it sat too low, Dec 2026), and the headline
+ * scales with the screen's height as well as its width, so short laptop screens keep the whole block in view.
+ */
 .page-hero {
   position: relative;
-  padding: calc(var(--header-h) + clamp(40px, 6vw, 88px)) 0 clamp(40px, 5vw, 72px);
+  padding: calc(var(--header-h) + clamp(28px, 4.5vh, 56px)) 0 clamp(40px, 5vw, 72px);
   overflow: clip;
 }
 .page-hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  align-items: end;
+  align-items: start;
   gap: clamp(32px, 5vw, 80px);
 }
 .page-hero__copy {
   display: grid;
   gap: 24px;
-  align-content: end;
+  align-content: start;
 }
 .page-hero .display {
   max-width: 12ch;
+  font-size: clamp(2.9rem, min(1.4rem + 5vw, 0.6rem + 10.5vh), 6.75rem);
 }
 .page-hero__media {
   position: relative;
   aspect-ratio: 4 / 5;
-  max-height: 72vh;
+  max-height: min(66vh, 640px);
 }
 .page-hero__media .media {
   position: absolute;
   inset: 0;
 }
 .page-hero--photo {
-  min-height: min(84vh, 820px);
+  min-height: min(80vh, 780px);
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
 }
 .page-hero--photo .page-hero__bg {
   position: absolute;
@@ -90,16 +94,16 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgb(var(--night-rgb) / 0.55) 0%, rgb(var(--night-rgb) / 0.2) 35%, rgb(var(--night-rgb) / 0.92) 100%),
-    linear-gradient(90deg, rgb(var(--night-rgb) / 0.75), transparent 70%);
+    linear-gradient(90deg, rgb(var(--night-rgb) / 0.84) 0%, rgb(var(--night-rgb) / 0.55) 45%, rgb(var(--night-rgb) / 0.12) 82%),
+    linear-gradient(180deg, rgb(var(--night-rgb) / 0.45) 0%, transparent 32%, transparent 64%, rgb(var(--night-rgb) / 0.92) 100%);
 }
 .page-hero--photo .container {
   position: relative;
 }
-/* Full-height hero with the picture filling the right side, its left edge blended into the green (like the home hero) */
+/* Full-height hero with the picture filling the right half, its left edge blended into the green (like the home hero) */
 .page-hero--side {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   min-height: 100svh;
 }
 .page-hero__side {
@@ -107,7 +111,7 @@
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(58%, 96svh);
+  width: 52%;
 }
 .page-hero__side img {
   width: 100%;
@@ -120,12 +124,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--night) 0%, rgb(var(--night-rgb) / 0.78) 14%, rgb(var(--night-rgb) / 0.2) 42%, transparent 64%),
+    linear-gradient(90deg, var(--night) 0%, rgb(var(--night-rgb) / 0.72) 16%, rgb(var(--night-rgb) / 0.3) 36%, rgb(var(--night-rgb) / 0.08) 56%, transparent 72%),
     linear-gradient(180deg, rgb(var(--night-rgb) / 0.5) 0%, transparent 22%, transparent 82%, rgb(var(--night-rgb) / 0.55) 100%);
-}
-/* Portrait pictures (the AI barista stills): a narrower box, so face and cup both fit */
-.page-hero--portrait .page-hero__side {
-  width: min(52%, 74svh);
 }
 .page-hero--side .container {
   position: relative;

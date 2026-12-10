@@ -174,7 +174,7 @@ ${pageHero({
   actions: btn('See open roles', '#roles') + btn('Apply now', '#apply', { variant: 'ghost' }),
   side: 'people/barista-drinks',
   sideAlt: 'A smiling Coffeur barista in a green apron presenting three iced drinks at the counter',
-  sidePos: '50% 12%',
+  sidePos: '50% 14%',
   sidePortrait: true
 })}
 <section class="section section--tight on-light" aria-labelledby="why-work-title">
@@ -217,7 +217,7 @@ ${pageHero({
   actions: btn('Send us a message', '#message') + btn('Call us', `tel:${site.phone}`, { variant: 'ghost', iconName: 'phone' }),
   side: 'people/barista-handoff',
   sideAlt: 'A Coffeur barista in a green apron and cap handing over a coffee at the counter',
-  sidePos: '55% 18%',
+  sidePos: '55% 22%',
   sidePortrait: true
 })}
 <section class="section on-light" aria-label="Contact details and form">
