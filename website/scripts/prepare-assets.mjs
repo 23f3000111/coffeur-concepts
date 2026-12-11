@@ -14,7 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import sharp from 'sharp';
-import { images, videos, loops } from './assets.config.mjs';
+import { images, videos, films } from './assets.config.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PROJECT = path.resolve(ROOT, '..');
@@ -175,26 +175,31 @@ async function buildImage(spec) {
     buf = await sharp(buf).resize(w, h, { fit: 'cover', position: spec.position ?? 'attention' }).toBuffer();
     meta = await sharp(buf).metadata();
   }
-  const ratio = meta.height / meta.width;
+  const made = await writeResponsive(spec.key, buf, spec.widths, spec.quality ?? 76);
+  log(`  img ${spec.key} (${made.join('/')})`);
+}
+
+/** Write buf as WebP at each width (never wider than the source) and record it in the manifest. */
+async function writeResponsive(key, buf, widths, quality) {
+  const meta = await sharp(buf).metadata();
   const made = [];
-  for (const w of spec.widths) {
-    const width = Math.min(w, meta.width);
-    const file = outFor(w);
+  for (const w of widths) {
+    const file = path.join(PUBLIC, 'img', `${key}-${w}.webp`);
     ensureDir(file);
-    await sharp(buf).resize(width).webp({ quality: spec.quality ?? 76, alphaQuality: 90, effort: 5 }).toFile(file);
+    await sharp(buf).resize(Math.min(w, meta.width)).webp({ quality, alphaQuality: 90, effort: 5 }).toFile(file);
     made.push(w);
   }
   const { dominant } = await sharp(buf).stats();
-  const largest = Math.min(Math.max(...spec.widths), meta.width);
-  manifest[spec.key] = {
+  const largest = Math.min(Math.max(...widths), meta.width);
+  manifest[key] = {
     w: largest,
-    h: Math.round(largest * ratio),
-    src: `/img/${spec.key}-${spec.widths[Math.min(1, spec.widths.length - 1)]}.webp`,
-    srcset: made.map((w) => `/img/${spec.key}-${w}.webp ${Math.min(w, meta.width)}w`).join(', '),
+    h: Math.round((largest * meta.height) / meta.width),
+    src: `/img/${key}-${widths[Math.min(1, widths.length - 1)]}.webp`,
+    srcset: made.map((w) => `/img/${key}-${w}.webp ${Math.min(w, meta.width)}w`).join(', '),
     color: toHex(dominant),
     alpha: Boolean(meta.hasAlpha)
   };
-  log(`  img ${spec.key} (${made.join('/')})`);
+  return made;
 }
 
 /* ---------- 4. Videos ---------- */
@@ -235,34 +240,75 @@ function buildVideo(spec) {
     });
 }
 
-/* ---------- 4b. Seamless loop (home hero video) ---------- */
-async function buildLoop(spec) {
+/* ---------- 5. Brand films (home hero, see `films` in assets.config.mjs) ---------- */
+const num = (n) => Number(n).toFixed(3);
+
+/**
+ * Filter-graph lines for one beat, labelled [b<index>]: one clip filling the frame, or vertical clips side by side on
+ * the emerald ground. Every input is cut to the beat with -ss/-t, padded with its last frame in case a clip runs a frame
+ * short, and brought to the film's rate, so the beats can be crossfaded.
+ */
+function beatGraph(spec, beat, b, inputs) {
+  const [W, H] = spec.size;
+  const add = (file, from) => {
+    inputs.push('-ss', num(from), '-t', num(beat.dur + 1), '-i', src(file));
+    return inputs.filter((a) => a === '-i').length - 1; // this input's index
+  };
+  const tail = [`fps=${spec.fps}`, 'setsar=1', 'format=yuv420p', 'tpad=stop_mode=clone:stop_duration=1', `trim=duration=${num(beat.dur)}`, 'setpts=PTS-STARTPTS', `settb=1/${spec.fps}`];
+  if (beat.full) {
+    const i = add(beat.full.src, beat.full.from);
+    const chain = [beat.full.vf, `scale=${W}:${H}:force_original_aspect_ratio=increase:flags=lanczos`, `crop=${W}:${H}`, ...tail];
+    return [`[${i}:v]${chain.filter(Boolean).join(',')}[b${b}]`];
+  }
+  const n = beat.panels.length;
+  const gutter = spec.gutter ?? 0;
+  const pw = (W - gutter * (n - 1)) / n;
+  if (!Number.isInteger(pw)) throw new Error(`${spec.key}: panels of ${pw}px do not tile ${W}px`);
+  const lines = [`color=c=0x0f3d2e:s=${W}x${H}:r=${spec.fps}:d=${num(beat.dur)},format=yuv420p,settb=1/${spec.fps}[c${b}]`];
+  let under = `c${b}`;
+  beat.panels.forEach((p, k) => {
+    const i = add(p.src, p.from);
+    lines.push(`[${i}:v]scale=${pw}:-2:flags=lanczos,crop=${pw}:${H}:0:(ih-${H})*${p.y ?? 0.5},${tail.join(',')}[p${b}_${k}]`);
+    const out = k === n - 1 ? `b${b}` : `o${b}_${k}`;
+    lines.push(`[${under}][p${b}_${k}]overlay=x=${k * (pw + gutter)}:y=0:shortest=1[${out}]`);
+    under = out;
+  });
+  return lines;
+}
+
+/**
+ * One film: the beats crossfaded in order, then the tail crossfaded into the head (as the earlier hero loop did), so the
+ * output starts and ends on the same frame and loops without a jump. Its first frame becomes the still.
+ */
+async function buildFilm(spec) {
   const out = path.join(PUBLIC, 'video', `${spec.key}.mp4`);
-  const input = src(spec.src);
-  if (!fs.existsSync(input)) {
-    log(`  ! missing source for ${spec.key}: ${spec.src}`);
+  const stills = spec.still.widths.map((w) => path.join(PUBLIC, 'img', `${spec.still.key}-${w}.webp`));
+  if (fresh([out, ...stills]) && manifest[spec.key] && manifest[spec.still.key]) return;
+  const missing = spec.beats.flatMap((b) => (b.full ? [b.full] : b.panels)).map((c) => c.src).filter((f) => !fs.existsSync(src(f)));
+  if (missing.length) {
+    log(`  ! missing sources for ${spec.key}: ${[...new Set(missing)].join(', ')}`);
     return;
   }
-  if (fresh([out]) && manifest[spec.key]) return;
   ensureDir(out);
-  const info = JSON.parse(run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'json', input]));
-  const from = spec.start ?? 0;
-  const T = Math.min(Number(info.format.duration), spec.end ?? Infinity) - from; // length of the trimmed source
-  const f = Math.min(spec.loopFade, T / 4);
-  const level = spec.blackPoint && `colorlevels=rimin=${spec.blackPoint}:gimin=${spec.blackPoint}:bimin=${spec.blackPoint}`;
-  const prep = '[0:v]' + [spec.vf, `scale=${spec.width}:-2:flags=lanczos`, level, `fps=${spec.fps}`, 'format=yuv420p'].filter(Boolean).join(',');
-  const graph = f
-    ? [
-        // Crossfade the clip's tail into its own head: the output starts and ends on the same frame (source time f).
-        `${prep},split[a][b]`,
-        `[a]trim=start=${f.toFixed(3)},setpts=PTS-STARTPTS[main]`,
-        `[b]trim=end=${f.toFixed(3)},setpts=PTS-STARTPTS[head]`,
-        `[main][head]xfade=transition=fade:duration=${f.toFixed(3)}:offset=${(T - 2 * f).toFixed(3)}[v]`
-      ].join(';')
-    : // Already loops (same start and end frame): drop the repeated last frame.
-      `${prep},trim=end_frame=${Math.round(T * spec.fps) - 1},setpts=PTS-STARTPTS[v]`;
+  const F = spec.fade;
+  const inputs = [];
+  const lines = spec.beats.flatMap((beat, b) => beatGraph(spec, beat, b, inputs));
+  let last = 'b0';
+  let offset = 0;
+  for (let b = 1; b < spec.beats.length; b++) {
+    offset += spec.beats[b - 1].dur - F;
+    lines.push(`[${last}][b${b}]xfade=transition=fade:duration=${num(F)}:offset=${num(offset)}[x${b}]`);
+    last = `x${b}`;
+  }
+  const T = offset + spec.beats.at(-1).dur; // length of the joined beats
+  lines.push(
+    `[${last}]split[la][lb]`,
+    `[la]trim=start=${num(F)},setpts=PTS-STARTPTS[main]`,
+    `[lb]trim=end=${num(F)},setpts=PTS-STARTPTS[head]`,
+    `[main][head]xfade=transition=fade:duration=${num(F)}:offset=${num(T - 2 * F)}[v]`
+  );
   run('ffmpeg', [
-    '-v', 'error', '-y', '-ss', String(from), '-t', String(T), '-i', input, '-filter_complex', graph, '-map', '[v]', '-an',
+    '-v', 'error', '-y', ...inputs, '-filter_complex', lines.join(';'), '-map', '[v]', '-an', '-r', String(spec.fps),
     '-c:v', 'libx264', '-preset', 'slow', '-crf', String(spec.crf), '-pix_fmt', 'yuv420p',
     '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-movflags', '+faststart', out
   ]);
@@ -274,7 +320,11 @@ async function buildLoop(spec) {
     duration: Math.round(Number(probe.format.duration) * 10) / 10,
     bytes: fs.statSync(out).size
   };
-  log(`  loop ${spec.key} ${(fs.statSync(out).size / 1048576).toFixed(2)} MB, ${Number(probe.format.duration).toFixed(2)} s`);
+  const frame = path.join(CACHE, 'frames', `${spec.key.replace(/\W+/g, '_')}-first.png`);
+  ensureDir(frame);
+  run('ffmpeg', ['-v', 'error', '-y', '-i', out, '-frames:v', '1', frame]);
+  await writeResponsive(spec.still.key, fs.readFileSync(frame), spec.still.widths, 80);
+  log(`  film ${spec.key} ${(fs.statSync(out).size / 1048576).toFixed(2)} MB, ${Number(probe.format.duration).toFixed(2)} s, still ${spec.still.key}`);
 }
 
 /* ---------- 6. Social sharing image (1200 x 630) ---------- */
@@ -305,7 +355,7 @@ await buildFavicons(tile);
 await buildOgImage();
 for (const spec of images) if (wanted(spec.key)) await buildImage(spec);
 for (const spec of videos) if (wanted(spec.key)) await buildVideo(spec);
-for (const spec of loops) if (wanted(spec.key)) await buildLoop(spec);
+for (const spec of films) if (wanted(spec.key) || wanted(spec.still.key)) await buildFilm(spec);
 
 const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)));
 fs.writeFileSync(MANIFEST, JSON.stringify(sorted, null, 1) + '\n');

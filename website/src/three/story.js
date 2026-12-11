@@ -1,10 +1,10 @@
 /**
- * The home story's 3D layer, driven by scroll progress (0..1; panel i fills the screen at p = i / 3). The first three
- * panels belong to page layers (the hero video, then a photo of the Healthy Mix box: the client found the 3D box and
- * sachets unconvincing, Dec 2026), so nothing is drawn until roasted beans drift in and gather into the map of
- * Malaysia for the last panel.
- * createStory(canvas, { tier }) → { setProgress, setPointer, start, stop, dispose, ready }
- * home.js only starts the frame loop once `ready` (shaders compiled) and only while a 3D scene shows.
+ * The 3D bean map at the end of the home page's journey, driven by a progress value (0..1). home.js derives it from how
+ * far the map panel has come in (js/journey-math.js storyProgress: 0.62 → 0.96 as the panel slides in, → 1 during the
+ * hold), so roasted beans drift in, gather into the map of Malaysia and the outlet pins light up. The scene keeps the
+ * timeline it had when it ran behind four story panels; nothing before 0.62 is ever shown.
+ * createStory(canvas, { tier }) → { setProgress, setPointer, start, stop, dispose, ready, pinsOnScreen }
+ * home.js only starts the frame loop once `ready` (shaders compiled) and only while the map panel is coming in.
  */
 import * as THREE from 'three';
 import { TIERS, sceneWeights, smoothstep, blend, clamp, lerp, adaptPixelRatio, median } from './quality.js';

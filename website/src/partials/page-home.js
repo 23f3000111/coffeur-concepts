@@ -1,4 +1,4 @@
-import { intro, formats } from '../content/company.js';
+import { intro, focus, formats, milestones, nextChapter, numbers } from '../content/company.js';
 import { menuItems } from '../content/menu.js';
 import { outlets } from '../content/outlets.js';
 import { healthyMix, comingSoon, tradeRoutes } from '../content/products.js';
@@ -8,36 +8,21 @@ import { esc, icon, img, btn, asset, ph } from './helpers.js';
 import { socials } from '../content/site.js';
 import { sectionHead, opportunities, formatsStrip, outletCards, menuCard, reelCards, shopButtons, ctaBand, videoDialog } from './blocks.js';
 import { storeBadges, deliveryLogos } from './layout.js';
+import { footprintMap } from './page-company.js';
+import { TALL_SCREEN } from '../js/screens.js';
 
 const FEATURED = ['coffeur-latte', 'caramel-macchiato', 'spanish-latte', 'matcha-strawberry', 'lotus-biscoff-frappe', 'croffle-biscoff'];
 
-/*
- * Hero media (client-chosen Pexels footage, see scripts/assets.config.mjs): a still of the pour that shows at once, and
- * is all that phones, reduced motion and data saver get, under the looping video that home.js loads on larger screens.
- * On wide screens it sits in a box on the right of the hero, blended into the green; on phones it fills the top.
- */
-function heroMedia() {
-  const wide = asset('hero/pour');
-  const tall = asset('hero/pour-portrait');
-  const film = asset('film/hero-pour');
-  return `<div class="story__media" data-story-media>
-      <picture>
-        <source media="(max-width: 759px), (max-aspect-ratio: 4/5)" srcset="${tall.srcset}" sizes="100vw" width="${tall.w}" height="${tall.h}">
-        <img src="${wide.src}" srcset="${wide.srcset}" sizes="60vw" width="${wide.w}" height="${wide.h}" alt="" fetchpriority="high" decoding="async">
-      </picture>
-      <video class="story__film" data-story-film muted loop playsinline preload="none" data-src="${film.src}" width="${film.w}" height="${film.h}"></video>
-    </div>`;
-}
-
-/*
- * The Healthy Mix panel shows a photo of the product (one of Coffeur's AI product scenes), in the same right-hand box as
- * the hero video. It replaced a 3D box and sachets that the client found unconvincing (Dec 2026).
- */
-function productMedia() {
-  const a = asset('premix/scene-warm');
-  return `<div class="story__media story__media--product" data-story-product>
-      <img src="${a.src}" srcset="${a.srcset}" sizes="(max-width: 759px) 100vw, 60vw" width="${a.w}" height="${a.h}" alt="" loading="lazy" fetchpriority="low" decoding="async">
-    </div>`;
+/** A full-screen picture with a tall cut for phones (see TALL_SCREEN). */
+function fullPicture(wideKey, tallKey, { alt = '', priority = false } = {}) {
+  const wide = asset(wideKey);
+  const tall = asset(tallKey);
+  return `<picture>
+      <source media="${TALL_SCREEN}" srcset="${tall.srcset}" sizes="100vw" width="${tall.w}" height="${tall.h}">
+      <img src="${wide.src}" srcset="${wide.srcset}" sizes="100vw" width="${wide.w}" height="${wide.h}" alt="${esc(alt)}" ${
+        priority ? 'fetchpriority="high"' : 'loading="lazy"'
+      } decoding="async">
+    </picture>`;
 }
 
 /* The client asked for the social icons right under the hero. */
@@ -52,66 +37,152 @@ function followBar() {
 }
 
 /*
- * The home story: four panels that scroll like a normal page over a sticky stage. The stage shows the hero video for the
- * welcome and journey panels, then the 3D Healthy Mix box and the bean map of Malaysia (three/story.js, via home.js).
+ * Hero: the Coffeur brand film fills the screen behind the headline (client round 4, after the brand video on
+ * zuscoffee.com). The still is the film's first frame, so it shows at once and the film fades in over it; home.js picks
+ * the wide or tall cut and plays it only while the hero is on screen. See `films` in scripts/assets.config.mjs.
  */
-function story() {
-  return `<section class="story" data-story aria-label="Introducing Coffeur">
-  <div class="story__stage" aria-hidden="true">
-    ${heroMedia()}
-    ${productMedia()}
-    <canvas class="story__canvas" data-story-canvas></canvas>
-    <ol class="story__progress"><li>Welcome</li><li>Our journey</li><li>Healthy Mix</li><li>Grow with us</li></ol>
+function hero() {
+  const wide = asset('film/brand-wide');
+  const tall = asset('film/brand-tall');
+  return `<section class="home-hero" data-hero aria-labelledby="home-title">
+  <div class="home-hero__media" aria-hidden="true">
+    ${fullPicture('hero/brand-wide', 'hero/brand-tall', { priority: true })}
+    <video class="home-hero__film" data-hero-film muted loop playsinline preload="none" data-src-wide="${wide.src}" data-src-tall="${tall.src}"></video>
   </div>
-  <div class="story__panel story__panel--hero" data-scene="0">
-    <div class="container">
-      <div class="story__copy">
-        <h1 class="display story__title"><span>More Than Coffee.</span> <span>A Growing Coffee Experience.</span></h1>
-        <p class="lead">A homegrown Malaysian café brand from Pahang, growing through cafés, kiosks and retail coffee, and building that growth with partners across Malaysia.</p>
-        <div class="btn-row">
-          ${btn('Business opportunities', '/business-opportunities/')}
-          ${btn('Explore Coffeur', '/about/', { variant: 'ghost' })}
-          ${btn('Our products', '/products/', { variant: 'ghost' })}
-        </div>
-      </div>
-      ${followBar()}
-    </div>
-  </div>
-  <div class="story__panel" data-scene="1">
-    <div class="container">
-      <div class="story__copy">
-        <h2 class="h1">From a home-based coffee journey to a growing café network.</h2>
-        <dl class="story__facts">
-          <div><dt>Founded in Pahang</dt><dd data-count="2022" data-plain>2022</dd></div>
-          <div><dt>Active outlets</dt><dd data-count="4">4</dd></div>
-          <div><dt>Customers</dt><dd data-count="20" data-suffix="K+">20K+</dd></div>
-          <div><dt>Social followers</dt><dd data-count="600" data-suffix="K+">600K+</dd></div>
-        </dl>
+  <div class="container home-hero__content">
+    <div class="home-hero__copy">
+      <h1 class="display home-hero__title" id="home-title"><span>More Than Coffee.</span> <span>A Growing Coffee Experience.</span></h1>
+      <p class="lead">A homegrown Malaysian café brand from Pahang, growing through cafés, kiosks and retail coffee, and building that growth with partners across Malaysia.</p>
+      <div class="btn-row">
+        ${btn('Business opportunities', '/business-opportunities/')}
+        ${btn('Explore Coffeur', '/about/', { variant: 'ghost' })}
+        ${btn('Our products', '/products/', { variant: 'ghost' })}
       </div>
     </div>
+    ${followBar()}
   </div>
-  <div class="story__panel" data-scene="2">
-    <div class="container">
-      <div class="story__copy">
-        <h2 class="h1">Coffeur Healthy Mix</h2>
-        <p class="lead">Premix coffee with MCT oil and stevia, in 25 g single-serve sachets. Café taste wherever your day takes you.</p>
+</section>`;
+}
+
+/*
+ * Photo chapters: three full-screen pictures with big wording, each sliding up over the one before as you scroll
+ * (sticky, pages.css). Wording from Coffeur's company profile (content/company.js) and the earlier home copy.
+ */
+const CHAPTERS = [
+  {
+    id: 'homegrown',
+    eyebrow: 'Our story',
+    title: 'Homegrown in Pahang.',
+    alt: 'The lit Kafe Coffeur sign on the counter of the AEON Mall Shah Alam kiosk',
+    body: () => `<p class="lead">${esc(intro.summary)}</p>
+        <div class="btn-row">${btn('Our story', '/about/', { variant: 'ghost' })}</div>`
+  },
+  {
+    id: 'espresso-bar',
+    eyebrow: 'Our café',
+    title: 'Consistent in every cup.',
+    alt: 'Grinders full of beans beside the espresso machine at a Coffeur counter',
+    body: () => `<p class="lead">${esc(focus.find((f) => f.title === 'Product consistency').text)}</p>
+        <div class="btn-row">${btn('See the menu', '/menu/', { variant: 'ghost' })}</div>`
+  },
+  {
+    id: 'healthy-mix',
+    eyebrow: 'Coffeur Healthy Mix',
+    title: 'Café taste, anywhere.',
+    alt: 'A box of Coffeur Healthy Mix premix coffee among roasted beans, coconut and MCT oil',
+    body: () => `<p class="lead">Premix coffee with MCT oil and stevia, in 25 g single-serve sachets. Café taste wherever your day takes you.</p>
         <div class="btn-row">${shopButtons()}</div>
-        <a class="text-link" href="/products/#trade">Wholesale, distribution and export</a>
+        <a class="text-link" href="/products/#trade">Wholesale, distribution and export</a>`
+  }
+];
+
+function chapters() {
+  return `<div class="chapters">${CHAPTERS.map(
+    (c) => `
+  <section class="chapter chapter--${c.id}" data-chapter aria-labelledby="chapter-${c.id}">
+    <div class="chapter__media">${fullPicture(`chapter/${c.id}`, `chapter/${c.id}-tall`, { alt: c.alt })}</div>
+    <div class="container chapter__inner">
+      <div class="chapter__copy">
+        <p class="eyebrow">${esc(c.eyebrow)}</p>
+        <h2 class="chapter__title" id="chapter-${c.id}">${esc(c.title)}</h2>
+        ${c.body()}
       </div>
     </div>
-  </div>
-  <div class="story__panel" data-scene="3">
-    <div class="container">
-      <div class="story__copy">
-        <h2 class="h1 lines"><span>4 outlets today.</span> <span>10 in 2026.</span> <span>50 in 2027.</span></h2>
-        <p class="lead">Coffeur is expanding across Malaysia with licensing partners, investors and distributors. There is room for you in the next chapter.</p>
-        <div class="btn-row">
-          ${btn('Enquire now', '/business-opportunities/#enquire')}
-          ${btn('How licensing works', '/business-opportunities/#system', { variant: 'ghost' })}
+  </section>`
+  ).join('')}
+</div>`;
+}
+
+/*
+ * Our journey: the section stays on screen while scrolling moves the cards sideways (home.js, js/journey-math.js), from
+ * the home station in 2022 to the targets for 2027, and ends on the map of Malaysia that the 3D beans gather into.
+ * Without JavaScript or with reduced motion the cards are a row you can swipe, and the map is the SVG bean map.
+ */
+const JOURNEY_PHOTOS = [
+  ['about/home-station', 'The first Coffeur barista station, set up at home'],
+  ['about/first-counter', 'An early Coffeur counter'],
+  ['outlets/lunas-counter', 'The Coffeur counter in Lunas'],
+  ['about/team-aeon', 'The Coffeur team at the launch of the AEON Mall Shah Alam kiosk']
+];
+
+function journey() {
+  const fact = (id) => numbers.find((n) => n.label.startsWith(id));
+  const outletsNow = fact('Active outlets');
+  const customers = fact('Customers');
+  const followers = fact('Followers');
+  const cards = milestones.slice(0, 4).map((m, i) => {
+    const [key, alt] = JOURNEY_PHOTOS[i];
+    return `<article class="journey__card">
+        <figure class="journey__photo">${img(key, { alt, sizes: '(max-width: 759px) 78vw, 400px' })}</figure>
+        <p class="journey__year">${esc(m.year)}</p>
+        <h3 class="journey__title">${esc(m.title)}</h3>
+        <p class="journey__text">${esc(m.text)}</p>
+      </article>`;
+  });
+  const goals = [
+    { year: '2026', count: 10, title: milestones[4].title, text: milestones[4].text },
+    { year: '2027', count: 50, title: nextChapter[2].title, text: nextChapter[2].text }
+  ].map(
+    (g) => `<article class="journey__card journey__card--goal">
+        <p class="journey__year">${g.year}</p>
+        <p class="journey__count"><span data-count="${g.count}">${g.count}</span> outlets</p>
+        <h3 class="journey__title">${esc(g.title)}</h3>
+        <p class="journey__text">${esc(g.text)}</p>
+        <p class="journey__tag">Target</p>
+      </article>`
+  );
+  return `<section class="journey" data-journey aria-labelledby="journey-title">
+  <div class="journey__stage">
+    <div class="journey__track" data-journey-track>
+      <div class="journey__intro">
+        <p class="eyebrow">Our journey</p>
+        <h2 class="journey__heading" id="journey-title">From a home-based coffee journey to a growing café network.</h2>
+        <dl class="journey__facts">
+          <div><dt>Founded in Pahang</dt><dd data-count="2022" data-plain>2022</dd></div>
+          <div><dt>Active outlets</dt><dd data-count="${outletsNow.value}">${outletsNow.value}</dd></div>
+          <div><dt>Customers</dt><dd data-count="${customers.value}" data-suffix="${customers.suffix}">${customers.value}${customers.suffix}</dd></div>
+          <div><dt>Social followers</dt><dd data-count="${followers.value}" data-suffix="${followers.suffix}">${followers.value}${followers.suffix}</dd></div>
+        </dl>
+        <p class="journey__hint">${icon('arrow-right')}<span>Keep scrolling, from 2022 to 2027</span></p>
+      </div>
+      <div class="journey__cards">
+        ${[...cards, ...goals].join('\n        ')}
+      </div>
+      <div class="journey__map" data-journey-map>
+        <canvas class="journey__canvas" data-story-canvas aria-hidden="true"></canvas>
+        <div class="journey__svgmap">${footprintMap()}</div>
+        <div class="journey__copy">
+          <h2 class="journey__heading lines"><span>4 outlets today.</span> <span>10 in 2026.</span> <span>50 in 2027.</span></h2>
+          <p class="lead">Coffeur is expanding across Malaysia with licensing partners, investors and distributors. There is room for you in the next chapter.</p>
+          <div class="btn-row">
+            ${btn('Enquire now', '/business-opportunities/#enquire')}
+            ${btn('How licensing works', '/business-opportunities/#system', { variant: 'ghost' })}
+          </div>
+          <p class="small muted">Targets are Coffeur’s plans and projections based on current strategies.</p>
         </div>
-        <p class="small muted">Targets are Coffeur’s plans and projections based on current strategies.</p>
       </div>
     </div>
+    <div class="journey__bar" aria-hidden="true"><span></span></div>
   </div>
 </section>`;
 }
@@ -119,28 +190,9 @@ function story() {
 export function home() {
   const featured = FEATURED.map((id) => menuItems.find((m) => m.id === id));
   return `<main id="main">
-${story()}
-
-<section class="section on-light" aria-labelledby="about-title">
-  <div class="container split">
-    <div class="split__copy">
-      <h2 class="h2" id="about-title">A homegrown café brand, built to be consistent.</h2>
-      <p class="lead">${esc(intro.summary)}</p>
-      <p class="muted prose">${esc(intro.today)}</p>
-      <div class="btn-row" style="margin-top:8px">${btn('Our story', '/about/', { variant: 'ghost' })}</div>
-    </div>
-    <div class="home-about__media">
-      <figure class="media home-about__main">${img('about/team-aeon', {
-        alt: 'The Coffeur team and guests at the AEON Mall Shah Alam kiosk launch',
-        sizes: '(max-width: 900px) 100vw, 50vw'
-      })}</figure>
-      <figure class="media home-about__inset">${img('about/home-station', {
-        alt: 'The first Coffeur barista station, set up at home in 2022',
-        sizes: '240px'
-      })}<figcaption>Where it started, 2022</figcaption></figure>
-    </div>
-  </div>
-</section>
+${hero()}
+${chapters()}
+${journey()}
 
 <section class="section section--business glow-br" aria-labelledby="biz-title">
   <div class="container">

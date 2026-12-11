@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pickTier, TIERS, sceneWeights, smoothstep, adaptPixelRatio, median, storyPhase, scenePosition } from '../src/three/quality.js';
+import { pickTier, TIERS, sceneWeights, smoothstep, adaptPixelRatio, median } from '../src/three/quality.js';
 
 test('a mid-range phone (mobile, 4 cores) gets the low tier', () => {
   assert.equal(pickTier({ dpr: 3, cores: 4, mem: 4, mobile: true, webgl2: true, width: 390 }), 'low');
@@ -43,16 +43,6 @@ test('scene weights always sum to 1 and pick the scene whose panel fills the scr
   assert.deepEqual(sceneWeights(0.98).map((x) => Math.round(x)), [0, 0, 0, 1]);
 });
 
-test('scenePosition turns the scroll offset into a continuous panel index, whatever the panel heights', () => {
-  const even = [0, 800, 1600, 2400];
-  assert.equal(scenePosition(-50, even), 0);
-  assert.equal(scenePosition(0, even), 0);
-  assert.equal(scenePosition(400, even), 0.5);
-  assert.equal(scenePosition(2400, even), 3);
-  assert.equal(scenePosition(3000, even), 3);
-  assert.equal(scenePosition(1300, [0, 800, 1800, 2400]), 1.5);
-});
-
 test('no tier draws the 3D layer above 1.5x pixel density (2x made the bean map drop to 44 fps)', () => {
   for (const [name, t] of Object.entries(TIERS)) assert.ok(t.maxDpr <= 1.5, `${name} maxDpr ${t.maxDpr}`);
   assert.equal(TIERS.low.maxDpr, 1);
@@ -73,16 +63,6 @@ test('adaptPixelRatio climbs back while frames keep pace with a 60 Hz display, u
 test('median ignores a single long stall in the frame window', () => {
   assert.equal(median([16, 17, 250, 16, 18]), 17);
   assert.equal(median([10, 20]), 15);
-});
-
-test('storyPhase: video for the opening scenes, the Healthy Mix photo next, 3D only for the bean map', () => {
-  assert.deepEqual(storyPhase(0), { video: true, render3D: false, load3D: false });
-  assert.deepEqual(storyPhase(0.2), { video: true, render3D: false, load3D: true });
-  assert.deepEqual(storyPhase(1 / 3), { video: true, render3D: false, load3D: true }); // our journey: still the video
-  assert.deepEqual(storyPhase(0.46), { video: true, render3D: false, load3D: true }); // hand-over to the Healthy Mix photo
-  assert.deepEqual(storyPhase(2 / 3), { video: false, render3D: false, load3D: true }); // Healthy Mix: photo only
-  assert.deepEqual(storyPhase(0.72), { video: false, render3D: true, load3D: true }); // beans gather for the map
-  assert.deepEqual(storyPhase(1), { video: false, render3D: true, load3D: true });
 });
 
 test('no tier generates an environment map (its cold shader compile froze the page for ~0.8 s)', () => {

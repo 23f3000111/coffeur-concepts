@@ -1,50 +1,30 @@
 /**
- * Home page: everything from main.js, plus the scroll story. The story's panels scroll like a normal page over a sticky
- * stage (no pinning, no scroll-jacking): the hero video sits behind the first two panels, a photo of the Healthy Mix
- * box behind the third, and the 3D scene (three.js) gathers roasted beans into a map of Malaysia behind the last. The 3D scene is built once the page has settled, and
- * only on devices that can run it without reduced motion; without it the panels simply scroll over the green stage.
+ * Home page: everything from main.js, plus the three parts the client asked for after seeing zuscoffee.com (Dec 2026):
+ *  - the hero's brand film, full screen behind the headline;
+ *  - the photo chapters, which slide up over each other as the page scrolls (CSS; this file only fades their words in);
+ *  - "Our journey", which stays on screen while the page's scroll moves its cards sideways, and ends on the 3D map of
+ *    Malaysia that roasted beans gather into (three/story.js).
  *
- * Performance budget (the site used to stall integrated graphics): native scrolling, one video at a time, no CSS
- * filters or blend modes over it, nothing drawn in WebGL until the Healthy Mix scene, no environment map, and the canvas
- * resolution adapts to the frame rate (see three/quality.js).
+ * Performance budget (the site used to stall integrated graphics): native scrolling (nothing here listens to the wheel
+ * or touch; the sideways move is computed from the scroll position), one video at a time (the film pauses once the
+ * hero leaves the screen), no CSS filters or blend modes over it, nothing drawn in WebGL until the map panel comes in,
+ * no environment map, and the canvas resolution adapts to the frame rate (three/quality.js).
  */
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { boot, reducedMotion, countUp } from './js/site.js';
 import { fillTip } from './js/place-tip.js';
-import { webglAvailable, pickTier, detectDevice, smoothstep, storyPhase, scenePosition } from './three/quality.js';
+import { webglAvailable, pickTier, detectDevice } from './three/quality.js';
+import { journeyLayout, journeyScroll, mapArrival, storyProgress } from './js/journey-math.js';
+import { TALL_SCREEN } from './js/screens.js';
 
 boot();
 
-const section = document.querySelector('[data-story]');
-if (section) initStory(section);
-
-/*
- * The hero video loads only on larger landscape screens, without reduced motion or data saver (everyone else keeps
- * the still), fades in once it is playing, and plays only while its scenes are on screen and wanted.
- * Returns a switch the scroll story uses to stop it once Healthy Mix takes over.
- */
-function initFilm(film) {
-  const skip = reducedMotion || navigator.connection?.saveData || matchMedia('(max-width: 759px), (max-aspect-ratio: 4/5)').matches;
-  if (!film || skip) return () => {};
-  film.src = film.dataset.src;
-  film.addEventListener('playing', () => film.classList.add('is-playing'), { once: true });
-  let inView = false;
-  let wanted = true;
-  const sync = () => {
-    if (inView && wanted && !document.hidden) film.play().catch(() => {});
-    else film.pause();
-  };
-  new IntersectionObserver(([e]) => {
-    inView = e.isIntersecting;
-    sync();
-  }).observe(section);
-  document.addEventListener('visibilitychange', sync);
-  return (on) => {
-    if (on === wanted) return;
-    wanted = on;
-    sync();
-  };
-}
+const hero = document.querySelector('[data-hero]');
+if (hero) initHeroFilm(hero);
+const chapters = document.querySelector('.chapters');
+if (chapters) initChapters(chapters);
+const journey = document.querySelector('[data-journey]');
+if (journey) initJourney(journey);
 
 /** Run cb once the page has loaded and the main thread is idle (Safari has no requestIdleCallback). */
 function whenSettled(cb) {
@@ -53,30 +33,93 @@ function whenSettled(cb) {
   else addEventListener('load', idle, { once: true });
 }
 
-function initStory(section) {
-  const media = section.querySelector('[data-story-media]');
-  const product = section.querySelector('[data-story-product]');
-  const stacked = matchMedia('(max-width: 759px), (max-aspect-ratio: 4/5)'); // picture on top, text below (pages.css)
-  const setFilm = initFilm(section.querySelector('[data-story-film]'));
-  const panels = [...section.querySelectorAll('[data-scene]')];
-  const dots = [...section.querySelectorAll('.story__progress li')];
-  const use3D = !reducedMotion && webglAvailable();
+/*
+ * The brand film: the wide cut on laptops, the tall cut on phones and tall windows (swapped if the window changes), loaded
+ * once the page has settled so the still stays the first thing to paint, faded in once it plays, and played only while
+ * the hero is on screen and the tab is visible. Reduced motion and data saver keep the still.
+ */
+function initHeroFilm(hero) {
+  const film = hero.querySelector('[data-hero-film]');
+  if (!film || reducedMotion || navigator.connection?.saveData) return;
+  const tall = matchMedia(TALL_SCREEN);
+  let inView = true;
+  const sync = () => {
+    if (!film.getAttribute('src')) return;
+    if (inView && !document.hidden) film.play().catch(() => {});
+    else film.pause();
+  };
+  const load = () => {
+    film.classList.remove('is-playing');
+    film.src = tall.matches ? film.dataset.srcTall : film.dataset.srcWide;
+    sync();
+  };
+  film.addEventListener('playing', () => film.classList.add('is-playing'));
+  new IntersectionObserver(([e]) => {
+    inView = e.isIntersecting;
+    sync();
+  }).observe(hero);
+  document.addEventListener('visibilitychange', sync);
+  tall.addEventListener('change', () => film.getAttribute('src') && load());
+  whenSettled(load);
+}
+
+/* Photo chapters: the words rise in and the picture eases back once a chapter is half on screen (pages.css). */
+function initChapters(root) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        io.unobserve(e.target);
+        e.target.classList.add('is-shown');
+      }
+    },
+    { threshold: 0.5 }
+  );
+  root.querySelectorAll('[data-chapter]').forEach((c) => io.observe(c));
+  root.classList.add('is-ready');
+}
+
+/*
+ * Our journey. Pinned mode (not with reduced motion): the section is made as tall as the track's sideways distance plus
+ * a screen and a short hold, the stage stays on screen (sticky), and each scroll position moves the track left by the
+ * same distance (js/journey-math.js). As the map panel comes in, the 3D beans gather into the map, and the outlet pins
+ * light up during the hold. Without the pinned mode the track is a row you can swipe and the map is the SVG one.
+ */
+function initJourney(section) {
+  const stage = section.querySelector('.journey__stage');
+  const track = section.querySelector('[data-journey-track]');
+  const mapPanel = section.querySelector('[data-journey-map]');
+  const bar = section.querySelector('.journey__bar span');
   const canvas = section.querySelector('[data-story-canvas]');
+  const pinned = !reducedMotion;
+  const use3D = pinned && Boolean(canvas) && webglAvailable();
   if (use3D) document.documentElement.classList.add('story-live');
   else canvas?.remove();
 
+  let layout = { distance: 0, holdPx: 0, height: 0 };
+  let top = 0;
+  let inView = false;
+  let render = false;
+  let progress3D = storyProgress(0, 0);
   let story = null; // set once the scene is built and its shaders are compiled
   let loading = false;
-  let inView = false;
-  let phase = storyPhase(0);
-  let current = -1;
-  let counted = false;
-  let tops = [];
+
+  /* Count the figures up once their card is half on screen (works through the track's transform). */
+  const counters = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        counters.unobserve(e.target);
+        e.target.querySelectorAll('[data-count]').forEach((el) => countUp(el, { duration: 1.4 }));
+      }
+    },
+    { threshold: 0.5 }
+  );
+  section.querySelectorAll('.journey__facts, .journey__card--goal').forEach((el) => counters.observe(el));
 
   /*
-   * The scene is built once the page has settled (the visitor is usually still reading the headline), or as soon as
-   * they scroll towards it, whichever comes first. Nothing is drawn until the Healthy Mix scene, and the work is split
-   * into separate tasks (load the code, then build), so the page never freezes for long.
+   * The 3D scene is built once the page has settled, or as soon as the journey comes near, whichever is first; the
+   * work is split into separate tasks (load the code, then build), so the page never freezes for long.
    */
   function load3D() {
     if (loading || !use3D) return;
@@ -89,22 +132,23 @@ function initStory(section) {
       })
       .then((s) => {
         story = s;
-        s.setProgress(progress());
+        s.setProgress(progress3D);
         if (import.meta.env.DEV) window.__story = s;
         canvas.classList.add('is-ready');
+        mapPanel.classList.add('has-3d');
         run3D();
       })
       .catch(() => {
-        // The page still works without the 3D layer.
+        // The page still works without the 3D layer: the SVG map stays.
         canvas.remove();
+        document.documentElement.classList.remove('story-live');
       });
   }
-
-  // Draw only while the story is on screen, the tab is visible and a 3D scene is showing.
+  // Draw only while the journey is on screen, the tab is visible and the map panel is coming in.
   function run3D() {
     if (!story) return;
-    canvas.style.visibility = phase.render3D ? '' : 'hidden';
-    if (inView && phase.render3D && !document.hidden) story.start();
+    canvas.style.visibility = render ? '' : 'hidden';
+    if (inView && render && !document.hidden) story.start();
     else story.stop();
   }
   new IntersectionObserver(([e]) => {
@@ -112,72 +156,82 @@ function initStory(section) {
     run3D();
   }).observe(section);
   document.addEventListener('visibilitychange', run3D);
-  if (use3D) whenSettled(load3D);
+  if (use3D) {
+    whenSettled(load3D);
+    new IntersectionObserver(([e]) => e.isIntersecting && load3D(), { rootMargin: '0px 0px 100% 0px' }).observe(section);
+  }
 
-  // Panel offsets inside the story (the section is their offset parent), measured again on layout changes.
+  if (!pinned) return;
+
+  let mapStart = 0; // the map panel's left edge within the stage, before the track moves
   function measure() {
-    tops = panels.map((p) => p.offsetTop);
+    section.classList.add('is-pinned');
+    layout = journeyLayout({ trackWidth: track.scrollWidth, viewportWidth: innerWidth, viewportHeight: stage.offsetHeight });
+    section.style.height = `${layout.height}px`;
+    top = section.getBoundingClientRect().top + scrollY;
+    mapStart = mapPanel.offsetLeft;
   }
-  /** Story progress 0..1: panel i fills the screen at i / 3. */
-  function progress() {
-    if (!tops.length) measure();
-    return scenePosition(-section.getBoundingClientRect().top, tops) / (panels.length - 1);
-  }
-
-  function setScene(i) {
-    if (i === current) return;
-    current = i;
-    dots.forEach((d, k) => d.classList.toggle('is-active', k === i));
-    if (i === 1 && !counted) {
-      counted = true;
-      panels[1].querySelectorAll('[data-count]').forEach((el) => countUp(el, { duration: 1.4 }));
-    }
-  }
-
   function update() {
-    const p = progress();
-    const next = storyPhase(p);
-    if (next.load3D) load3D();
-    if (next.render3D !== phase.render3D || next.video !== phase.video) {
-      phase = next;
+    const { shift, holdK } = journeyScroll(scrollY, top, layout);
+    track.style.transform = `translate3d(${-shift}px, 0, 0)`;
+    const range = layout.distance + layout.holdPx;
+    bar?.style.setProperty('--p', range ? ((shift + holdK * layout.holdPx) / range).toFixed(4) : '0');
+    progress3D = storyProgress(mapArrival(mapStart - shift, innerWidth), holdK);
+    story?.setProgress(progress3D);
+    const on = progress3D >= 0.66;
+    if (on !== render) {
+      render = on;
       run3D();
-      setFilm(phase.video);
     }
-    story?.setProgress(p);
-    if (media) {
-      // The hero leads the first two panels, easing in a little, then gives way to Healthy Mix and the map.
-      const out = smoothstep(0.4, 0.52, p);
-      media.style.opacity = String(1 - out);
-      media.style.visibility = out >= 1 ? 'hidden' : '';
-      media.style.setProperty('--zoom', (1 + 0.06 * smoothstep(0, 0.5, p)).toFixed(4));
-    }
-    if (product) {
-      // The Healthy Mix photo takes over from the video, then gives way to the beans that gather into the map. On phones
-      // the text scrolls across the picture, so it shows only while the Healthy Mix panel sits near its resting place.
-      const [a, b, c, d] = stacked.matches ? [0.54, 0.63, 0.71, 0.78] : [0.42, 0.54, 0.74, 0.84];
-      const shown = smoothstep(a, b, p) * (1 - smoothstep(c, d, p));
-      product.style.opacity = shown.toFixed(3);
-      product.style.visibility = shown <= 0.001 ? 'hidden' : 'visible'; // hidden by default in CSS (no JavaScript)
-      product.style.setProperty('--zoom', (1 + 0.05 * smoothstep(0.42, 0.84, p)).toFixed(4));
-    }
-    setScene(Math.round(p * (panels.length - 1)));
   }
 
-  ScrollTrigger.create({ trigger: section, start: 'top bottom', end: 'bottom top', onUpdate: update, onRefresh: () => (measure(), update()) });
   measure();
+  // Measure before ScrollTrigger works out where its triggers start and end, since measuring changes the page height.
+  ScrollTrigger.addEventListener('refreshInit', measure);
+  const trigger = ScrollTrigger.create({ trigger: section, start: 'top bottom', end: 'bottom top', onUpdate: update, onRefresh: update });
+  // Late fonts and images change the track's width: measure again, and let ScrollTrigger re-read the page.
+  let pending = 0;
+  const remeasure = () => {
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(() => {
+      const before = layout.height;
+      measure();
+      if (layout.height !== before) ScrollTrigger.refresh();
+      else update();
+    });
+  };
+  new ResizeObserver(remeasure).observe(track);
+  new ResizeObserver(remeasure).observe(stage);
+  document.fonts?.ready.then(remeasure);
   update();
+
+  /*
+   * Keyboard focus on something in the track (the map's buttons, the SVG beans) must not scroll the stage sideways,
+   * which pages.css prevents with overflow: clip; instead, scroll the page to where that panel is in view.
+   */
+  track.addEventListener('focusin', (e) => {
+    stage.scrollLeft = 0; // browsers without overflow: clip
+    const panel = e.target.closest('.journey__map, .journey__card, .journey__intro');
+    if (!panel) return;
+    const want = Math.min(Math.max(panel.offsetLeft - (innerWidth - panel.offsetWidth) / 2, 0), layout.distance);
+    const { shift } = journeyScroll(scrollY, top, layout);
+    if (Math.abs(want - shift) > 1 || scrollY < top || scrollY > top + layout.distance + layout.holdPx) {
+      window.scrollTo({ top: top + want, behavior: 'auto' });
+    }
+  });
 
   // Gentle parallax on the 3D layer.
   section.addEventListener('pointermove', (e) => {
     story?.setPointer((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
   });
-  initPinTips(section, () => (story && phase.render3D ? story : null));
+  initPinTips(section, () => (story && render ? story : null));
+  if (import.meta.env.DEV) window.__journey = { trigger, get layout() { return layout; }, get progress3D() { return progress3D; } };
 }
 
 /*
  * Pop-ups for the 3D map (the client's request, Dec 2026): pointing at, or tapping, one of the glowing outlets or gold
- * rings shows the place, with a link to its map and directions. The pop-up lives outside the stage, so it can be
- * clicked above the scrolling panels.
+ * rings shows the place, with a link to its map and directions. The pop-up lives outside the moving track, in screen
+ * coordinates, so it can be clicked.
  */
 function initPinTips(section, getStory) {
   const tip = document.createElement('div');

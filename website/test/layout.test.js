@@ -62,10 +62,35 @@ test('a staging build (SITE_NOINDEX) keeps every page out of search results', ()
   assert.doesNotMatch(render('head', 'home'), /noindex/);
 });
 
-test('the home page shows the social links right under the hero', () => {
-  const html = render('page', 'home');
-  const hero = html.slice(html.indexOf('data-scene="0"'), html.indexOf('data-scene="1"'));
+const home = () => render('page', 'home');
+
+test('the home hero is a full-screen film with both cuts and its social links', () => {
+  const html = home();
+  const hero = html.slice(html.indexOf('data-hero'), html.indexOf('class="chapters"'));
+  assert.match(hero, /data-src-wide="\/video\/film\/brand-wide\.mp4"/);
+  assert.match(hero, /data-src-tall="\/video\/film\/brand-tall\.mp4"/);
   for (const name of ['Facebook', 'Instagram', 'TikTok', 'YouTube']) assert.ok(hero.includes(`aria-label="Coffeur on ${name}"`), name);
+});
+
+test('three photo chapters follow the hero, each with its heading', () => {
+  const html = home();
+  assert.equal((html.match(/data-chapter/g) || []).length, 3);
+  for (const h of ['Homegrown in Pahang.', 'Consistent in every cup.', 'Café taste, anywhere.']) assert.ok(html.includes(h), h);
+});
+
+test('the journey runs 2022 to 2027 and ends on the map, with an SVG fallback', () => {
+  const html = home();
+  const j = html.slice(html.indexOf('data-journey'));
+  for (const y of ['2022', '2023', '2024', '2025', '2026', '2027']) assert.match(j, new RegExp(`journey__year">${y}<`), y);
+  assert.match(j, /data-count="10"/);
+  assert.match(j, /data-count="50"/);
+  assert.match(j, /data-story-canvas/);
+  assert.match(j, /class="journey__svgmap/);
+  assert.ok(j.indexOf('4 outlets today.') > j.indexOf('journey__year">2027<'));
+});
+
+test('the old story and the duplicate about block are gone', () => {
+  assert.doesNotMatch(home(), /data-story(?!-canvas)|story__panel|home-about/);
 });
 
 test('every outlet card opens a map with directions, and the page carries the outlet data for it', () => {

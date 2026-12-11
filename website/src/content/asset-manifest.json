@@ -31,26 +31,81 @@
   "color": "#c8b8a8",
   "alpha": false
  },
- "film/hero-pour": {
-  "src": "/video/film/hero-pour.mp4",
-  "w": 1440,
-  "h": 1080,
-  "duration": 10,
-  "bytes": 1518812
- },
- "hero/pour": {
-  "w": 1440,
-  "h": 1080,
-  "src": "/img/hero/pour-1080.webp",
-  "srcset": "/img/hero/pour-720.webp 720w, /img/hero/pour-1080.webp 1080w, /img/hero/pour-1440.webp 1440w",
-  "color": "#685848",
+ "chapter/espresso-bar": {
+  "w": 2400,
+  "h": 1350,
+  "src": "/img/chapter/espresso-bar-1600.webp",
+  "srcset": "/img/chapter/espresso-bar-960.webp 960w, /img/chapter/espresso-bar-1600.webp 1600w, /img/chapter/espresso-bar-2400.webp 2400w",
+  "color": "#d8d8d8",
   "alpha": false
  },
- "hero/pour-portrait": {
-  "w": 864,
+ "chapter/espresso-bar-tall": {
+  "w": 900,
+  "h": 1600,
+  "src": "/img/chapter/espresso-bar-tall-900.webp",
+  "srcset": "/img/chapter/espresso-bar-tall-540.webp 540w, /img/chapter/espresso-bar-tall-900.webp 900w",
+  "color": "#d8d8d8",
+  "alpha": false
+ },
+ "chapter/healthy-mix": {
+  "w": 2400,
+  "h": 1878,
+  "src": "/img/chapter/healthy-mix-1600.webp",
+  "srcset": "/img/chapter/healthy-mix-960.webp 960w, /img/chapter/healthy-mix-1600.webp 1600w, /img/chapter/healthy-mix-2400.webp 2400w",
+  "color": "#485858",
+  "alpha": false
+ },
+ "chapter/healthy-mix-tall": {
+  "w": 900,
+  "h": 1600,
+  "src": "/img/chapter/healthy-mix-tall-900.webp",
+  "srcset": "/img/chapter/healthy-mix-tall-540.webp 540w, /img/chapter/healthy-mix-tall-900.webp 900w",
+  "color": "#485858",
+  "alpha": false
+ },
+ "chapter/homegrown": {
+  "w": 2400,
+  "h": 1350,
+  "src": "/img/chapter/homegrown-1600.webp",
+  "srcset": "/img/chapter/homegrown-960.webp 960w, /img/chapter/homegrown-1600.webp 1600w, /img/chapter/homegrown-2400.webp 2400w",
+  "color": "#b8b8b8",
+  "alpha": false
+ },
+ "chapter/homegrown-tall": {
+  "w": 900,
+  "h": 1600,
+  "src": "/img/chapter/homegrown-tall-900.webp",
+  "srcset": "/img/chapter/homegrown-tall-540.webp 540w, /img/chapter/homegrown-tall-900.webp 900w",
+  "color": "#b8b8b8",
+  "alpha": false
+ },
+ "film/brand-tall": {
+  "src": "/video/film/brand-tall.mp4",
+  "w": 720,
+  "h": 1280,
+  "duration": 17.4,
+  "bytes": 1564536
+ },
+ "film/brand-wide": {
+  "src": "/video/film/brand-wide.mp4",
+  "w": 1920,
   "h": 1080,
-  "src": "/img/hero/pour-portrait-864.webp",
-  "srcset": "/img/hero/pour-portrait-540.webp 540w, /img/hero/pour-portrait-864.webp 864w",
+  "duration": 17.2,
+  "bytes": 3671343
+ },
+ "hero/brand-tall": {
+  "w": 720,
+  "h": 1280,
+  "src": "/img/hero/brand-tall-720.webp",
+  "srcset": "/img/hero/brand-tall-480.webp 480w, /img/hero/brand-tall-720.webp 720w",
+  "color": "#181808",
+  "alpha": false
+ },
+ "hero/brand-wide": {
+  "w": 1920,
+  "h": 1080,
+  "src": "/img/hero/brand-wide-1440.webp",
+  "srcset": "/img/hero/brand-wide-960.webp 960w, /img/hero/brand-wide-1440.webp 1440w, /img/hero/brand-wide-1920.webp 1920w",
   "color": "#685848",
   "alpha": false
  },

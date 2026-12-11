@@ -37,14 +37,25 @@ Brief 18: temporary placeholders are labelled and must be replaced before public
 | 18 | **Cone ice cream** flavours, and a real photo if available (the site uses a 3D render made for it, which brief 05 allows) | Menu |
 | 19 | **Privacy notice** (PDPA 2010): a draft for Coffeur's legal adviser to review | Privacy |
 | 20 | The "How it started" 2022 details (home recipes, samples, spare-room barista station) come from the earlier About page | About |
+| 21 | Home **photo chapter headings**: "Homegrown in Pahang.", "Consistent in every cup." and "Café taste, anywhere." (the text under them is from the company profile) | Home |
+| 22 | Home **journey photos by year**: 2022 the home barista station, 2023 the early Coffeur counter (earlier About page), 2024 the Lunas counter, 2025 the AEON Mall Shah Alam launch. Please confirm each photo belongs to its year | Home |
 
 ## Media used (confirm permission)
 
 - Customer and influencer videos come from the Drive folder **Content to Publish**. Creators named: Khaidir Adam,
   Port Makan Malaya, Zulaeikha, Koi Anak Maran, Diari Melaka, Capik, Syok Wei, My Food Delivery.
 - Testimonials are Healthy Mix buyer reviews from Coffeur's Shopee feedback images, quoted word for word.
-- The home hero video and still are the Pexels clip Coffeur chose ("Footage Of A Person Pouring Coffee In The Mug",
-  video 3772013, Pexels License: free for commercial use, no credit required).
+- The **home brand film** (Dec 2026) is cut from the Pexels clip Coffeur chose earlier ("Footage Of A Person Pouring
+  Coffee In The Mug", video 3772013, Pexels License: free for commercial use, no credit required) and Coffeur's own
+  Higgsfield AI clips. Please confirm the AI clips may be published (ids from the file names in the Drive's
+  `Full-Resolution Downloads/extracted`):
+  - Coffee_Education 06160ef3, 5e646076 and fc82f4e4 (latte art and iced pours).
+  - Creative 521bc509 (pour into a Coffeur cup) and dce849aa (barista in the green apron).
+  - Brand_Motion bcb687a2 (the bird becomes the Coffeur cup) and b600b864 (the bird becomes the logo).
+  - Concept 37bfd6d1 (friends outside a Coffeur café).
+  - Premix 635608da (Healthy Mix at home).
+- Home photo chapters use the AEON Mall Shah Alam launch photos DSC06414 (kiosk sign) and DSC06451 (espresso bar), and
+  the Healthy Mix AI scene `From Siddik.png`.
 - AI imagery from Coffeur's Drive, used as the client asked (please confirm the final selection, as the Higgsfield
   notes request): the Careers hero (barista with three drinks, Higgsfield clip 24964626) and the Contact hero
   (barista handing over a cup, Higgsfield clip 8fe24246); the Healthy Mix hero, pack cards and home section

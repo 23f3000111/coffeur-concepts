@@ -5,7 +5,7 @@
  *   crop    { left, top, width, height } in source pixels, applied first
  *   vf      ffmpeg filters for a video still (frame), applied before crop
  * Videos: { key, src, vf, crf, maxSeconds?, start?, poster (seconds) }
- * Loops: { key, src, vf?, width, fps, start?/end? (s, trim the source), loopFade (s, 0 = already loops), blackPoint?, crf }
+ * Films (home hero): see `films` below.
  */
 import { menuItems } from '../src/content/menu.js';
 
@@ -82,7 +82,24 @@ export const images = [
   photo('premix/lifestyle-hand', `${PREMIX}/Shopee Pict/03.png`, { widths: [640, 1024], aspect: '1:1' }),
   photo('premix/lifestyle-open', `${PREMIX}/Shopee Pict/02.png`, { widths: [640, 1024], aspect: '1:1' }),
   photo('premix/lifestyle-wide', `${PREMIX}/Editing/image234.png`, { widths: [768, 1536] }),
+
+  /*
+   * Home photo chapters (Dec 2026): full-screen pictures with big wording over them. Each is cut twice from the
+   * original: wide (16:9) for laptops and tall (9:16) for phones, framed so the subject sits clear of the text.
+   */
+  ...chapter('homegrown', `${AEON}/DSC06414.jpg`, { left: 1000, top: 740, width: 3418, height: 1923 }, { left: 1236, top: 0, width: 1728, height: 3072 }),
+  ...chapter('espresso-bar', `${AEON}/DSC06451.jpg`, { left: 0, top: 240, width: 4608, height: 2592 }, { left: 1400, top: 0, width: 1728, height: 3072 }),
+  // The whole Healthy Mix scene (its box is large and central): on laptops it fills the right of the screen, beside the text
+  ...chapter('healthy-mix', `${PREMIX}/Editing/From Siddik.png`, { left: 0, top: 0, width: 3236, height: 2532 }, { left: 938, top: 0, width: 1424, height: 2532 })
 ];
+
+/** A chapter photo's wide and tall cuts (crops in source pixels), optionally from two files. */
+function chapter(name, file, wide, tall, tallFile = file, wideWidths = [960, 1600, 2400]) {
+  return [
+    { key: `chapter/${name}`, src: file, crop: wide, widths: wideWidths, quality: 74 },
+    { key: `chapter/${name}-tall`, src: tallFile, crop: tall, widths: [540, 900], quality: 74 }
+  ];
+}
 
 export const videos = [
   /* Customer & influencer reels (brief 12). Vertical 9:16, played on request only. */
@@ -114,25 +131,67 @@ export const videos = [
 ];
 
 /*
- * Home hero video, chosen by the client (Dec 2026): Pexels "Footage Of A Person Pouring Coffee In The Mug" (video 3772013),
- * Pexels License (free for commercial use, editing allowed, no attribution required). Download the 1920 x 1080 file from
+ * Home hero: the Coffeur brand film (client round 4, Dec 2026, "option A", after the client praised the brand video on
+ * zuscoffee.com). Edited from Coffeur's own Higgsfield clips (HIGGS_CLIPS, all vertical) and the pour the client chose
+ * earlier: Pexels "Footage Of A Person Pouring Coffee In The Mug" (video 3772013, Pexels License: free for commercial use,
+ * editing allowed, no attribution). Download its 1920 x 1080 file from
  * https://www.pexels.com/video/footage-of-a-person-pouring-coffee-in-the-mug-3772013/ to ../Stock/pexels-3772013/.
- * Top-down cup on a table: the centre 1440 x 1080 is kept (the page shows it in a box on the right of the hero), warmed
- * and brightened a little, trimmed to 2–13 s (before 2 s the cup is empty; after 13 s the pouring hand covers it) and
- * crossfaded into a loop. The still is the loop's first frame with the same crop and grade; phones get a 4:5 crop of it
- * and no video.
+ *
+ * Wide cut (laptops): the pour full frame, then three beats of three vertical clips side by side, so the vertical footage
+ * is shown at its own sharpness instead of being stretched to landscape. The left column is coffee-making close-ups (the
+ * headline sits over it), the middle and right columns are the brand moments. Tall cut (phones): one clip at a time.
+ * Each film crossfades its tail into its head, so it loops without a jump; its first frame is the still shown before it
+ * plays. The client asked to review the AI clips in context before launch (CONTENT-TODO).
+ *
+ * films: { key, still: { key, widths }, size: [w, h], fps, fade (s, between beats and around the loop), crf, gutter (px),
+ *   beats: [{ dur, full: { src, from, vf? } } | { dur, panels: [{ src, from, y? (crop anchor 0..1) }] }] }
  */
 const HERO_SRC = `${STOCK}/pexels-3772013/pexels-3772013-1920.mp4`;
 const HERO_LOOK = 'eq=contrast=1.12:saturation=1.16:brightness=0.02,colorbalance=rs=0.04:bs=-0.06:rm=0.03:bm=-0.05:rh=0.02:bh=-0.02';
-const HERO_IN = 2;
-const HERO_FADE = 1; // the first second after HERO_IN is crossfaded into the tail
-const HERO_START = HERO_IN + HERO_FADE; // source time of the loop's first frame
-export const loops = [
-  { key: 'film/hero-pour', src: HERO_SRC, vf: `crop=1440:1080:240:0,${HERO_LOOK}`, width: 1440, fps: 25, start: HERO_IN, end: 13, loopFade: HERO_FADE, crf: 25 }
+const clip = (id) => `${HIGGS_CLIPS}/Coffeur_${id}.mp4`;
+const LATTE_DARK = clip('Coffee_Education_20261201_06160ef3'); // latte art poured into a dark cup on green marble
+const LATTE_GREEN = clip('Coffee_Education_20261201_5e646076'); // latte art in a green cup
+const ICED_POUR = clip('Coffee_Education_20261201_fc82f4e4'); // espresso over ice
+const CUP_POUR = clip('Creative_20261129_521bc509'); // coffee poured into a Coffeur cup
+const BIRD_CUP = clip('Brand_Motion_20261130_bcb687a2'); // the bird lands on a cup and becomes the Coffeur cup
+const LOGO = clip('Brand_Motion_20261130_b600b864'); // the bird becomes the Coffeur logo
+const FRIENDS = clip('Concept_20261129_37bfd6d1'); // friends with Coffeur drinks outside a Coffeur café
+const BARISTA = clip('Creative_20261201_dce849aa'); // a barista in the green apron pours latte art
+const HEALTHY_MIX = clip('Premix_20261201_635608da'); // Coffeur Healthy Mix at home
+export const films = [
+  {
+    key: 'film/brand-wide',
+    still: { key: 'hero/brand-wide', widths: [960, 1440, 1920] },
+    size: [1920, 1080],
+    fps: 25,
+    fade: 0.7,
+    crf: 26,
+    gutter: 9,
+    beats: [
+      { dur: 5, full: { src: HERO_SRC, from: 3, vf: HERO_LOOK } },
+      { dur: 5, panels: [{ src: LATTE_DARK, from: 1 }, { src: CUP_POUR, from: 0.1 }, { src: BIRD_CUP, from: 3 }] },
+      { dur: 5, panels: [{ src: ICED_POUR, from: 1 }, { src: FRIENDS, from: 3 }, { src: BARISTA, from: 6 }] },
+      { dur: 5, panels: [{ src: LATTE_GREEN, from: 2 }, { src: HEALTHY_MIX, from: 0 }, { src: LOGO, from: 3.08 }] }
+    ]
+  },
+  {
+    key: 'film/brand-tall',
+    still: { key: 'hero/brand-tall', widths: [480, 720] },
+    size: [720, 1280],
+    fps: 25,
+    fade: 0.7,
+    crf: 27,
+    beats: [
+      { dur: 3.6, full: { src: CUP_POUR, from: 0.3 } },
+      { dur: 3.6, full: { src: FRIENDS, from: 3 } },
+      { dur: 3.6, full: { src: BARISTA, from: 6.5 } },
+      { dur: 3.6, full: { src: ICED_POUR, from: 1.5 } },
+      { dur: 3.6, full: { src: HEALTHY_MIX, from: 0.6 } },
+      { dur: 3.6, full: { src: LOGO, from: 4.4 } }
+    ]
+  }
 ];
 images.push(
-  { key: 'hero/pour', src: HERO_SRC, frame: HERO_START, vf: HERO_LOOK, crop: { left: 240, top: 0, width: 1440, height: 1080 }, widths: [720, 1080, 1440], quality: 80 },
-  { key: 'hero/pour-portrait', src: HERO_SRC, frame: HERO_START, vf: HERO_LOOK, crop: { left: 624, top: 0, width: 864, height: 1080 }, widths: [540, 864], quality: 80 },
   /* Coming soon range: Pexels stock stand-ins until Coffeur has its own product shots (ids in the file names) */
   { key: 'soon/tumbler', src: `${STOCK}/pexels-photos/pexels-7734743.jpg`, widths: [480, 800], aspect: '1:1', position: 'centre', quality: 78 },
   { key: 'soon/keychain', src: `${STOCK}/pexels-photos/pexels-15947229.jpg`, widths: [480, 800], aspect: '1:1', position: 'centre', quality: 78 },

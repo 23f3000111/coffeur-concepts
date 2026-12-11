@@ -1,5 +1,5 @@
 /**
- * Rendering budgets for the home story, and the maths that maps scroll progress to scenes.
+ * Rendering budgets for the home page's 3D bean map, and the maths that blends its scenes.
  * No three.js imports here, so it runs under node:test.
  */
 /*
@@ -35,27 +35,6 @@ export function median(list) {
   const a = [...list].sort((x, y) => x - y);
   const m = a.length >> 1;
   return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
-}
-
-/**
- * What the home story needs at scroll progress p (0..1, see scenePosition): the hero video plays while the welcome and
- * journey panels are up, a product photo takes the Healthy Mix panel, the 3D scene draws only once the beans start
- * gathering for the map, and scrolling this far builds it if the idle-time build has not yet.
- */
-export function storyPhase(p) {
-  return { video: p < 0.52, render3D: p >= 0.7, load3D: p >= 0.08 };
-}
-
-/**
- * The story's four panels scroll like a normal page over a sticky background. tops are the panels' offsets from the top
- * of the story; the result is a continuous panel index (1.5 = halfway from panel 1 to panel 2), clamped to 0..last.
- */
-export function scenePosition(y, tops) {
-  if (y <= tops[0]) return 0;
-  for (let i = 0; i < tops.length - 1; i++) {
-    if (y < tops[i + 1]) return i + (y - tops[i]) / (tops[i + 1] - tops[i]);
-  }
-  return tops.length - 1;
 }
 
 /** @param {{dpr:number, cores:number, mem:number, mobile:boolean, webgl2:boolean, width:number}} d */
@@ -96,7 +75,10 @@ export function smoothstep(a, b, x) {
 }
 export const lerp = (a, b, t) => a + (b - a) * t;
 
-/** The story has four scenes; panel i fills the screen at p = i / 3, so the hand-overs sit halfway between. */
+/**
+ * The 3D story's progress (0..1, from the journey: js/journey-math.js) is split into four scenes, as when it ran behind
+ * four story panels; only the last two now draw (beans gathering into the map), and the camera blends between them.
+ */
 export const SCENE_EDGES = [1 / 6, 1 / 2, 5 / 6];
 const HALF = 0.06;
 
