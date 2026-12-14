@@ -79,34 +79,34 @@
   "color": "#b8b8b8",
   "alpha": false
  },
- "film/brand-tall": {
-  "src": "/video/film/brand-tall.mp4",
-  "w": 720,
-  "h": 1280,
-  "duration": 17.4,
-  "bytes": 1564536
+ "film/hero-brew": {
+  "src": "/video/film/hero-brew.mp4",
+  "w": 1280,
+  "h": 676,
+  "duration": 16.9,
+  "bytes": 1326001
  },
- "film/brand-wide": {
-  "src": "/video/film/brand-wide.mp4",
-  "w": 1920,
-  "h": 1080,
-  "duration": 17.2,
-  "bytes": 3671343
+ "film/hero-brew-tall": {
+  "src": "/video/film/hero-brew-tall.mp4",
+  "w": 508,
+  "h": 676,
+  "duration": 16.9,
+  "bytes": 749997
  },
- "hero/brand-tall": {
-  "w": 720,
-  "h": 1280,
-  "src": "/img/hero/brand-tall-720.webp",
-  "srcset": "/img/hero/brand-tall-480.webp 480w, /img/hero/brand-tall-720.webp 720w",
-  "color": "#181808",
+ "hero/brew": {
+  "w": 1280,
+  "h": 676,
+  "src": "/img/hero/brew-1280.webp",
+  "srcset": "/img/hero/brew-640.webp 640w, /img/hero/brew-1280.webp 1280w",
+  "color": "#080808",
   "alpha": false
  },
- "hero/brand-wide": {
-  "w": 1920,
-  "h": 1080,
-  "src": "/img/hero/brand-wide-1440.webp",
-  "srcset": "/img/hero/brand-wide-960.webp 960w, /img/hero/brand-wide-1440.webp 1440w, /img/hero/brand-wide-1920.webp 1920w",
-  "color": "#685848",
+ "hero/brew-tall": {
+  "w": 508,
+  "h": 676,
+  "src": "/img/hero/brew-tall-508.webp",
+  "srcset": "/img/hero/brew-tall-508.webp 508w",
+  "color": "#484838",
   "alpha": false
  },
  "media/customer-drink": {
@@ -621,6 +621,14 @@
   "color": "#080808",
   "alpha": false
  },
+ "people/barista-drinks-soft": {
+  "w": 270,
+  "h": 480,
+  "src": "/img/people/barista-drinks-soft-270.webp",
+  "srcset": "/img/people/barista-drinks-soft-270.webp 270w",
+  "color": "#984818",
+  "alpha": false
+ },
  "people/barista-handoff": {
   "w": 1080,
   "h": 1920,
@@ -788,14 +796,6 @@
   "h": 960,
   "duration": 46,
   "bytes": 4337216
- },
- "reels/khaidir-adam": {
-  "src": "/video/reels/khaidir-adam.mp4",
-  "poster": "/video/reels/khaidir-adam-poster.webp",
-  "w": 540,
-  "h": 960,
-  "duration": 61,
-  "bytes": 2934168
  },
  "reels/koi-anak-maran": {
   "src": "/video/reels/koi-anak-maran.mp4",

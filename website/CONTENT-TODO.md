@@ -42,18 +42,14 @@ Brief 18: temporary placeholders are labelled and must be replaced before public
 
 ## Media used (confirm permission)
 
-- Customer and influencer videos come from the Drive folder **Content to Publish**. Creators named: Khaidir Adam,
-  Port Makan Malaya, Zulaeikha, Koi Anak Maran, Diari Melaka, Capik, Syok Wei, My Food Delivery.
+- Customer and influencer videos come from the Drive folder **Content to Publish**. Creators named: Port Makan
+  Malaya, Zulaeikha, Koi Anak Maran, Diari Melaka, Capik, Syok Wei, My Food Delivery. (The Khaidir Adam video was
+  removed at the client's request, Dec 2026.)
 - Testimonials are Healthy Mix buyer reviews from Coffeur's Shopee feedback images, quoted word for word.
-- The **home brand film** (Dec 2026) is cut from the Pexels clip Coffeur chose earlier ("Footage Of A Person Pouring
-  Coffee In The Mug", video 3772013, Pexels License: free for commercial use, no credit required) and Coffeur's own
-  Higgsfield AI clips. Please confirm the AI clips may be published (ids from the file names in the Drive's
-  `Full-Resolution Downloads/extracted`):
-  - Coffee_Education 06160ef3, 5e646076 and fc82f4e4 (latte art and iced pours).
-  - Creative 521bc509 (pour into a Coffeur cup) and dce849aa (barista in the green apron).
-  - Brand_Motion bcb687a2 (the bird becomes the Coffeur cup) and b600b864 (the bird becomes the logo).
-  - Concept 37bfd6d1 (friends outside a Coffeur café).
-  - Premix 635608da (Healthy Mix at home).
+- The **home hero video** (Dec 2026, round 5) is the "Coffee Brew" stock clip
+  (`Coffee-Brew-Stock-Video-Free-To-Use-HD-4K.mp4`, supplied as free to use). Please confirm where it comes from and
+  that its licence allows use on a commercial website. If a 1920 x 1080 or 4K copy exists, it would look sharper on
+  large screens (this file is 1280 x 676). It replaced the round 4 brand film made from Coffeur's AI clips.
 - Home photo chapters use the AEON Mall Shah Alam launch photos DSC06414 (kiosk sign) and DSC06451 (espresso bar), and
   the Healthy Mix AI scene `From Siddik.png`.
 - AI imagery from Coffeur's Drive, used as the client asked (please confirm the final selection, as the Higgsfield

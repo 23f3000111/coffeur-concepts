@@ -1,7 +1,7 @@
 # Coffeur website
 
 Production website for **Coffeur Sdn Bhd** (www.coffeur.com, "Till The Last Sip"). A static, multi-page site
-with a brand film, photo chapters and a sideways-scrolling journey ending on a 3D map on the home page, built from
+with a full-screen hero video, photo chapters and a sideways-scrolling journey ending on a 3D map on the home page, built from
 Coffeur's own brand assets, menu photography, outlet footage and company profile.
 
 | | |
@@ -62,31 +62,21 @@ in `src/content/asset-manifest.json`. To add a photo, add a line to `scripts/ass
 
 The cone ice cream photo is a render made for this site (`tools/softserve.html`) and is flagged for approval.
 
-### Home brand film
+### Home hero video
 
-The client asked for a brand video behind the home headline after seeing zuscoffee.com (Dec 2026). The film is cut
-by `npm run assets -- film/` (the `films` list in `scripts/assets.config.mjs`) from two sources:
+The client asked for a full-screen video behind the home headline after seeing zuscoffee.com (Dec 2026). Since round 5
+it is the "Coffee Brew" stock clip the user chose: an espresso shot pouring into a white cup
+(`Coffee-Brew-Stock-Video-Free-To-Use-HD-4K.mp4`, 17.9 s; despite its name the file is 1280 x 676). It is not in the
+repository: keep it in `../Stock/coffee-brew/`. (The round 4 brand film cut from Coffeur's AI clips is in git history.)
 
-- Coffeur's own AI clips (Drive: `05 - Website Content & References/Higgsfield - Website Creative References/
-  Full-Resolution Downloads/extracted`). They are all vertical (1080 x 1920).
-- The pour the client chose earlier: Pexels "Footage Of A Person Pouring Coffee In The Mug" (video 3772013, Pexels
-  License: free for commercial use, editing allowed, no credit required). It is not in the repository: download the
-  1920 x 1080 file from https://www.pexels.com/video/footage-of-a-person-pouring-coffee-in-the-mug-3772013/ to
-  `../Stock/pexels-3772013/pexels-3772013-1920.mp4`.
+`npm run assets -- film/` (the `films` list in `scripts/assets.config.mjs`) grades it with the warm look the earlier
+hero had and makes two cuts, each crossfading its end into its start so it loops (16.9 s):
 
-There are two cuts, each about 17 s, and each crossfades its end into its start so it loops:
+- `film/hero-brew`, for laptops: 1280 x 676, about 1.3 MB.
+- `film/hero-brew-tall`, for phones and tablets: a 3:4 cut around the cup and its two streams, 508 x 676, about 0.7 MB.
 
-- `film/brand-wide`, for laptops: 1920 x 1080, about 3.5 MB.
-  - The pour full frame, then three beats of three vertical clips side by side, with thin green gutters, so the
-    clips keep their own sharpness instead of being stretched.
-  - The left column is coffee-making close-ups, because the headline sits over it.
-  - The middle and right columns are the brand moments: a pour into a Coffeur cup, the bird becoming the Coffeur cup,
-    friends outside a Coffeur café, a barista in the green apron, Healthy Mix, and the logo.
-- `film/brand-tall`, for phones and tall windows: 720 x 1280, about 1.5 MB. Six of the same clips, one at a time,
-  ending on the logo.
-
-Each film's first frame is saved as its still (`hero/brand-wide`, `hero/brand-tall`). The page paints the still at once
-and fades the film in when it plays. The film loads after the page has settled, plays only while the hero is on screen,
+Each cut's first frame is saved as its still (`hero/brew`, `hero/brew-tall`). The page paints the still at once and
+fades the video in when it plays. The video loads after the page has settled, plays only while the hero is on screen,
 and is skipped for reduced motion and data saver.
 
 ### Home photo chapters
@@ -131,7 +121,7 @@ Coffeur's approval or real content. The full list is in `CONTENT-TODO.md`.
 
 ## How the home page moves
 
-**Hero film and photo chapters.** See "Home brand film" and "Home photo chapters" above.
+**Hero video and photo chapters.** See "Home hero video" and "Home photo chapters" above.
 
 **Our journey.** The journey (`initJourney` in `src/home.js`, maths in `src/js/journey-math.js`) works like this:
 

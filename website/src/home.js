@@ -1,13 +1,13 @@
 /**
  * Home page: everything from main.js, plus the three parts the client asked for after seeing zuscoffee.com (Dec 2026):
- *  - the hero's brand film, full screen behind the headline;
+ *  - the hero video, full screen behind the headline;
  *  - the photo chapters, which slide up over each other as the page scrolls (CSS; this file only fades their words in);
  *  - "Our journey", which stays on screen while the page's scroll moves its cards sideways, and ends on the 3D map of
  *    Malaysia that roasted beans gather into (three/story.js).
  *
  * Performance budget (the site used to stall integrated graphics): native scrolling (nothing here listens to the wheel
- * or touch; the sideways move is computed from the scroll position), one video at a time (the film pauses once the
- * hero leaves the screen), no CSS filters or blend modes over it, nothing drawn in WebGL until the map panel comes in,
+ * or touch; the sideways move is computed from the scroll position), one video at a time (the hero video pauses once
+ * the hero leaves the screen), no CSS filters or blend modes over it, nothing drawn in WebGL until the map panel comes in,
  * no environment map, and the canvas resolution adapts to the frame rate (three/quality.js).
  */
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -34,7 +34,7 @@ function whenSettled(cb) {
 }
 
 /*
- * The brand film: the wide cut on laptops, the tall cut on phones and tall windows (swapped if the window changes), loaded
+ * The hero video: the wide cut on laptops, the tall cut on phones and tall windows (swapped if the window changes), loaded
  * once the page has settled so the still stays the first thing to paint, faded in once it plays, and played only while
  * the hero is on screen and the tab is visible. Reduced motion and data saver keep the still.
  */

@@ -14,7 +14,7 @@
   color: var(--gold-hi);
 }
 
-/* ---------- Hero: the brand film fills the screen behind the headline ---------- */
+/* ---------- Hero: a full-screen video behind the headline ---------- */
 .home-hero {
   position: relative;
   display: flex;

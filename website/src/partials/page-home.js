@@ -37,16 +37,17 @@ function followBar() {
 }
 
 /*
- * Hero: the Coffeur brand film fills the screen behind the headline (client round 4, after the brand video on
- * zuscoffee.com). The still is the film's first frame, so it shows at once and the film fades in over it; home.js picks
- * the wide or tall cut and plays it only while the hero is on screen. See `films` in scripts/assets.config.mjs.
+ * Hero: a full-screen video behind the headline (client round 4, after the brand video on zuscoffee.com), since round 5
+ * the "Coffee Brew" espresso pour the user chose. The still is the video's first frame, so it shows at once and the video
+ * fades in over it; home.js picks the wide or tall cut and plays it only while the hero is on screen. See `films` in
+ * scripts/assets.config.mjs.
  */
 function hero() {
-  const wide = asset('film/brand-wide');
-  const tall = asset('film/brand-tall');
+  const wide = asset('film/hero-brew');
+  const tall = asset('film/hero-brew-tall');
   return `<section class="home-hero" data-hero aria-labelledby="home-title">
   <div class="home-hero__media" aria-hidden="true">
-    ${fullPicture('hero/brand-wide', 'hero/brand-tall', { priority: true })}
+    ${fullPicture('hero/brew', 'hero/brew-tall', { priority: true })}
     <video class="home-hero__film" data-hero-film muted loop playsinline preload="none" data-src-wide="${wide.src}" data-src-tall="${tall.src}"></video>
   </div>
   <div class="container home-hero__content">

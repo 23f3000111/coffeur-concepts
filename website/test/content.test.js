@@ -55,6 +55,11 @@ test('every reel has a video and poster in the manifest', () => {
   for (const r of reels) assert.ok(has(r.video), r.video);
 });
 
+test('the Khaidir Adam reel is gone from the gallery, the home page and the assets (client, Dec 2026)', () => {
+  assert.deepEqual(reels.filter((r) => /khaidir/i.test(`${r.id} ${r.title} ${r.video}`)).map((r) => r.id), []);
+  assert.deepEqual(Object.keys(manifest).filter((k) => /khaidir/i.test(k)), []);
+});
+
 test('pipeline sites have coordinates inside Peninsular Malaysia', () => {
   for (const s of pipeline.sites) {
     assert.ok(s.lat > 1.2 && s.lat < 6.8 && s.lng > 99.5 && s.lng < 104.6, s.name);

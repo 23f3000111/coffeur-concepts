@@ -240,7 +240,7 @@ function buildVideo(spec) {
     });
 }
 
-/* ---------- 5. Brand films (home hero, see `films` in assets.config.mjs) ---------- */
+/* ---------- 5. Films (home hero video, see `films` in assets.config.mjs) ---------- */
 const num = (n) => Number(n).toFixed(3);
 
 /**

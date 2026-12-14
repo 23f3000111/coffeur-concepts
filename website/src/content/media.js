@@ -3,7 +3,6 @@
  * photos from the AEON Mall Shah Alam launch shoot and Coffeur's own posts.
  */
 export const reels = [
-  { id: 'khaidir-adam', title: 'Khaidir Adam tries the menu', source: 'Influencer', video: 'reels/khaidir-adam' },
   { id: 'port-makan-malaya', title: 'Port Makan Malaya: cake, croffle and coffee', source: 'Influencer', video: 'reels/port-makan-malaya' },
   { id: 'zulaeikha', title: "Zulaeikha's Coffeur taste test", source: 'Influencer', video: 'reels/zulaeikha' },
   { id: 'koi-anak-maran', title: 'Koi Anak Maran visits Coffeur', source: 'Influencer', video: 'reels/koi-anak-maran' },

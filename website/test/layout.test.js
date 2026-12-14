@@ -64,11 +64,12 @@ test('a staging build (SITE_NOINDEX) keeps every page out of search results', ()
 
 const home = () => render('page', 'home');
 
-test('the home hero is a full-screen film with both cuts and its social links', () => {
+test('the home hero plays the coffee brew video (both cuts) and keeps its social links', () => {
   const html = home();
   const hero = html.slice(html.indexOf('data-hero'), html.indexOf('class="chapters"'));
-  assert.match(hero, /data-src-wide="\/video\/film\/brand-wide\.mp4"/);
-  assert.match(hero, /data-src-tall="\/video\/film\/brand-tall\.mp4"/);
+  assert.match(hero, /data-src-wide="\/video\/film\/hero-brew\.mp4"/);
+  assert.match(hero, /data-src-tall="\/video\/film\/hero-brew-tall\.mp4"/);
+  assert.doesNotMatch(hero, /brand-(wide|tall)/);
   for (const name of ['Facebook', 'Instagram', 'TikTok', 'YouTube']) assert.ok(hero.includes(`aria-label="Coffeur on ${name}"`), name);
 });
 
@@ -106,6 +107,16 @@ test('every outlet card opens a map with directions, and the page carries the ou
 });
 
 test('Careers and Contact open with a full-height picture hero', () => {
-  assert.match(render('page', 'careers'), /class="page-hero page-hero--side page-hero--portrait/);
+  assert.match(render('page', 'careers'), /class="page-hero page-hero--side /);
   assert.match(render('page', 'contact'), /class="page-hero page-hero--side page-hero--portrait/);
+});
+
+test('the careers hero shows the whole barista photo, cups included, with a soft fill towards the copy', () => {
+  const html = render('page', 'careers');
+  const hero = html.slice(html.indexOf('<section class="page-hero'), html.indexOf('</section>'));
+  assert.match(hero, /class="page-hero page-hero--side page-hero--fit/);
+  const ambient = hero.match(/<img(?=[^>]*class="page-hero__ambient")(?=[^>]*alt="")[^>]*>/);
+  assert.ok(ambient, 'blurred fill image');
+  assert.doesNotMatch(ambient[0], /background-color/, 'no colour placeholder: the fill fades into the green');
+  assert.match(hero, /<div class="page-hero__frame"><img[^>]*alt="A smiling Coffeur barista/);
 });

@@ -196,8 +196,9 @@ ${pageHero({
   actions: btn('See open roles', '#roles') + btn('Apply now', '#apply', { variant: 'ghost' }),
   side: 'people/barista-drinks',
   sideAlt: 'A smiling Coffeur barista in a green apron presenting three iced drinks at the counter',
-  sidePos: '50% 3%',
-  sidePortrait: true
+  // The client asked to see the three cups again (Dec 2026): the photo is shown whole from face to counter
+  sidePos: '50% 12%',
+  sideFit: true
 })}
 <section class="section section--tight on-light" aria-labelledby="why-work-title">
   <div class="container">

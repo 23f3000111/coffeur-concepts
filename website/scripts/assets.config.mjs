@@ -63,6 +63,8 @@ export const images = [
   photo('people/barista-serve', `${AEON}/DSC06524.jpg`),
   // Careers and Contact heroes: stills from Coffeur's own AI clips (Higgsfield), portrait 1080 x 1920
   { key: 'people/barista-drinks', src: `${HIGGS_CLIPS}/Coffeur_Creative_20261129_24964626.mp4`, frame: 11.4, widths: [540, 1080], quality: 82 },
+  // A blurred copy of the same still fills the space between the Careers copy and the photo on wide screens (client, Dec 2026)
+  { key: 'people/barista-drinks-soft', src: `${HIGGS_CLIPS}/Coffeur_Creative_20261129_24964626.mp4`, frame: 11.4, vf: 'gblur=sigma=40,eq=brightness=-0.06', widths: [270], quality: 70 },
   { key: 'people/barista-handoff', src: `${HIGGS_CLIPS}/Coffeur_Cafe_Concept_20261130_8fe24246.mp4`, frame: 0.8, widths: [540, 1080], quality: 82 },
 
   /* Community / media */
@@ -107,7 +109,6 @@ export const videos = [
     ['coffee-music', '01. Coffee Music.mp4'],
     ['simple-trick', '02. Simple Trick.mp4'],
     ['lunas', '03. LUNAS.mp4'],
-    ['khaidir-adam', '04. Khaidir Adam Video 1.mp4'],
     ['port-makan-malaya', '05. Port Makan Malaya.mp4'],
     ['zulaeikha', '06. zulaeikha.mp4'],
     ['community', '07. Download (6).mp4'],
@@ -131,64 +132,38 @@ export const videos = [
 ];
 
 /*
- * Home hero: the Coffeur brand film (client round 4, Dec 2026, "option A", after the client praised the brand video on
- * zuscoffee.com). Edited from Coffeur's own Higgsfield clips (HIGGS_CLIPS, all vertical) and the pour the client chose
- * earlier: Pexels "Footage Of A Person Pouring Coffee In The Mug" (video 3772013, Pexels License: free for commercial use,
- * editing allowed, no attribution). Download its 1920 x 1080 file from
- * https://www.pexels.com/video/footage-of-a-person-pouring-coffee-in-the-mug-3772013/ to ../Stock/pexels-3772013/.
- *
- * Wide cut (laptops): the pour full frame, then three beats of three vertical clips side by side, so the vertical footage
- * is shown at its own sharpness instead of being stretched to landscape. The left column is coffee-making close-ups (the
- * headline sits over it), the middle and right columns are the brand moments. Tall cut (phones): one clip at a time.
- * Each film crossfades its tail into its head, so it loops without a jump; its first frame is the still shown before it
- * plays. The client asked to review the AI clips in context before launch (CONTENT-TODO).
+ * Home hero video (client round 5, Dec 2026): the "Coffee Brew" stock clip the user chose
+ * (Coffee-Brew-Stock-Video-Free-To-Use-HD-4K.mp4, kept in ../Stock/coffee-brew/; despite its name the file is 1280 x 676,
+ * 17.9 s), an espresso shot pouring into a white cup. It replaces the round 4 brand film cut from Coffeur's AI clips (in git
+ * history). Graded with the warm look the earlier Pexels hero had. The wide cut keeps the file's own size, for laptops; the
+ * tall cut is 3:4 around the cup, for phones and tablets. Each film crossfades its tail into its head, so it loops without
+ * a jump; its first frame is the still shown before it plays.
  *
  * films: { key, still: { key, widths }, size: [w, h], fps, fade (s, between beats and around the loop), crf, gutter (px),
  *   beats: [{ dur, full: { src, from, vf? } } | { dur, panels: [{ src, from, y? (crop anchor 0..1) }] }] }
  */
-const HERO_SRC = `${STOCK}/pexels-3772013/pexels-3772013-1920.mp4`;
+const HERO_SRC = `${STOCK}/coffee-brew/Coffee-Brew-Stock-Video-Free-To-Use-HD-4K.mp4`;
 const HERO_LOOK = 'eq=contrast=1.12:saturation=1.16:brightness=0.02,colorbalance=rs=0.04:bs=-0.06:rm=0.03:bm=-0.05:rh=0.02:bh=-0.02';
-const clip = (id) => `${HIGGS_CLIPS}/Coffeur_${id}.mp4`;
-const LATTE_DARK = clip('Coffee_Education_20261201_06160ef3'); // latte art poured into a dark cup on green marble
-const LATTE_GREEN = clip('Coffee_Education_20261201_5e646076'); // latte art in a green cup
-const ICED_POUR = clip('Coffee_Education_20261201_fc82f4e4'); // espresso over ice
-const CUP_POUR = clip('Creative_20261129_521bc509'); // coffee poured into a Coffeur cup
-const BIRD_CUP = clip('Brand_Motion_20261130_bcb687a2'); // the bird lands on a cup and becomes the Coffeur cup
-const LOGO = clip('Brand_Motion_20261130_b600b864'); // the bird becomes the Coffeur logo
-const FRIENDS = clip('Concept_20261129_37bfd6d1'); // friends with Coffeur drinks outside a Coffeur café
-const BARISTA = clip('Creative_20261201_dce849aa'); // a barista in the green apron pours latte art
-const HEALTHY_MIX = clip('Premix_20261201_635608da'); // Coffeur Healthy Mix at home
 export const films = [
   {
-    key: 'film/brand-wide',
-    still: { key: 'hero/brand-wide', widths: [960, 1440, 1920] },
-    size: [1920, 1080],
+    key: 'film/hero-brew',
+    still: { key: 'hero/brew', widths: [640, 1280] },
+    size: [1280, 676],
     fps: 25,
-    fade: 0.7,
-    crf: 26,
-    gutter: 9,
-    beats: [
-      { dur: 5, full: { src: HERO_SRC, from: 3, vf: HERO_LOOK } },
-      { dur: 5, panels: [{ src: LATTE_DARK, from: 1 }, { src: CUP_POUR, from: 0.1 }, { src: BIRD_CUP, from: 3 }] },
-      { dur: 5, panels: [{ src: ICED_POUR, from: 1 }, { src: FRIENDS, from: 3 }, { src: BARISTA, from: 6 }] },
-      { dur: 5, panels: [{ src: LATTE_GREEN, from: 2 }, { src: HEALTHY_MIX, from: 0 }, { src: LOGO, from: 3.08 }] }
-    ]
+    fade: 1,
+    crf: 23,
+    beats: [{ dur: 17.9, full: { src: HERO_SRC, from: 0, vf: HERO_LOOK } }]
   },
   {
-    key: 'film/brand-tall',
-    still: { key: 'hero/brand-tall', widths: [480, 720] },
-    size: [720, 1280],
+    key: 'film/hero-brew-tall',
+    still: { key: 'hero/brew-tall', widths: [508] },
+    size: [508, 676],
     fps: 25,
-    fade: 0.7,
-    crf: 27,
-    beats: [
-      { dur: 3.6, full: { src: CUP_POUR, from: 0.3 } },
-      { dur: 3.6, full: { src: FRIENDS, from: 3 } },
-      { dur: 3.6, full: { src: BARISTA, from: 6.5 } },
-      { dur: 3.6, full: { src: ICED_POUR, from: 1.5 } },
-      { dur: 3.6, full: { src: HEALTHY_MIX, from: 0.6 } },
-      { dur: 3.6, full: { src: LOGO, from: 4.4 } }
-    ]
+    fade: 1,
+    crf: 23,
+    // The cup and its two streams drift between 49% and 67% of the frame's width as the camera moves; the cut is
+    // centred on 60%, so phones (which show the middle of it) keep both streams in view
+    beats: [{ dur: 17.9, full: { src: HERO_SRC, from: 0, vf: `${HERO_LOOK},crop=508:676:514:0` } }]
   }
 ];
 images.push(
