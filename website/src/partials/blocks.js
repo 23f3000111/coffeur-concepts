@@ -8,19 +8,18 @@ import { esc, icon, img, ph, btn, logo, asset } from './helpers.js';
  * Inner page hero. Variants: plain, with a media card (media), with a full-bleed photo (photo), or full height with a
  * picture filling the right side and blending into the green (side: an image key, sideAlt, sidePos = object-position),
  * the look of the home hero, used where the client asked for a hero that "covers the full page with a blend".
- * sideFit keeps a portrait picture whole enough to show its subject (face to counter) in a frame on the right, and fills
- * the rest of the right half with its blurred copy (`<side>-soft` in the manifest) that fades into the green.
+ * sideFit keeps a portrait picture whole enough to show its subject (face to hands) in a portrait box on the right that
+ * fades into the plain green beside the copy. sideTop (0 to 1, default 0.5) is how much the top of the picture is shaded
+ * so the header stays readable over a bright one.
  */
-export function pageHero({ crumb, title, lead, actions = '', after = '', media = '', photo, photoAlt = '', side, sideAlt = '', sidePos = '50% 50%', sidePortrait = false, sideFit = false, sideHtml = '', cls = '' }) {
+export function pageHero({ crumb, title, lead, actions = '', after = '', media = '', photo, photoAlt = '', side, sideAlt = '', sidePos = '50% 50%', sideFit = false, sideTop, sideHtml = '', cls = '' }) {
   const crumbs = crumb
     ? `<nav aria-label="Breadcrumb"><ol class="crumbs" role="list"><li><a href="/">Home</a></li><li aria-current="page">${esc(crumb)}</li></ol></nav>`
     : '';
   const copy = `${crumbs}<h1 class="display">${title}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}${actions ? `<div class="btn-row">${actions}</div>` : ''}${after}`;
   if (side || sideHtml) {
-    const picture = side && img(side, { alt: sideAlt, priority: true, sizes: '(max-width: 759px) 100vw, 58vw' });
-    const inner = sideFit ? `${img(`${side}-soft`, { cls: 'page-hero__ambient', placeholder: false })}<div class="page-hero__frame">${picture}</div>` : picture;
-    const box = sideHtml || `<div class="page-hero__side" style="--side-pos:${sidePos}">${inner}</div>`;
-    return `<section class="page-hero page-hero--side${sidePortrait ? ' page-hero--portrait' : ''}${sideFit ? ' page-hero--fit' : ''} ${cls}">
+    const box = sideHtml || `<div class="page-hero__side" style="--side-pos:${sidePos}${sideTop ? `;--side-top:${sideTop}` : ''}">${img(side, { alt: sideAlt, priority: true, sizes: '(max-width: 759px) 100vw, 58vw' })}</div>`;
+    return `<section class="page-hero page-hero--side${sideFit ? ' page-hero--fit' : ''} ${cls}">
   ${box}
   <div class="container"><div class="page-hero__copy">${copy}</div></div>
 </section>`;

@@ -23,14 +23,6 @@
   "color": "#d8c8b8",
   "alpha": false
  },
- "about/team-aeon": {
-  "w": 1600,
-  "h": 1067,
-  "src": "/img/about/team-aeon-1024.webp",
-  "srcset": "/img/about/team-aeon-640.webp 640w, /img/about/team-aeon-1024.webp 1024w, /img/about/team-aeon-1600.webp 1600w",
-  "color": "#c8b8a8",
-  "alpha": false
- },
  "chapter/espresso-bar": {
   "w": 2400,
   "h": 1350,
@@ -549,14 +541,6 @@
   "color": "#d8b898",
   "alpha": false
  },
- "outlets/aeon-arch": {
-  "w": 1600,
-  "h": 1067,
-  "src": "/img/outlets/aeon-arch-1024.webp",
-  "srcset": "/img/outlets/aeon-arch-640.webp 640w, /img/outlets/aeon-arch-1024.webp 1024w, /img/outlets/aeon-arch-1600.webp 1600w",
-  "color": "#b8c8c8",
-  "alpha": false
- },
  "outlets/aeon-front": {
   "w": 1600,
   "h": 1067,
@@ -581,12 +565,28 @@
   "color": "#b8a888",
   "alpha": false
  },
+ "outlets/aeon-seating": {
+  "w": 1080,
+  "h": 720,
+  "src": "/img/outlets/aeon-seating-1080.webp",
+  "srcset": "/img/outlets/aeon-seating-540.webp 540w, /img/outlets/aeon-seating-1080.webp 1080w",
+  "color": "#b8b898",
+  "alpha": false
+ },
  "outlets/aeon-sign": {
   "w": 1600,
   "h": 1067,
   "src": "/img/outlets/aeon-sign-1024.webp",
   "srcset": "/img/outlets/aeon-sign-640.webp 640w, /img/outlets/aeon-sign-1024.webp 1024w, /img/outlets/aeon-sign-1600.webp 1600w",
   "color": "#b8b8b8",
+  "alpha": false
+ },
+ "outlets/kiosk-couple": {
+  "w": 1365,
+  "h": 1706,
+  "src": "/img/outlets/kiosk-couple-900.webp",
+  "srcset": "/img/outlets/kiosk-couple-480.webp 480w, /img/outlets/kiosk-couple-900.webp 900w, /img/outlets/kiosk-couple-1365.webp 1365w",
+  "color": "#c8c8b8",
   "alpha": false
  },
  "outlets/kuala-lipis": {
@@ -613,28 +613,20 @@
   "color": "#080808",
   "alpha": false
  },
+ "outlets/petrol-station": {
+  "w": 810,
+  "h": 1080,
+  "src": "/img/outlets/petrol-station-810.webp",
+  "srcset": "/img/outlets/petrol-station-480.webp 480w, /img/outlets/petrol-station-810.webp 810w",
+  "color": "#085828",
+  "alpha": false
+ },
  "people/barista-drinks": {
   "w": 1080,
   "h": 1920,
   "src": "/img/people/barista-drinks-1080.webp",
   "srcset": "/img/people/barista-drinks-540.webp 540w, /img/people/barista-drinks-1080.webp 1080w",
   "color": "#080808",
-  "alpha": false
- },
- "people/barista-drinks-soft": {
-  "w": 270,
-  "h": 480,
-  "src": "/img/people/barista-drinks-soft-270.webp",
-  "srcset": "/img/people/barista-drinks-soft-270.webp 270w",
-  "color": "#984818",
-  "alpha": false
- },
- "people/barista-handoff": {
-  "w": 1080,
-  "h": 1920,
-  "src": "/img/people/barista-handoff-1080.webp",
-  "srcset": "/img/people/barista-handoff-540.webp 540w, /img/people/barista-handoff-1080.webp 1080w",
-  "color": "#d89858",
   "alpha": false
  },
  "people/barista-serve": {
@@ -691,6 +683,14 @@
   "src": "/img/people/crew-5-400.webp",
   "srcset": "/img/people/crew-5-400.webp 400w",
   "color": "#c8c8b8",
+  "alpha": false
+ },
+ "people/friends-coffeur": {
+  "w": 1080,
+  "h": 1920,
+  "src": "/img/people/friends-coffeur-1080.webp",
+  "srcset": "/img/people/friends-coffeur-540.webp 540w, /img/people/friends-coffeur-1080.webp 1080w",
+  "color": "#d8c8b8",
   "alpha": false
  },
  "premix/box-scene": {

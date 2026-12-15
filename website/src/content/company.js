@@ -72,14 +72,13 @@ export const formats = [
     id: 'petrol',
     title: 'Petrol station café',
     text: 'Convenient café concept designed for motorists, travellers and surrounding communities.',
-    img: null,
-    icon: 'fuel'
+    img: 'outlets/petrol-station'
   },
   {
     id: 'kiosk',
     title: 'Kiosk / pop-up outlet',
     text: 'Flexible and mobile setup ideal for events, exhibitions and short-term activations.',
-    img: 'outlets/aeon-arch'
+    img: 'outlets/kiosk-couple'
   }
 ];
 

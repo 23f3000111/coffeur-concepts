@@ -16,6 +16,7 @@ const PREMIX = `${DRIVE}/02 - Product Photos & Information/Coffeur Premix`;
 const SOCIAL = `${DRIVE}/05 - Website Content & References/Content to Publish`;
 const HIGGS = `${DRIVE}/05 - Website Content & References/Higgsfield - Website Creative References`;
 const HIGGS_CLIPS = `${HIGGS}/Full-Resolution Downloads/extracted`;
+const WHATSAPP = `${DRIVE}/06 - WhatsApp 2026-12-14`; // photos the client sent by WhatsApp (round 6)
 const UI = 'UI Images';
 const STOCK = 'Stock'; // Pexels originals (git-ignored), see README
 const OLD = 'assets/img';
@@ -36,7 +37,17 @@ export const images = [
   photo('outlets/aeon-sign', `${AEON}/DSC06414.jpg`),
   photo('outlets/aeon-motion', `${AEON}/DSC06403.jpg`),
   photo('outlets/aeon-front', `${AEON}/DSC06392.jpg`), // Outlets hero: the kiosk sign, sharp and without passers-by
-  photo('outlets/aeon-arch', `${AEON}/DSC06510.jpg`),
+  // Replaces a launch photo of customers at the kiosk (DSC06510), at the client's request; cropped to keep the couple
+  // and the whole COFFEUR sign
+  {
+    key: 'outlets/kiosk-couple',
+    src: `${WHATSAPP}/WhatsApp Image 2026-12-14 at 8.28.07 PM.jpeg`,
+    crop: { left: 530, top: 0, width: 1365, height: 1706 },
+    widths: [480, 900, 1365],
+    quality: 76
+  },
+  photo('outlets/aeon-seating', `${WHATSAPP}/WhatsApp Image 2026-12-14 at 8.26.01 PM.jpeg`, { widths: [540, 1080] }),
+  photo('outlets/petrol-station', `${WHATSAPP}/WhatsApp Image 2026-12-14 at 8.25.56 PM.jpeg`, { widths: [480, 810] }),
   photo('outlets/mutiara-damansara', `${UI}/724313243_1029124063206763_6019655692962644595_n.jpg`, { aspect: '3:4' }),
   // Frame from Coffeur's Lunas video; cropped above the TikTok watermark in the lower right.
   {
@@ -55,7 +66,6 @@ export const images = [
   photo('about/home-station', `${DOCX}/image25.jpg`, { widths: [480, 800] }),
   photo('about/first-machine', `${DOCX}/image26.jpg`, { widths: [480, 800] }),
   photo('about/first-counter', `${DOCX}/image17.jpg`, { widths: [480, 800] }),
-  photo('about/team-aeon', `${AEON}/DSC06456.jpg`),
 
   /* People */
   ...[1, 2, 3, 4, 5].map((n) => ({ key: `people/crew-${n}`, src: `${OLD}/crew-${n}.webp`, widths: [400], aspect: '3:4', quality: 80 })),
@@ -63,9 +73,8 @@ export const images = [
   photo('people/barista-serve', `${AEON}/DSC06524.jpg`),
   // Careers and Contact heroes: stills from Coffeur's own AI clips (Higgsfield), portrait 1080 x 1920
   { key: 'people/barista-drinks', src: `${HIGGS_CLIPS}/Coffeur_Creative_20261129_24964626.mp4`, frame: 11.4, widths: [540, 1080], quality: 82 },
-  // A blurred copy of the same still fills the space between the Careers copy and the photo on wide screens (client, Dec 2026)
-  { key: 'people/barista-drinks-soft', src: `${HIGGS_CLIPS}/Coffeur_Creative_20261129_24964626.mp4`, frame: 11.4, vf: 'gblur=sigma=40,eq=brightness=-0.06', widths: [270], quality: 70 },
-  { key: 'people/barista-handoff', src: `${HIGGS_CLIPS}/Coffeur_Cafe_Concept_20261130_8fe24246.mp4`, frame: 0.8, widths: [540, 1080], quality: 82 },
+  // The client asked for someone smiling at the camera on Contact (Dec 2026)
+  { key: 'people/friends-coffeur', src: `${HIGGS_CLIPS}/Coffeur_Concept_20261129_37bfd6d1.mp4`, frame: 9.9, widths: [540, 1080], quality: 82 },
 
   /* Community / media */
   photo('media/customers-smile', `${AEON}/DSC06549.jpg`),

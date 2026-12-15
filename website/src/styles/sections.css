@@ -125,35 +125,24 @@
   inset: 0;
   background:
     var(--side-fade, linear-gradient(90deg, var(--night) 0%, rgb(var(--night-rgb) / 0.72) 16%, rgb(var(--night-rgb) / 0.3) 36%, rgb(var(--night-rgb) / 0.08) 56%, transparent 72%)),
-    linear-gradient(180deg, rgb(var(--night-rgb) / 0.5) 0%, transparent 22%, transparent 82%, rgb(var(--night-rgb) / 0.55) 100%);
+    linear-gradient(180deg, rgb(var(--night-rgb) / var(--side-top, 0.5)) 0%, transparent 22%, transparent 82%, rgb(var(--night-rgb) / 0.55) 100%);
 }
 /*
- * Careers (client, Dec 2026: "zoom out so we can see the 3 glasses, fade till the green box"). The photo sits in a
- * portrait frame on the right, tall enough to show the barista's face and all three cups; a blurred copy of it fills
- * the rest of the right half and fades into the green beside the copy. The fades are masks, so the photo itself is not
- * darkened.
+ * Careers and Contact (client, Dec 2026: "zoom out so we can see the 3 glasses", then "the space looks bad" about a
+ * blurred copy of the photo that filled the gap). The photo sits whole in a portrait box on the right, as tall as the
+ * hero, and fades into the plain green beside the copy. The fade is a mask, so the photo itself is not darkened.
  */
 .page-hero--fit .page-hero__side {
   --side-fade: none;
-}
-.page-hero--fit .page-hero__ambient {
-  position: absolute;
-  inset: 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.55) 32%, rgb(0 0 0 / 0.85) 64%);
-  mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.55) 32%, rgb(0 0 0 / 0.85) 64%);
-}
-.page-hero--fit .page-hero__frame {
-  position: absolute;
-  top: 0;
-  right: 0;
-  height: 100%;
+  width: auto;
+  height: 100%; /* stays full height when max-width narrows the box */
+  max-width: 52%;
   aspect-ratio: 0.74;
-  max-width: 100%;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%);
-  mask-image: linear-gradient(90deg, transparent, #000 9%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.5) 4%, rgb(0 0 0 / 0.88) 8%, #000 12%);
+  mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.5) 4%, rgb(0 0 0 / 0.88) 8%, #000 12%);
 }
-/* On narrower laptop windows the frame reaches under the copy: the copy wraps sooner instead of covering a cup
-   (frame's left edge = the screen less the frame's width, less the copy's own left edge and a gap) */
+/* On narrower laptop windows the photo reaches under the copy: the copy wraps sooner instead of covering a face or a cup
+   (photo's left edge = the screen less the photo's width, less the copy's own left edge and a gap) */
 .page-hero--side.page-hero--fit .page-hero__copy {
   max-width: min(620px, calc(100vw - min(52vw, 74svh) - max(var(--gutter), (100vw - var(--container)) / 2) - 32px));
 }
@@ -177,18 +166,15 @@
   .page-hero__side::after {
     background: linear-gradient(180deg, rgb(var(--night-rgb) / 0.45) 0%, transparent 24%, transparent 50%, var(--night) 100%);
   }
-  /* Phones already show the cups: the photo fills the top, as on the other pages */
+  /* Phones show the whole photo at the top, as on the other pages */
   .page-hero--side.page-hero--fit .page-hero__copy {
     max-width: 620px;
   }
-  .page-hero--fit .page-hero__frame {
-    left: 0;
+  .page-hero--fit .page-hero__side {
+    max-width: none;
     aspect-ratio: auto;
     -webkit-mask-image: none;
     mask-image: none;
-  }
-  .page-hero--fit .page-hero__ambient {
-    display: none;
   }
 }
 .crumbs {

@@ -238,10 +238,12 @@ ${pageHero({
   title: 'Contact Coffeur',
   lead: 'Questions, feedback, media or partnerships: we would like to hear from you.',
   actions: btn('Send us a message', '#message') + btn('Call us', `tel:${site.phone}`, { variant: 'ghost', iconName: 'phone' }),
-  side: 'people/barista-handoff',
-  sideAlt: 'A Coffeur barista in a green apron and cap handing over a coffee at the counter',
-  sidePos: '55% 2%',
-  sidePortrait: true
+  // The client asked for someone smiling at the camera (Dec 2026)
+  side: 'people/friends-coffeur',
+  sideAlt: 'Two friends smiling at the camera outside a Coffeur café, one holding out an iced Coffeur coffee',
+  sidePos: '50% 0%',
+  sideFit: true,
+  sideTop: 0.85
 })}
 <section class="section on-light" aria-label="Contact details and form">
   <div class="container enquire__grid">

@@ -123,7 +123,7 @@ const JOURNEY_PHOTOS = [
   ['about/home-station', 'The first Coffeur barista station, set up at home'],
   ['about/first-counter', 'An early Coffeur counter'],
   ['outlets/lunas-counter', 'The Coffeur counter in Lunas'],
-  ['about/team-aeon', 'The Coffeur team at the launch of the AEON Mall Shah Alam kiosk']
+  ['outlets/aeon-seating', 'The Coffeur kiosk at AEON Mall Shah Alam, with customers seated beside it']
 ];
 
 function journey() {

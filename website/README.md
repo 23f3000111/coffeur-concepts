@@ -94,7 +94,10 @@ each picture fills the top of its chapter, above the text.
 ### Other photography
 
 - Careers and Contact heroes: stills from Coffeur's own AI clips (Drive: Higgsfield folder, `Coffeur_Creative_…24964626`
-  at 11.4 s and `Coffeur_Cafe_Concept_…8fe24246` at 0.8 s).
+  at 11.4 s, and `Coffeur_Concept_…37bfd6d1` at 9.9 s, two friends smiling at the camera outside a Coffeur café). Both
+  are shown whole in a portrait box on the right (`sideFit` in `pageHero`), fading into the green.
+- The petrol station and kiosk format photos and the 2025 journey photo were sent by the client on WhatsApp (14 Dec 2026)
+  and are kept in `../Client Drive/06 - WhatsApp 2026-12-14/` (git-ignored).
 - Healthy Mix: Coffeur's AI product scenes from the Drive's `Coffeur Premix/Editing` folder (hero, pack cards, home).
 - Coming soon (tumbler, keychain, coffee beans): Pexels stock photos 7734743, 15947229 and 33417741 as stand-ins,
   kept in `../Stock/pexels-photos/` (git-ignored) and flagged in review mode until Coffeur has its own products.

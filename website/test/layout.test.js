@@ -79,6 +79,13 @@ test('three photo chapters follow the hero, each with its heading', () => {
   for (const h of ['Homegrown in Pahang.', 'Consistent in every cup.', 'Café taste, anywhere.']) assert.ok(html.includes(h), h);
 });
 
+test('the 2025 journey card shows the kiosk photo the client chose, not the team photo (privacy, Dec 2026)', () => {
+  const html = home();
+  const card = html.slice(html.indexOf('journey__year">2025<') - 900, html.indexOf('journey__year">2025<'));
+  assert.match(card, /outlets\/aeon-seating/);
+  assert.doesNotMatch(html, /team-aeon/);
+});
+
 test('the journey runs 2022 to 2027 and ends on the map, with an SVG fallback', () => {
   const html = home();
   const j = html.slice(html.indexOf('data-journey'));
@@ -106,17 +113,18 @@ test('every outlet card opens a map with directions, and the page carries the ou
   }
 });
 
-test('Careers and Contact open with a full-height picture hero', () => {
-  assert.match(render('page', 'careers'), /class="page-hero page-hero--side /);
-  assert.match(render('page', 'contact'), /class="page-hero page-hero--side page-hero--portrait/);
+test('Careers and Contact show a whole portrait photo beside the copy, without a blurred fill', () => {
+  for (const id of ['careers', 'contact']) {
+    const html = render('page', id);
+    const hero = html.slice(html.indexOf('<section class="page-hero'), html.indexOf('</section>'));
+    assert.match(hero, /class="page-hero page-hero--side page-hero--fit/, id);
+    assert.equal((hero.match(/<img /g) || []).length, 1, `${id}: one photo, no blurred copy behind it`);
+  }
+  assert.match(render('page', 'careers'), /alt="A smiling Coffeur barista/);
 });
 
-test('the careers hero shows the whole barista photo, cups included, with a soft fill towards the copy', () => {
-  const html = render('page', 'careers');
-  const hero = html.slice(html.indexOf('<section class="page-hero'), html.indexOf('</section>'));
-  assert.match(hero, /class="page-hero page-hero--side page-hero--fit/);
-  const ambient = hero.match(/<img(?=[^>]*class="page-hero__ambient")(?=[^>]*alt="")[^>]*>/);
-  assert.ok(ambient, 'blurred fill image');
-  assert.doesNotMatch(ambient[0], /background-color/, 'no colour placeholder: the fill fades into the green');
-  assert.match(hero, /<div class="page-hero__frame"><img[^>]*alt="A smiling Coffeur barista/);
+test('the Contact photo shows people smiling at the camera (client, Dec 2026)', () => {
+  const contact = render('page', 'contact');
+  assert.match(contact, /alt="Two friends smiling at the camera/);
+  assert.doesNotMatch(contact, /barista-handoff/);
 });

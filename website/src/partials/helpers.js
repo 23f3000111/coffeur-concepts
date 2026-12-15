@@ -24,8 +24,8 @@ export const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
 /** ` data-placeholder="…"` when there is a reason, else ''. Outlined on the page with ?review. */
 export const ph = (reason) => (reason ? ` data-placeholder="${esc(reason)}"` : '');
 
-/** Responsive <img> from the asset manifest. While it loads it shows its main colour, unless placeholder is false. */
-export function img(key, { alt = '', sizes = '100vw', cls = '', priority = false, placeholder = true } = {}) {
+/** Responsive <img> from the asset manifest. */
+export function img(key, { alt = '', sizes = '100vw', cls = '', priority = false } = {}) {
   const a = asset(key);
   const attrs = [
     `src="${a.src}"`,
@@ -37,7 +37,7 @@ export function img(key, { alt = '', sizes = '100vw', cls = '', priority = false
     priority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"',
     'decoding="async"',
     cls && `class="${cls}"`,
-    placeholder && !a.alpha && `style="background-color:${a.color}"`
+    !a.alpha && `style="background-color:${a.color}"`
   ];
   return `<img ${attrs.filter(Boolean).join(' ')}>`;
 }

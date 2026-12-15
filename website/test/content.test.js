@@ -40,6 +40,18 @@ test('no outlet lists opening hours', () => {
   for (const o of outlets) assert.equal(/\b(\d{1,2}(am|pm)|hours?)\b/i.test(JSON.stringify(o)), false, o.id);
 });
 
+test('every outlet format has a photo: petrol station and kiosk use the ones the client sent (Dec 2026)', () => {
+  const byId = Object.fromEntries(formats.map((f) => [f.id, f.img]));
+  assert.equal(byId.petrol, 'outlets/petrol-station');
+  assert.equal(byId.kiosk, 'outlets/kiosk-couple');
+  assert.ok(formats.every((f) => f.img));
+});
+
+test('photos the client asked to remove are gone from the site (Dec 2026)', () => {
+  // two launch-day photos of people (DSC06456, DSC06510) and the earlier Contact hero
+  for (const key of ['about/team-aeon', 'outlets/aeon-arch', 'people/barista-handoff']) assert.ok(!has(key), key);
+});
+
 test('outlet, format and product images exist in the manifest', () => {
   const keys = [
     ...outlets.map((o) => o.img),

@@ -38,7 +38,7 @@ Brief 18: temporary placeholders are labelled and must be replaced before public
 | 19 | **Privacy notice** (PDPA 2010): a draft for Coffeur's legal adviser to review | Privacy |
 | 20 | The "How it started" 2022 details (home recipes, samples, spare-room barista station) come from the earlier About page | About |
 | 21 | Home **photo chapter headings**: "Homegrown in Pahang.", "Consistent in every cup." and "Café taste, anywhere." (the text under them is from the company profile) | Home |
-| 22 | Home **journey photos by year**: 2022 the home barista station, 2023 the early Coffeur counter (earlier About page), 2024 the Lunas counter, 2025 the AEON Mall Shah Alam launch. Please confirm each photo belongs to its year | Home |
+| 22 | Home **journey photos by year**: 2022 the home barista station, 2023 the early Coffeur counter (earlier About page), 2024 the Lunas counter, 2025 the AEON Mall Shah Alam kiosk (photo chosen by the client, Dec 2026). Please confirm each photo belongs to its year | Home |
 
 ## Media used (confirm permission)
 
@@ -54,8 +54,10 @@ Brief 18: temporary placeholders are labelled and must be replaced before public
   the Healthy Mix AI scene `From Siddik.png`.
 - AI imagery from Coffeur's Drive, used as the client asked (please confirm the final selection, as the Higgsfield
   notes request): the Careers hero (barista with three drinks, Higgsfield clip 24964626) and the Contact hero
-  (barista handing over a cup, Higgsfield clip 8fe24246); the Healthy Mix hero, pack cards and home section
+  (two friends smiling outside a Coffeur café, Higgsfield clip 37bfd6d1); the Healthy Mix hero, pack cards and home section
   (`Coffeur Premix/Editing` product scenes). Healthy Mix lifestyle images come from Coffeur's Shopee image set.
+- Removed at the client's request (Dec 2026): the AEON launch team photo (DSC06456) and a kiosk photo (DSC06510),
+  both showing people. The petrol station and kiosk photos came from the client on WhatsApp.
 - Coming soon (tumbler, keychain, coffee beans) shows Pexels stock photos as stand-ins (ids 7734743, 15947229,
   33417741). They are not Coffeur products: replace them with Coffeur product photography before launch.
 - Outlet maps search for the mall or street of each outlet. Coffeur should confirm each outlet's exact address or
