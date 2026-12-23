@@ -25,6 +25,16 @@ npm run preview    # serve dist/ at http://localhost:4173
 
 Upload the contents of `dist/` to the web host. That folder is the whole website.
 
+### Vercel (www.coffeur.com)
+
+The Vercel project's Root Directory is `website`; everything else is in `vercel.json`. A push to `main` runs the tests,
+then builds and publishes `dist/`. No environment variables are needed: without `SITE_BASE` and `SITE_NOINDEX` the
+pages are indexable. `vercel.json` also:
+
+- sends the previous WordPress site's addresses (shop, product, cart, account, privacy policy) to the matching new page.
+  Use `/(.*)` in these rules, not `/:path*`, which misses addresses that end in a slash;
+- sets caching and security headers. `geolocation=(self)` must stay: the outlet map's "Route from my location" needs it.
+
 ### GitHub Pages (staging preview)
 
 Every push to `main` runs `.github/workflows/deploy-pages.yml`: it installs, runs the tests, builds with

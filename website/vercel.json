@@ -1,0 +1,38 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm test && npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/coffeur-premix-kopi-pilihan-anda-bila-bila-masa/", "destination": "/products/", "permanent": true },
+    { "source": "/product/(.*)", "destination": "/products/", "permanent": true },
+    { "source": "/product-category/(.*)", "destination": "/products/", "permanent": true },
+    { "source": "/shop/(.*)", "destination": "/products/", "permanent": true },
+    { "source": "/cart/", "destination": "/products/", "permanent": false },
+    { "source": "/checkout/(.*)", "destination": "/products/", "permanent": false },
+    { "source": "/my-account/(.*)", "destination": "/products/", "permanent": false },
+    { "source": "/privacy-policy-coffeur/", "destination": "/privacy/", "permanent": true },
+    { "source": "/wp-sitemap.xml", "destination": "/sitemap.xml", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(self)" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/(img|video|brand)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+    }
+  ]
+}

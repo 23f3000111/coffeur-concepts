@@ -29,21 +29,19 @@ export const socials = [
   { id: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@coffeur', icon: 'si-youtube' }
 ];
 
-/* Marketplace links for Healthy Mix (brief 07). URLs not supplied yet. */
+/* Marketplace links for Healthy Mix (brief 07): the product pages Coffeur's previous website linked to. */
 export const shops = [
   {
     id: 'shopee',
     label: 'Shopee',
-    url: 'https://shopee.com.my/search?keyword=coffeur%20healthy%20mix',
-    icon: 'si-shopee',
-    placeholder: 'Shopee store link to be supplied by Coffeur (currently a Shopee search)'
+    url: 'https://shopee.com.my/product/24422276/29724690540',
+    icon: 'si-shopee'
   },
   {
     id: 'tiktok-shop',
     label: 'TikTok Shop',
-    url: 'https://www.tiktok.com/@coffeurofficial',
-    icon: 'si-tiktok',
-    placeholder: 'TikTok Shop link to be supplied by Coffeur (currently the TikTok profile)'
+    url: 'https://www.tiktok.com/view/product/1731073987715303028',
+    icon: 'si-tiktok'
   }
 ];
 

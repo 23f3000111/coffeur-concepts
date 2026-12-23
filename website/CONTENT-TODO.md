@@ -7,8 +7,8 @@ Brief 18: temporary placeholders are labelled and must be replaced before public
 
 | # | Item | Where | Now |
 |---|---|---|---|
-| 1 | Official **Shopee** store / product link | Home, Premix & FMCG, chat | A Shopee search for "coffeur healthy mix" |
-| 2 | Official **TikTok Shop** link | Home, Premix & FMCG, chat | Coffeur's TikTok profile |
+| 1 | Official **Shopee** store / product link | Home, Premix & FMCG, chat | Set (Dec 2026): the Shopee product page the previous coffeur.com linked to. Please open it once to confirm |
+| 2 | Official **TikTok Shop** link | Home, Premix & FMCG, chat | Set (Dec 2026): the TikTok Shop product the previous coffeur.com linked to. Please open it once to confirm |
 | 3 | **Halo Delivery** logo and ordering link | Footer, Menu, Outlets | Name shown with a bike icon, not clickable |
 | 4 | **App Store / Google Play** links and launch date | Home, footer | Marked "Coming soon"; buttons not clickable (brief 15) |
 | 5 | Google Apps Script **form URL** | `src/content/site.js` → `formEndpoint` | Forms in preview mode (see `backend/README.md`) |
