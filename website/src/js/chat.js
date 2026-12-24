@@ -26,7 +26,7 @@ const ANSWERS = {
     ]
   },
   invest: {
-    text: 'Coffeur runs 4 outlets today and targets 10 outlets in 2026 and 50 in 2027. These are plans and projections based on current strategies. Investors can reach our team through the enquiry form.',
+    text: 'Coffeur runs 5 outlets today and targets 10 outlets in 2026 and 50 in 2027. These are plans and projections based on current strategies. Investors can reach our team through the enquiry form.',
     links: [['Investor enquiry', '/business-opportunities/?type=investor#enquire']]
   },
   premix: {

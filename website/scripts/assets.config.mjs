@@ -3,6 +3,7 @@
  * Images: { key, src, widths, aspect?, crop?, position?, quality?, frame? (video still at seconds) }
  *   aspect  'w:h'  → centre-crop (or `position`) to that ratio before resizing
  *   crop    { left, top, width, height } in source pixels, applied first
+ *   tone    { lift, gain: [r, g, b] } brightens the midtones, then balances the colour
  *   vf      ffmpeg filters for a video still (frame), applied before crop
  * Videos: { key, src, vf, crf, maxSeconds?, start?, poster (seconds) }
  * Films (home hero): see `films` below.
@@ -29,8 +30,16 @@ export const images = [
   ...menuItems
     .filter((m) => m.file)
     .map((m) => ({ key: m.img, src: `${MENU}/${m.file}`, widths: [360, 720, 1080], aspect: '1:1', quality: 78 })),
-  /* Cone ice cream: developer render (brief 05 allows developer-supplied imagery), made with tools/softserve.html */
-  { key: 'menu/soft-serve-cone', src: 'website/tools/renders/soft-serve-cone.png', widths: [360, 720, 1080], aspect: '1:1', quality: 80 },
+  /* Cone ice cream: a real photo (Pexels 1739347) in place of our 3D render, which looked artificial beside the others (client,
+     Dec 2026). Cropped above the hand and brightened to the beige of the menu photos. */
+  {
+    key: 'menu/cone-ice-cream',
+    src: `${STOCK}/pexels-photos/pexels-1739347.jpg`,
+    crop: { left: 250, top: 560, width: 2020, height: 2020 },
+    tone: { lift: 1.32, gain: [1.08, 1.02, 0.97] },
+    widths: [360, 720, 1080],
+    quality: 80
+  },
 
   /* Outlets */
   photo('outlets/aeon-kiosk', `${AEON}/DSC06393.jpg`),
@@ -71,8 +80,9 @@ export const images = [
   ...[1, 2, 3, 4, 5].map((n) => ({ key: `people/crew-${n}`, src: `${OLD}/crew-${n}.webp`, widths: [400], aspect: '3:4', quality: 80 })),
   photo('people/baristas-grinders', `${AEON}/DSC06417.jpg`),
   photo('people/barista-serve', `${AEON}/DSC06524.jpg`),
-  // Careers and Contact heroes: stills from Coffeur's own AI clips (Higgsfield), portrait 1080 x 1920
-  { key: 'people/barista-drinks', src: `${HIGGS_CLIPS}/Coffeur_Creative_20261129_24964626.mp4`, frame: 11.4, widths: [540, 1080], quality: 82 },
+  // Careers hero: the wide version the user supplied (24 Dec 2026), so the page fills like the others
+  { key: 'people/barista-counter', src: `${UI}/Barista presenting three drinks at the cafe.png`, widths: [836, 1254, 1672], quality: 80 },
+  // Contact hero: a still from Coffeur's own AI clips (Higgsfield), portrait 1080 x 1920
   // The client asked for someone smiling at the camera on Contact (Dec 2026)
   { key: 'people/friends-coffeur', src: `${HIGGS_CLIPS}/Coffeur_Concept_20261129_37bfd6d1.mp4`, frame: 9.9, widths: [540, 1080], quality: 82 },
 

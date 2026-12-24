@@ -113,7 +113,7 @@ ${pageHero({
   <div class="container footprint-grid">
     <div class="split__copy">
       <h2 class="h2" id="map-heading">Growing across Malaysia</h2>
-      <p class="lead">4 outlets today, 10 targeted for 2026 and 50 for 2027. Want Coffeur in your area? Our licensing partners make it happen.</p>
+      <p class="lead">5 outlets today, 10 targeted for 2026 and 50 for 2027. Want Coffeur in your area? Our licensing partners make it happen.</p>
       <div class="btn-row">${btn('Bring Coffeur to your area', '/business-opportunities/?type=licensing#enquire')}</div>
       <p class="small muted">Targets are Coffeur’s plans and projections based on current strategies.</p>
     </div>
@@ -194,11 +194,10 @@ ${pageHero({
   title: 'Careers at Coffeur',
   lead: 'Coffeur is growing, and so are the teams behind every cup. Find a role at our outlets or head office and apply online.',
   actions: btn('See open roles', '#roles') + btn('Apply now', '#apply', { variant: 'ghost' }),
-  side: 'people/barista-drinks',
-  sideAlt: 'A smiling Coffeur barista in a green apron presenting three iced drinks at the counter',
-  // The client asked to see the three cups again (Dec 2026): the photo is shown whole from face to counter
-  sidePos: '50% 12%',
-  sideFit: true
+  // A wide photo, so it fills the right side like Outlets and Premix; the face and all three cups stay in view
+  side: 'people/barista-counter',
+  sideAlt: 'A smiling Coffeur barista in a green apron behind the counter, presenting three iced Coffeur drinks',
+  sidePos: '50% 50%'
 })}
 <section class="section section--tight on-light" aria-labelledby="why-work-title">
   <div class="container">

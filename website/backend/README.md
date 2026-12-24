@@ -8,29 +8,18 @@ Google account, so Coffeur keeps full control of the data and there is no monthl
 Until this is set up, the forms run in **preview mode**: they validate and show a reference number, and say
 clearly that nothing was sent.
 
-## One-time setup (about 15 minutes)
+## One-time setup (about 5 minutes)
 
-1. **Create the sheet.** In Coffeur's Google Drive, create a Google Sheet named `Coffeur website leads`.
-   Copy its ID from the address bar (the long text between `/d/` and `/edit`).
-2. **Create the CV folder.** Create a Drive folder named `Coffeur job applications (CVs)`. Share it only with
-   HR. Copy its ID from the address bar (the text after `/folders/`).
-3. **Create the script.** In the sheet, open **Extensions → Apps Script**. Delete the sample code and paste the
-   contents of `apps-script/Code.gs`. Save.
-4. **Add the settings.** In Apps Script, open **Project Settings → Script properties** and add:
-
-   | Property | Value |
-   |---|---|
-   | `SHEET_ID` | the sheet ID from step 1 |
-   | `CV_FOLDER_ID` | the folder ID from step 2 |
-   | `BUSINESS_EMAIL` | who receives licensing, investor, trade enquiries and chat leads |
-   | `HR_EMAIL` | who receives job applications |
-   | `GENERAL_EMAIL` | who receives contact-form messages |
-
-5. **Deploy.** Click **Deploy → New deployment → Web app**. Set *Execute as*: **Me**, and *Who has access*:
-   **Anyone**. Authorise the requested permissions (Sheets, Drive, Mail). Copy the **Web app URL**
-   (it ends in `/exec`).
-6. **Connect the website.** Open `website/src/content/site.js`, paste the URL into `formEndpoint`, then rebuild
-   and redeploy the site (`npm run build`).
+1. **Open the editor.** Sign in to **Coffeur's** Google account (the emails are sent from it, and it keeps the leads and
+   CVs), then open https://script.new.
+2. **Paste the script.** Delete the sample code, paste the contents of `apps-script/Code.gs` and save. All emails go to
+   info@coffeur.com; to use other addresses, change `INBOXES` at the top first.
+3. **Run `setup`.** Choose `setup` in the toolbar, click **Run** and approve the permissions (Sheets, Drive, Mail). It
+   creates the sheet `Coffeur website leads` and the private folder `Coffeur job applications (CVs)`, and sends a test
+   email. Share the CV folder only with HR.
+4. **Deploy.** Click **Deploy → New deployment → Web app**. Set *Execute as*: **Me**, and *Who has access*: **Anyone**.
+   Copy the **Web app URL** (it ends in `/exec`).
+5. **Connect the website.** Open `website/src/content/site.js`, paste the URL into `formEndpoint`, and push to `main`.
 
 ## Test before launch (brief 09)
 

@@ -162,6 +162,11 @@ async function buildImage(spec) {
   if (spec.crop) base = base.extract(spec.crop);
   if (spec.trim) base = base.trim({ threshold: 1 });
   let buf = await base.toBuffer();
+  if (spec.tone) {
+    // Lift the midtones first, then balance the colour (sharp applies them in a fixed order within one pipeline)
+    buf = await sharp(buf).gamma(1, spec.tone.lift).toBuffer();
+    buf = await sharp(buf).linear(spec.tone.gain, [0, 0, 0]).toBuffer();
+  }
   let meta = await sharp(buf).metadata();
   if (spec.aspect) {
     const [aw, ah] = spec.aspect.split(':').map(Number);

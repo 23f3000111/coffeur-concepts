@@ -97,15 +97,15 @@ const croffle = [
   ['croffle-pistachio', 'Pistachio Croffle', '06. Pistachio.jpeg']
 ].map(([id, name, file]) => ({ id, name, cat: 'croffle', file: `05. Croffle  - Aryzta/${file}` }));
 
-/* Developer-supplied imagery (brief 05 allows this for ice cream): a 3D render made for this site. */
+/* Stock photo (Pexels 1739347) until Coffeur has a photo of its own cone; brief 05 allows supplied imagery for ice cream. */
 const iceCream = [
   {
     id: 'soft-serve-cone',
     name: 'Soft-serve Cone',
     cat: 'ice-cream',
     file: null,
-    img: 'menu/soft-serve-cone',
-    placeholder: 'Ice cream flavours and photo to be confirmed by Coffeur (image is a developer render)'
+    img: 'menu/cone-ice-cream',
+    placeholder: 'Ice cream flavours and photo to be confirmed by Coffeur (stock photo, shown with nuts)'
   }
 ];
 

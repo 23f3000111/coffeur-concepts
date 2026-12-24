@@ -261,6 +261,14 @@
   "color": "#d8a878",
   "alpha": false
  },
+ "menu/cone-ice-cream": {
+  "w": 1080,
+  "h": 1080,
+  "src": "/img/menu/cone-ice-cream-720.webp",
+  "srcset": "/img/menu/cone-ice-cream-360.webp 360w, /img/menu/cone-ice-cream-720.webp 720w, /img/menu/cone-ice-cream-1080.webp 1080w",
+  "color": "#c8a888",
+  "alpha": false
+ },
  "menu/cookies-chocolate": {
   "w": 1080,
   "h": 1080,
@@ -493,14 +501,6 @@
   "color": "#c8a888",
   "alpha": false
  },
- "menu/soft-serve-cone": {
-  "w": 1080,
-  "h": 1080,
-  "src": "/img/menu/soft-serve-cone-720.webp",
-  "srcset": "/img/menu/soft-serve-cone-360.webp 360w, /img/menu/soft-serve-cone-720.webp 720w, /img/menu/soft-serve-cone-1080.webp 1080w",
-  "color": "#e8d8b8",
-  "alpha": false
- },
  "menu/spanish-latte": {
   "w": 1080,
   "h": 1080,
@@ -621,11 +621,11 @@
   "color": "#085828",
   "alpha": false
  },
- "people/barista-drinks": {
-  "w": 1080,
-  "h": 1920,
-  "src": "/img/people/barista-drinks-1080.webp",
-  "srcset": "/img/people/barista-drinks-540.webp 540w, /img/people/barista-drinks-1080.webp 1080w",
+ "people/barista-counter": {
+  "w": 1672,
+  "h": 941,
+  "src": "/img/people/barista-counter-1254.webp",
+  "srcset": "/img/people/barista-counter-836.webp 836w, /img/people/barista-counter-1254.webp 1254w, /img/people/barista-counter-1672.webp 1672w",
   "color": "#080808",
   "alpha": false
  },

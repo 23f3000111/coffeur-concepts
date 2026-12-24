@@ -46,7 +46,7 @@ export const homeBeginnings = [
 
 /* Figures: profile pages 3 and 5. */
 export const numbers = [
-  { value: 4, suffix: '', label: 'Active outlets serving customers every day' },
+  { value: 5, suffix: '', label: 'Active outlets serving customers every day' },
   { value: 20, suffix: 'K+', label: 'Customers in our growing community database' },
   { value: 600, suffix: 'K+', label: 'Followers across our social media channels' },
   { value: 10, suffix: '', label: 'Outlets targeted for 2026' },

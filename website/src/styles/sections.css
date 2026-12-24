@@ -128,8 +128,8 @@
     linear-gradient(180deg, rgb(var(--night-rgb) / var(--side-top, 0.5)) 0%, transparent 22%, transparent 82%, rgb(var(--night-rgb) / 0.55) 100%);
 }
 /*
- * Careers and Contact (client, Dec 2026: "zoom out so we can see the 3 glasses", then "the space looks bad" about a
- * blurred copy of the photo that filled the gap). The photo sits whole in a portrait box on the right, as tall as the
+ * Contact, for a portrait photo (client, Dec 2026: "the space looks bad" about a blurred copy of the photo that filled
+ * the gap; Careers used this too until it got a wide photo). The photo sits whole in a portrait box on the right, as tall as the
  * hero, and fades into the plain green beside the copy. The fade is a mask, so the photo itself is not darkened.
  */
 .page-hero--fit .page-hero__side {

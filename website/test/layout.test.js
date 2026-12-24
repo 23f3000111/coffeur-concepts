@@ -94,11 +94,16 @@ test('the journey runs 2022 to 2027 and ends on the map, with an SVG fallback', 
   assert.match(j, /data-count="50"/);
   assert.match(j, /data-story-canvas/);
   assert.match(j, /class="journey__svgmap/);
-  assert.ok(j.indexOf('4 outlets today.') > j.indexOf('journey__year">2027<'));
+  assert.ok(j.indexOf('5 outlets today.') > j.indexOf('journey__year">2027<'));
+  assert.match(j, /Active outlets<\/dt><dd data-count="5">5</);
 });
 
 test('the old story and the duplicate about block are gone', () => {
   assert.doesNotMatch(home(), /data-story(?!-canvas)|story__panel|home-about/);
+});
+
+test('no page still says four outlets (the client: 5 outlets today, Dec 2026)', () => {
+  for (const p of ['home', 'about', 'business-opportunities', 'outlets']) assert.doesNotMatch(render('page', p), /\b(4|four) (active )?outlets\b/i, p);
 });
 
 test('every outlet card opens a map with directions, and the page carries the outlet data for it', () => {
@@ -113,14 +118,21 @@ test('every outlet card opens a map with directions, and the page carries the ou
   }
 });
 
-test('Careers and Contact show a whole portrait photo beside the copy, without a blurred fill', () => {
-  for (const id of ['careers', 'contact']) {
-    const html = render('page', id);
-    const hero = html.slice(html.indexOf('<section class="page-hero'), html.indexOf('</section>'));
-    assert.match(hero, /class="page-hero page-hero--side page-hero--fit/, id);
-    assert.equal((hero.match(/<img /g) || []).length, 1, `${id}: one photo, no blurred copy behind it`);
-  }
-  assert.match(render('page', 'careers'), /alt="A smiling Coffeur barista/);
+const heroOf = (id) => {
+  const html = render('page', id);
+  return html.slice(html.indexOf('<section class="page-hero'), html.indexOf('</section>'));
+};
+
+test('Contact shows a whole portrait photo beside the copy, without a blurred fill', () => {
+  assert.match(heroOf('contact'), /class="page-hero page-hero--side page-hero--fit/);
+  assert.equal((heroOf('contact').match(/<img /g) || []).length, 1, 'one photo, no blurred copy behind it');
+});
+
+test('the Careers photo fills the right side like the other pages (client, 24 Dec 2026)', () => {
+  assert.match(heroOf('careers'), /class="page-hero page-hero--side/);
+  assert.doesNotMatch(heroOf('careers'), /page-hero--fit/);
+  assert.match(heroOf('careers'), /people\/barista-counter/);
+  assert.match(heroOf('careers'), /alt="A smiling Coffeur barista/);
 });
 
 test('the Contact photo shows people smiling at the camera (client, Dec 2026)', () => {

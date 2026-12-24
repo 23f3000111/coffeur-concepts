@@ -336,7 +336,7 @@ ${pageHero({
     ${sectionHead({
       id: 'footprint-title',
       title: 'Our footprint and where we are heading',
-      lead: '4 active outlets today, 10 targeted for 2026 and 50 for 2027, through strategic locations, scalable formats and long-term partnerships.'
+      lead: '5 active outlets today, 10 targeted for 2026 and 50 for 2027, through strategic locations, scalable formats and long-term partnerships.'
     })}
     <div class="footprint-grid">${footprintMap()}${footprintLists()}</div>
     <div style="margin-top:40px">${stats(company.numbers, { note: company.targetsNote })}</div>

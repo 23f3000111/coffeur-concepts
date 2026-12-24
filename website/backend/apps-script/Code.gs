@@ -8,13 +8,15 @@
  *   4. emails the right team, and
  *   5. emails the visitor a confirmation with their reference number.
  *
- * Set these in Project Settings → Script properties (see backend/README.md):
- *   SHEET_ID        ID of the Google Sheet that stores leads
- *   CV_FOLDER_ID    ID of the private Drive folder for CVs
- *   BUSINESS_EMAIL  who receives licensing / investor / trade enquiries and chat leads
- *   HR_EMAIL        who receives job applications
- *   GENERAL_EMAIL   who receives contact-form messages
+ * First use: run setup() once from the editor, then deploy as a web app (see backend/README.md).
  */
+
+/** Who receives the emails. To change an address, edit it here and run setup() again. */
+const INBOXES = {
+  BUSINESS_EMAIL: 'info@coffeur.com', // licensing, investor and trade enquiries, and chat leads
+  HR_EMAIL: 'info@coffeur.com', // job applications
+  GENERAL_EMAIL: 'info@coffeur.com' // contact-form messages
+};
 
 const FORMS = {
   enquiry: {
@@ -51,6 +53,29 @@ const MAX_CV_BYTES = 5 * 1024 * 1024;
 const CV_TYPES = /\.(pdf|docx?)$/i;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_FIELD = 2000;
+
+/**
+ * Creates the leads sheet and the private CV folder in this Google account, saves the settings (Script properties) and
+ * emails every inbox above to prove that mail arrives. Safe to run again: it keeps the sheet and folder it made.
+ */
+function setup() {
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('SHEET_ID')) props.setProperty('SHEET_ID', SpreadsheetApp.create('Coffeur website leads').getId());
+  if (!props.getProperty('CV_FOLDER_ID')) props.setProperty('CV_FOLDER_ID', DriveApp.createFolder('Coffeur job applications (CVs)').getId());
+  props.setProperties(INBOXES);
+
+  const sheetId = props.getProperty('SHEET_ID');
+  Object.keys(FORMS).forEach((k) => tab(sheetId, FORMS[k]));
+  const sheetUrl = SpreadsheetApp.openById(sheetId).getUrl();
+  const folderUrl = DriveApp.getFolderById(props.getProperty('CV_FOLDER_ID')).getUrl();
+  const to = Object.keys(INBOXES).map((k) => INBOXES[k]).filter((v, i, all) => all.indexOf(v) === i).join(',');
+  MailApp.sendEmail({
+    to,
+    subject: 'Coffeur website forms: test email',
+    htmlBody: `<p>Emails from the website forms will arrive in this inbox.</p><p><a href="${sheetUrl}">Leads sheet</a><br><a href="${folderUrl}">CV folder</a></p>`
+  });
+  console.log(`Done. Test email sent to ${to}. Leads sheet: ${sheetUrl}`);
+}
 
 function doGet() {
   return json({ ok: true, service: 'coffeur-leads' });

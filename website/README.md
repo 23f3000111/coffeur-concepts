@@ -70,7 +70,8 @@ web-sized WebP images, compressed MP4 videos, the logo SVGs, favicons and the sh
 in `src/content/asset-manifest.json`. To add a photo, add a line to `scripts/assets.config.mjs`, run
 `npm run assets`, then reference its key from the content files.
 
-The cone ice cream photo is a render made for this site (`tools/softserve.html`) and is flagged for approval.
+The cone ice cream photo is a stock photo (Pexels 1739347, kept in `../Stock/pexels-photos/`), brightened to match the menu
+photos. It replaced a 3D render (`tools/softserve.html`) that looked artificial beside them (client, Dec 2026).
 
 ### Home hero video
 
@@ -103,9 +104,11 @@ each picture fills the top of its chapter, above the text.
 
 ### Other photography
 
-- Careers and Contact heroes: stills from Coffeur's own AI clips (Drive: Higgsfield folder, `Coffeur_Creative_…24964626`
-  at 11.4 s, and `Coffeur_Concept_…37bfd6d1` at 9.9 s, two friends smiling at the camera outside a Coffeur café). Both
-  are shown whole in a portrait box on the right (`sideFit` in `pageHero`), fading into the green.
+- Careers hero: `../UI Images/Barista presenting three drinks at the cafe.png`, a wide picture supplied on 24 Dec 2026, so
+  it fills the right side like Outlets and Premix.
+- Contact hero: a still from Coffeur's own AI clips (Drive: Higgsfield folder, `Coffeur_Concept_…37bfd6d1` at 9.9 s, two
+  friends smiling at the camera outside a Coffeur café), shown whole in a portrait box on the right (`sideFit` in
+  `pageHero`), fading into the green.
 - The petrol station and kiosk format photos and the 2025 journey photo were sent by the client on WhatsApp (14 Dec 2026)
   and are kept in `../Client Drive/06 - WhatsApp 2026-12-14/` (git-ignored).
 - Healthy Mix: Coffeur's AI product scenes from the Drive's `Coffeur Premix/Editing` folder (hero, pack cards, home).

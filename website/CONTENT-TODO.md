@@ -29,12 +29,13 @@ Brief 18: temporary placeholders are labelled and must be replaced before public
 | 10 | Short **descriptions of each outlet** | Home, Outlets |
 | 11 | A **current photo of Kuala Lipis**; the site uses a 2022 photo from the earlier About page | Home, Outlets, About (formats) |
 | 12 | **Dayabumi** "coming soon" wording; confirm it may be announced | Home, Outlets |
+| 12a | The site says **5 outlets today** (client, 24 Dec 2026) but lists four open outlets plus Dayabumi "coming soon". Which is the fifth? Name, state, photo and Google Maps pin | Home, Outlets |
 | 13 | Publishing the **named expansion pipeline** (Kota Bharu, Petronas Sungai Ranggam, Seremban 2, Kulai, MyTown / Pavilion Bukit Jalil, The Mines, Ipoh, Pasar Seni) | Business opportunities |
 | 14 | **Open roles** on the careers page (barista, outlet supervisor, kiosk crew, business development executive) | Careers |
 | 15 | **Investment budget ranges** in the enquiry form | Business opportunities |
 | 16 | **FAQ answers** | Business opportunities |
 | 17 | **Instant coffee production / OEM** offer | About, Premix & FMCG |
-| 18 | **Cone ice cream** flavours, and a real photo if available (the site uses a 3D render made for it, which brief 05 allows) | Menu |
+| 18 | **Cone ice cream** flavours, and a photo of Coffeur's own cone if available (the site uses a Pexels stock photo of a cone with nuts) | Menu |
 | 19 | **Privacy notice** (PDPA 2010): a draft for Coffeur's legal adviser to review | Privacy |
 | 20 | The "How it started" 2022 details (home recipes, samples, spare-room barista station) come from the earlier About page | About |
 | 21 | Home **photo chapter headings**: "Homegrown in Pahang.", "Consistent in every cup." and "Café taste, anywhere." (the text under them is from the company profile) | Home |
@@ -53,7 +54,7 @@ Brief 18: temporary placeholders are labelled and must be replaced before public
 - Home photo chapters use the AEON Mall Shah Alam launch photos DSC06414 (kiosk sign) and DSC06451 (espresso bar), and
   the Healthy Mix AI scene `From Siddik.png`.
 - AI imagery from Coffeur's Drive, used as the client asked (please confirm the final selection, as the Higgsfield
-  notes request): the Careers hero (barista with three drinks, Higgsfield clip 24964626) and the Contact hero
+  notes request): the Careers hero (barista with three drinks, picture supplied 24 Dec 2026) and the Contact hero
   (two friends smiling outside a Coffeur café, Higgsfield clip 37bfd6d1); the Healthy Mix hero, pack cards and home section
   (`Coffeur Premix/Editing` product scenes). Healthy Mix lifestyle images come from Coffeur's Shopee image set.
 - Removed at the client's request (Dec 2026): the AEON launch team photo (DSC06456) and a kiosk photo (DSC06510),

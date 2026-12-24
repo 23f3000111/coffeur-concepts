@@ -173,7 +173,7 @@ function journey() {
         <canvas class="journey__canvas" data-story-canvas aria-hidden="true"></canvas>
         <div class="journey__svgmap">${footprintMap()}</div>
         <div class="journey__copy">
-          <h2 class="journey__heading lines"><span>4 outlets today.</span> <span>10 in 2026.</span> <span>50 in 2027.</span></h2>
+          <h2 class="journey__heading lines"><span>5 outlets today.</span> <span>10 in 2026.</span> <span>50 in 2027.</span></h2>
           <p class="lead">Coffeur is expanding across Malaysia with licensing partners, investors and distributors. There is room for you in the next chapter.</p>
           <div class="btn-row">
             ${btn('Enquire now', '/business-opportunities/#enquire')}
@@ -228,7 +228,7 @@ ${journey()}
     ${sectionHead({
       id: 'outlets-title',
       title: 'Find a Coffeur near you',
-      lead: 'Four outlets in Pahang, Perak and Selangor, with Kuala Lumpur next.',
+      lead: 'Find us in Pahang, Perak and Selangor, with Kuala Lumpur next.',
       action: btn('All outlets', '/outlets/', { variant: 'ghost' })
     })}
     ${outletCards(outlets)}

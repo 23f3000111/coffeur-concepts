@@ -21,7 +21,7 @@ export const FAQ = [
   },
   {
     q: 'Where is Coffeur expanding next?',
-    a: 'Coffeur operates four outlets today and plans to open 10 outlets in 2026 and 50 in 2027, with locations across Selangor, Kuala Lumpur, Kelantan, Negeri Sembilan, Johor and Perak in the pipeline. Targets are plans and projections based on current strategies.'
+    a: 'Coffeur operates five outlets today and plans to open 10 outlets in 2026 and 50 in 2027, with locations across Selangor, Kuala Lumpur, Kelantan, Negeri Sembilan, Johor and Perak in the pipeline. Targets are plans and projections based on current strategies.'
   },
   {
     q: 'Can I distribute or export Coffeur Healthy Mix?',
